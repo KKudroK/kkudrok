@@ -1,0 +1,434 @@
+Protocol data notices
+
+cri_schema.json contains field and RPC definitions derived from:
+https://raw.githubusercontent.com/kubernetes/cri-api/v0.34.0/pkg/apis/runtime/v1/api.proto
+Copyright 2020 The Kubernetes Authors.
+Licensed under the Apache License, Version 2.0.
+The complete license is in licenses/Apache-2.0.txt.
+This project transforms those definitions into JSON for offline decoding.
+Source hashes are recorded in the generated JSON.
+
+hpack_tables.json contains the static header table and Huffman code table from
+RFC 7541, Appendix A and Appendix B.
+Copyright (c) 2015 IETF Trust and the persons identified as the document authors.
+All rights reserved.
+Source: https://www.rfc-editor.org/rfc/rfc7541
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+
+netlink_schema.json contains transformed Linux 6.8 UAPI definitions and
+Documentation/netlink/specs YNL definitions. Source paths and SHA-256 hashes
+are recorded in that JSON. Source archive:
+https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.8.tar.xz
+UAPI definitions use GPL-2.0 WITH Linux-syscall-note; YNL specifications
+retain their dual GPL-2.0-only OR BSD-3-Clause notices.
+License texts are in licenses/GPL-2.0.txt, licenses/Linux-syscall-note.txt
+and licenses/BSD-3-Clause.txt. Original source notices follow.
+
+Documentation\netlink\specs\devlink.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\dpll.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\ethtool.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\fou.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\handshake.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+# Copyright (c) 2023, Oracle and/or its affiliates.
+
+Documentation\netlink\specs\mptcp_pm.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\netdev.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\nfsd.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\ovs_datapath.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\ovs_flow.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\ovs_vport.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\rt_addr.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\rt_link.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\rt_route.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+Documentation\netlink\specs\tc.yaml
+# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
+
+include\uapi\linux\audit.h
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+ * Copyright 2003-2004 Red Hat Inc., Durham, North Carolina.
+
+include\uapi\linux\cn_proc.h
+/* SPDX-License-Identifier: LGPL-2.1 WITH Linux-syscall-note */
+ * Copyright (C) Matt Helsley, IBM Corp. 2005
+ * Copyright (C) 2005 Nguyen Anh Quynh <aquynh@gmail.com>
+ * Copyright (C) 2005 Guillaume Thouvenin <guillaume.thouvenin@bull.net>
+
+include\uapi\linux\connector.h
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+ * 2004-2005 Copyright (c) Evgeniy Polyakov <zbr@ioremap.net>
+
+include\uapi\linux\fib_rules.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\genetlink.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\if_addr.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\if_link.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\inet_diag.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\neighbour.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\ipset\ip_set.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+/* Copyright (C) 2000-2002 Joakim Axelsson <gozem@linux.nu>
+ * Copyright (C) 2003-2011 Jozsef Kadlecsik <kadlec@netfilter.org>
+
+include\uapi\linux\netfilter\ipset\ip_set_bitmap.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\ipset\ip_set_hash.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\ipset\ip_set_list.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_conntrack_common.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_conntrack_ftp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_conntrack_sctp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_conntrack_tcp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_conntrack_tuple_common.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_log.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_nat.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_synproxy.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_tables.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nf_tables_compat.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nfnetlink.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nfnetlink_acct.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nfnetlink_compat.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nfnetlink_conntrack.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nfnetlink_cthelper.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nfnetlink_cttimeout.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nfnetlink_hook.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nfnetlink_log.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\nfnetlink_queue.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\x_tables.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_addrtype.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_AUDIT.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_bpf.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_cgroup.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_CHECKSUM.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_CLASSIFY.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_cluster.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_comment.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_connbytes.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_connlabel.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_connlimit.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_connmark.h
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+/* Copyright (C) 2002,2004 MARA Systems AB <https://www.marasystems.com>
+
+include\uapi\linux\netfilter\xt_CONNSECMARK.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_conntrack.h
+/* SPDX-License-Identifier: GPL-1.0+ WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_cpu.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_CT.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_dccp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_devgroup.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_dscp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_ecn.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_esp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_hashlimit.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_helper.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_HMARK.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_IDLETIMER.h
+/* SPDX-License-Identifier: GPL-2.0-only WITH Linux-syscall-note */
+ * Copyright (C) 2004, 2010 Nokia Corporation
+
+include\uapi\linux\netfilter\xt_ipcomp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_iprange.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_ipvs.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_l2tp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_LED.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_length.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_limit.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_LOG.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_mac.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_mark.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_multiport.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_nfacct.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_NFLOG.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_NFQUEUE.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_osf.h
+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
+ * Copyright (c) 2003+ Evgeniy Polyakov <johnpol@2ka.mxt.ru>
+
+include\uapi\linux\netfilter\xt_owner.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_physdev.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_pkttype.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_policy.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_quota.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_rateest.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_realm.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_recent.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_rpfilter.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_sctp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_SECMARK.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_set.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_socket.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_state.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_statistic.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_string.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_SYNPROXY.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_tcpmss.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_TCPOPTSTRIP.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_tcpudp.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_TEE.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_time.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_TPROXY.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netfilter\xt_u32.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netlink.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\netlink_diag.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\nl80211.h
+ * Copyright 2006-2010 Johannes Berg <johannes@sipsolutions.net>
+ * Copyright 2008 Michael Wu <flamingice@sourmilk.net>
+ * Copyright 2008 Luis Carlos Cobo <luisca@cozybit.com>
+ * Copyright 2008 Michael Buesch <m@bues.ch>
+ * Copyright 2008, 2009 Luis R. Rodriguez <lrodriguez@atheros.com>
+ * Copyright 2008 Jouni Malinen <jouni.malinen@atheros.com>
+ * Copyright 2008 Colin McCabe <colin@cozybit.com>
+ * Copyright 2015-2017	Intel Deutschland GmbH
+ * Copyright (C) 2018-2023 Intel Corporation
+ * copyright notice and this permission notice appear in all copies.
+
+include\uapi\linux\openvswitch.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+ * Copyright (c) 2007-2017 Nicira, Inc.
+
+include\uapi\linux\packet_diag.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\rtnetlink.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\sock_diag.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\unix_diag.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+
+include\uapi\linux\wireguard.h
+/* SPDX-License-Identifier: (GPL-2.0 WITH Linux-syscall-note) OR MIT */
+ * Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+
+include\uapi\linux\xfrm.h
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */

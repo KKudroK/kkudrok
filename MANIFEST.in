@@ -1,0 +1,11 @@
+include README.md
+include CHANGELOG.md
+include setup.cfg
+include native/Cargo.toml native/Cargo.lock
+recursive-include native/src *.rs
+include third_party_protocols.txt
+recursive-include licenses *.txt
+recursive-include docs *.md *.json
+recursive-include tests *.py
+recursive-include .github/workflows *.yml
+recursive-include src *.json *.sql

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77", "setuptools-rust>=1.12"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kkudrok"
+version = "0.1.0"
+description = "Offline Kubernetes memory forensics SDK and CLI"
+requires-python = ">=3.11"
+readme = "README.md"
+license-files = ["third_party_protocols.txt", "licenses/*.txt"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9", "build>=1"]
+
+[project.scripts]
+kkudrok = "memory_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "memory_analyzer._native"
+path = "native/Cargo.toml"
+binding = "PyO3"
+debug = false
+py-limited-api = true
+cargo-manifest-args = ["--locked"]
+
+[tool.setuptools.package-data]
+"memory_analyzer.sdk.storage" = ["schema.sql", "schema_v2.sql"]
+"kernel_analyzer.relations" = ["*.json"]
+"kernel_analyzer.network" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["src/kernel_analyzer", "src/memory_analyzer/sdk/memory/elf_backend.py", "src/memory_analyzer/sdk/memory/physical_io.py"]
+

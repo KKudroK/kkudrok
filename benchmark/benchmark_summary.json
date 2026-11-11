@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-11-11T00:27:00+09:00",
+  "evidence": {
+    "kernel_dump": "dumps/scenario_ghost_kernel_20261108/kernel/memory.lime",
+    "kernel_dump_size_bytes": 1137126240,
+    "kernel_dump_chunks": 9802,
+    "isf_symbol": "symbols/isf.json",
+    "isf_symbol_size_bytes": 53461461,
+    "kernel_version": "Amazon Linux 2023 (6.1.56-125.164.amzn2023.x86_64)"
+  },
+  "benchmarks": {
+    "symbol_load_sec": {
+      "python": 1.458,
+      "rust": 0.63169,
+      "speedup_ratio": 2.31
+    },
+    "memory_mapping_sec": {
+      "python": 4.206,
+      "rust": 0.01903,
+      "speedup_ratio": 221.02
+    },
+    "kaslr_bootstrap_sec": {
+      "python": 1.458,
+      "rust": 0.000063,
+      "speedup_ratio": 23142.86
+    },
+    "process_and_fd_traversal_sec": {
+      "python_targeted_5_pids": 20.107,
+      "rust_all_241_processes_1671_fds": 0.001052,
+      "speedup_ratio": 19113.12
+    },
+    "total_runtime_sec": {
+      "python_basic_modes": 59.589,
+      "python_with_files_mode": 153.225,
+      "rust_native_engine": 0.65183,
+      "speedup_ratio": 235.07
+    }
+  },
+  "rust_engine_output": {
+    "tasks_extracted": 241,
+    "open_fds_extracted": 1671,
+    "kaslr_slide": "0x20000000",
+    "init_task_va": "0xffffffffa1e1a940",
+    "init_task_pa": "0x2281a940"
+  }
+}

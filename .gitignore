@@ -1,0 +1,57 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Test and editor caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Build outputs (release packages are uploaded as GitHub Release assets)
+build/
+dist/
+native/target/
+*.pyd
+*.so
+*.dll
+*.whl
+
+# Local inputs and generated analysis results
+outputs/
+dumps/
+recovered/
+*.core
+*.core.partial
+*.lime
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+
+# Local credentials
+*.pem
+*.key
+*.p12
+*.pfx
+

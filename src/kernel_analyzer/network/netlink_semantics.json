@@ -1,0 +1,6460 @@
+{
+  "source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.8.tar.xz",
+  "source_sha256": {
+    "net/netfilter/core.c": "a549d95e2288ff7ddd39482381bc275a15489e274ef02a00516643023077e7bb",
+    "net/netfilter/nf_bpf_link.c": "82ad8a4149a8880837ef387a8e5a8ff9e1895df151088ab7ecb10ad8bf382889",
+    "net/netfilter/nf_conncount.c": "643d32be7cbec798058f5c8c93a188233834de9284414f2cf648f34acae96b16",
+    "net/netfilter/nf_conntrack_acct.c": "3e40e0e592ee6c3090fe207a11f8b08d765cdde862ef95479c7f58049ea4fcac",
+    "net/netfilter/nf_conntrack_amanda.c": "25502439222cfa299fea2c1c63b663a4035211460e5e4f11cdb2ba51dd2a0eca",
+    "net/netfilter/nf_conntrack_bpf.c": "5f0493409f7ad8eb9a4572ff210f790df6296aefa2836f92f7c5356e63fdd5a9",
+    "net/netfilter/nf_conntrack_broadcast.c": "6cb673ebdda4057bb83b0093b41fc6ce0aa7f7d8253b874319e7a71cf733b85f",
+    "net/netfilter/nf_conntrack_core.c": "50d2311b475af9ab0f1ab65c2e3cace22e1d0807c897820f608643cf2050604b",
+    "net/netfilter/nf_conntrack_ecache.c": "d3624ede502fe6c219726f1936c8d7c1b548947656a0afc23ff2aaef5d4b21d8",
+    "net/netfilter/nf_conntrack_expect.c": "c645e36ab29f678205dcb614e66f76010c4bc0da87f5e6474efe017add628a50",
+    "net/netfilter/nf_conntrack_extend.c": "976685c85abca2361675d98bca74f1b9bb2dbcdcaf1123fc654f10f594c1c0b1",
+    "net/netfilter/nf_conntrack_ftp.c": "54e3ac4da035056b67084f39d7b9be6579b49267244b96133e53afe50c3a34c8",
+    "net/netfilter/nf_conntrack_h323_asn1.c": "ed801bb72b367f9f8697d16a6c7e9e808267d99a719f434c0ba16772182fc9f6",
+    "net/netfilter/nf_conntrack_h323_main.c": "aff1619028fbd79f0b00ba165e0757b222122a2f57cf235d575e62294e64da6f",
+    "net/netfilter/nf_conntrack_h323_types.c": "253baa219bd64eb1144b04de293262da8e563898d7df4b91522a0c72dd31410f",
+    "net/netfilter/nf_conntrack_helper.c": "c62eb8661df5b0ffadcb0e56b9272b8bdd3fc5ecdfe011acedccc4309efba4bd",
+    "net/netfilter/nf_conntrack_irc.c": "ed1088fc85cd3bdb36c331c653c50753f909cfe6ec48fa88ee787151e814c398",
+    "net/netfilter/nf_conntrack_labels.c": "d98ab62771b781aa233682718e3aa45f5e58fed8bb7bc2edf0adfd767f697d21",
+    "net/netfilter/nf_conntrack_netbios_ns.c": "690da961a711d6b56561a700c957111c04c2772927bf6027deafdb849b59831c",
+    "net/netfilter/nf_conntrack_netlink.c": "1d2c81f921bab255a954aa4185fdb173268325d169a3e92a2a38c8ab3329bf30",
+    "net/netfilter/nf_conntrack_ovs.c": "4c5f12eb0c104ec6c28762e46b68e05520baf9b1b04e8869ce517e85b1df9e34",
+    "net/netfilter/nf_conntrack_pptp.c": "254ff8f9453421fb9fd25d8a899a453ac425bfa32fe6dc6f6293ea5db86c4ca5",
+    "net/netfilter/nf_conntrack_proto.c": "835fc8e623abb2545da6203db3ebaa2890b687c657c9ab55e18687579b3bfaaa",
+    "net/netfilter/nf_conntrack_proto_dccp.c": "3383484db47ed2db5db53f1f754a56381508c5287570c2bdb78b07eadd2e4ad0",
+    "net/netfilter/nf_conntrack_proto_generic.c": "ea611b2372576c40ec68d914cd1ed5d422a934eafcca5386740c8fef76143630",
+    "net/netfilter/nf_conntrack_proto_gre.c": "552eeda270d6a9e5f27858109b8de91fd1225fac47e88cdfeb07389ed7783207",
+    "net/netfilter/nf_conntrack_proto_icmp.c": "b9abf58e4a1e0810466f3a8c4ba3eec4f241f570f9fe3e277878940c1b69609e",
+    "net/netfilter/nf_conntrack_proto_icmpv6.c": "8a1f8cd82104763ff92964dd93b796e1648ea25eb67d20ad3f5fa8208d0a79b5",
+    "net/netfilter/nf_conntrack_proto_sctp.c": "ba907464bb13e0114ae9b80eaac008da45fabec17351d5f8264569d53c33feaa",
+    "net/netfilter/nf_conntrack_proto_tcp.c": "ca5f5f200658b8f85bd6100edf351c27493b823a66663c16caaf5809d242ac3a",
+    "net/netfilter/nf_conntrack_proto_udp.c": "c74c69876194b4c737a61a5bcbba68b8b9b075d294ac0540c90892d9d2fbfb06",
+    "net/netfilter/nf_conntrack_sane.c": "b3dc811971f38f7760dcbd630cf9d722cf5c44352d8d6950aec0b584f9657869",
+    "net/netfilter/nf_conntrack_seqadj.c": "0f430964f8dde40ff8797901c64d6f26084d90186e57c210eb0acdddc898e551",
+    "net/netfilter/nf_conntrack_sip.c": "9f957d227b31e0c76436a175d2b86a90fab36efa3640b54b31e48d896db46519",
+    "net/netfilter/nf_conntrack_snmp.c": "aa427cc7b2b96031ca35d5b58e3d34c01f7721a850f584350a7bcb14ed443f4a",
+    "net/netfilter/nf_conntrack_standalone.c": "596a80ca357777738956e7acc158f3a16843db98dd16f202cb0ba4ea5f1a8d8a",
+    "net/netfilter/nf_conntrack_tftp.c": "ae40a54469170f2a91dc68984fe45163faf5b567c3b712d59354aadd203edd80",
+    "net/netfilter/nf_conntrack_timeout.c": "343788f6bc74876d1b55c0851731cde9cb3c3152891439534daa5df8e86450fd",
+    "net/netfilter/nf_conntrack_timestamp.c": "f67e5376b06f3da526ff4d3acfc0e8af0bc983dd22759a23e34846e83030bfe4",
+    "net/netfilter/nf_dup_netdev.c": "140347f137744357336401ea3544148c05149501debf90bf31098220c637b2c0",
+    "net/netfilter/nf_flow_table_core.c": "ac6e7fa4ca340bc0a948f5b440234c7b82745c294157206d488f90c701625a47",
+    "net/netfilter/nf_flow_table_inet.c": "b9ab5d676b7f418cf7b9237bb5cdeae8df93d2e22f79648e91ab90cf81d9e4cd",
+    "net/netfilter/nf_flow_table_ip.c": "697d68f55eef46bbb169442a7f08e2b40d43f924eec741977f1333b96c411d01",
+    "net/netfilter/nf_flow_table_offload.c": "0d03e282048cea942ac81856f7c175e695f5a6ea3e91782866515e3d3ddd59bd",
+    "net/netfilter/nf_flow_table_procfs.c": "2390fb724001509daeadba18bdda1303ff0dc41ad568a229999fd47bf749250d",
+    "net/netfilter/nf_hooks_lwtunnel.c": "e78f3a7fc961bf30069d6f4809fba097c1d8f07a5a7bff64161cbefd84f429d5",
+    "net/netfilter/nf_log.c": "73dc5c1db6f7f81ab557b6eb5f620c35ffdda3a14a45ffe117dcc5547d5d4f2f",
+    "net/netfilter/nf_log_syslog.c": "53e792d8f71228a968815e0095447c4e82b7085d01f8509c5ce5c82bb656d9a9",
+    "net/netfilter/nf_nat_amanda.c": "2ddbcd29ee88db3c5a2ae15b2a0eab18a133a81b6a021d699a9e06ac42fdb5ce",
+    "net/netfilter/nf_nat_bpf.c": "b9c2fa2aaa1f928a87facfeb2eacf62bd6887336fabb8417a0f722e2ae7c7357",
+    "net/netfilter/nf_nat_core.c": "7681d7acb52495cc0e622893839305b0e09deadb44c64f85b54f206a82134059",
+    "net/netfilter/nf_nat_ftp.c": "37d256a37c2ebaeac61da832bd1c549ec50ab32cedd2b64e7f3c9875312ef755",
+    "net/netfilter/nf_nat_helper.c": "6b7820091908711b379c1b858de9866275196aed9967071b5e865e5883e08738",
+    "net/netfilter/nf_nat_irc.c": "1dcf8d92ed7f5b034a321973dbc25434727cd5c217c52f5b8bffdf22b56c7b3e",
+    "net/netfilter/nf_nat_masquerade.c": "57764215db30b909fa37cef76957da37c43ea6122bd48dd27f315fd0e447be3d",
+    "net/netfilter/nf_nat_ovs.c": "af112665ce3d9c2b5392ce6bb41fd0dfcd0768b55b32892e9a5748ada9bf9446",
+    "net/netfilter/nf_nat_proto.c": "f111b17f1fff3f82d493b2f019ca0ef788f0606e181523d0dee74f144d871572",
+    "net/netfilter/nf_nat_redirect.c": "d46350fa0787068c0f3219e31751834fe341e759bbfdf6906926b573bd10f5e2",
+    "net/netfilter/nf_nat_sip.c": "ba599a232936ec3f9b8a91fb261389510cc8e04ea216088fa4eb8c48c8cc5692",
+    "net/netfilter/nf_nat_tftp.c": "73f97f71e74f3a45e06fc62ac0ca6af0791aadcefe2735523ebb74689307a0a2",
+    "net/netfilter/nf_queue.c": "d2edcbc018a6864f9576166ad968c2c305afe1a788265548d35076aefbaa315d",
+    "net/netfilter/nf_sockopt.c": "0fd08a1e530e02a7a24fb368d1fd4ff3bd0cfc26021bafe41938c0992bf563d0",
+    "net/netfilter/nf_synproxy_core.c": "8390da8bb7354f430899baa7850b1c136c880856c3402f41658e792b3776c623",
+    "net/netfilter/nf_tables_api.c": "50ce5430830372677284640ed8b726b68bf712eef6a254455bb6eb62f38784cf",
+    "net/netfilter/nf_tables_core.c": "4986a8890604d75112de363b9bde80de0e3376d37ca4876f61de8652e45f5564",
+    "net/netfilter/nf_tables_offload.c": "c6babc419d739c7b0efd0b6c241d258f663d0ba4ff2ba4d358bd26fe475df06e",
+    "net/netfilter/nf_tables_trace.c": "6358817fc99cc8f91959c8a2dad4cd8d3325658ab53c8850fdaabe5493971355",
+    "net/netfilter/nfnetlink.c": "f4950dd5ec2b7577e12908cd04f95aa3f8a1fbc4c06710c6945f6f97f28c798c",
+    "net/netfilter/nfnetlink_acct.c": "8944baf0ae2174b457a5264f386f0c55d1aa8a3f6006f0f849b96db7f18634b9",
+    "net/netfilter/nfnetlink_cthelper.c": "b104e81d3ba0b266f59ac607ebeac168ff84ab46669635ad71f0415834c42993",
+    "net/netfilter/nfnetlink_cttimeout.c": "cfc32db7d81ee926aac313a4b0b2d4f94f8043bedba606a70e892a3c753921b8",
+    "net/netfilter/nfnetlink_hook.c": "82b7a9f80f1decdf8327b0358aa125fdf95997092037b81a8fde62eace636657",
+    "net/netfilter/nfnetlink_log.c": "b6d4963f4da47dbade7fb6cac6504ddd8fd8a1e62fa46d99f460e8abe33992a5",
+    "net/netfilter/nfnetlink_osf.c": "58b1eed5de35d95dac92a707e0ebf7290ee462d8f54f9490f7f0e2752bd46af7",
+    "net/netfilter/nfnetlink_queue.c": "c2adb761ba457ab3cdb0273714c7af82f79758f360674ffb7193942f7b04764e",
+    "net/netfilter/nft_bitwise.c": "ead15c6082b503d6dd19aedce0abf315c169a39e012d91dcba41a99c68c377aa",
+    "net/netfilter/nft_byteorder.c": "b0d6c44a494d39130e20e32929a816e1b06acf5f9f165cd6fbadd14dbf0b09e7",
+    "net/netfilter/nft_chain_filter.c": "6f7cf76b0576f8eec04b3baab329cd158096c425508c719a2007156b6788363a",
+    "net/netfilter/nft_chain_nat.c": "cbfc62c2e503d256631d264a4d999188f385040b9cad87a7c6a9fa252cecc492",
+    "net/netfilter/nft_chain_route.c": "bd09843f9a69df6a7416934b7666d6d1ca7acf0f27812cfee6f928144095f3e7",
+    "net/netfilter/nft_cmp.c": "9413061a5e6fb8d7b3ba01d068ae94ed601257dc0c43d83b89165d82815f4211",
+    "net/netfilter/nft_compat.c": "e0c360d6d0abb079e7d5a12508003e3caf0647d15ebba0d7d9bb2e35df698453",
+    "net/netfilter/nft_connlimit.c": "b755827cc613027750c830d0163c4a4f02d01d14ce32f8915158bba44594997b",
+    "net/netfilter/nft_counter.c": "3735881da1c4ca20e202c21b2eaa93752d6a78e81388dbc4662579ef977ce939",
+    "net/netfilter/nft_ct.c": "63007f1c0128240fbc5f84348a50c0d2b089e55a738bfc56fb8a6f1d346e13ca",
+    "net/netfilter/nft_ct_fast.c": "96936336ada5194a42c3d8b637bc6ce4099b64c4394b58455739cf121f64e781",
+    "net/netfilter/nft_dup_netdev.c": "6b5d1b1380a9b711afa310b5cd08cde837deeb6cb9003849e7722268a3f6d7e3",
+    "net/netfilter/nft_dynset.c": "b859e53b2208696ee260a836703dfbd6ccf3f06e87976cd72e3e0611201f9731",
+    "net/netfilter/nft_exthdr.c": "4df740884593c15e010b7b601f440c306c901c884bd10c2c446de2feac25f38f",
+    "net/netfilter/nft_fib.c": "dc653850f33f02f58f126994c623e6f3b2d619e57e59b01ab386041fb493c5c1",
+    "net/netfilter/nft_fib_inet.c": "d43b486b8756f7c4fc1fecf4931c9ce5e8e142e2a5fcc91f548e966ea7dc0517",
+    "net/netfilter/nft_fib_netdev.c": "735f7564a2a756d16078c5c72dacc1bf43ee0ac0b7b5a6ae3d99d66c6dfae7c8",
+    "net/netfilter/nft_flow_offload.c": "3f483496b8cb5f571b3b90edffa2959e235fb93b85695ca19f9e04bf35ab4a36",
+    "net/netfilter/nft_fwd_netdev.c": "934de7c235f6a9b7f60ea6f1b8516f8c0884903a095f0686bba9917f943b4287",
+    "net/netfilter/nft_hash.c": "5831dee7bf0ee106184574cf40715c853ffd90adaef1da08182ffa1657bdabe1",
+    "net/netfilter/nft_immediate.c": "e978bd4b470e92ff260728868a7263957c04af65bb7b5d5bf230069ce8b18530",
+    "net/netfilter/nft_inner.c": "17bf069c625b8551c077864c3887e26f74e42c60494c6dcd466fc7636410410e",
+    "net/netfilter/nft_last.c": "1e955155cea70f3b7d6923dd5b5a4075ee0a2519a10c221e639c7b77984051de",
+    "net/netfilter/nft_limit.c": "01022d4cf3b8d0278fbf9bd511653b3cd4f7e9d7b2eaa9002e5b6013f3953ebe",
+    "net/netfilter/nft_log.c": "abfe93d87bc63e8268b8cf5f5b8997b939af02eab96a384aef9146f991190381",
+    "net/netfilter/nft_lookup.c": "eb338af2f91da11ecc2411125b2b9734ffd616d981b78d3882bcad045cc66a72",
+    "net/netfilter/nft_masq.c": "53dc66dba13e9f8392219b6e3de0b8a7e9dbb774c8c51f081bffcf85dbb06106",
+    "net/netfilter/nft_meta.c": "ba37d531a7fe06256d2e79435ff135603b5e0879aa77f81be99207d020f3d14b",
+    "net/netfilter/nft_nat.c": "958d7cd28326bed13238eeab185fd1ca87f5204f7b7c37f75c8735ef52d2527b",
+    "net/netfilter/nft_numgen.c": "4c9554cf50d34f527f1622c6e34ad80085a2a8f32a70031e3c4bfddd27402f6d",
+    "net/netfilter/nft_objref.c": "e5dfa0467f30833dcbdba9a02983097c4b461ac2213f4c3022f4192e8516adc4",
+    "net/netfilter/nft_osf.c": "9f4d6062dcd68438af339646e92171b8096ab2e11a01fa94c9c289812f3e6d67",
+    "net/netfilter/nft_payload.c": "02ff17a1d727bbac7ced48110e2b0c3faee1a410d3ca16c90474e535a79d5700",
+    "net/netfilter/nft_queue.c": "35231a85f4bed7df0dae350a33a5e3192e681d8ae76af18ec3a515d325447be1",
+    "net/netfilter/nft_quota.c": "418602dd7d0e35563ec4b3af97f5f3d013a098d43b4316dd04c32742860b1162",
+    "net/netfilter/nft_range.c": "9ac9c82b2cd080eddd2fd444f6d975c6cb5e872dc3ef13efc4908090fc65e64f",
+    "net/netfilter/nft_redir.c": "ae1d60e6869698cfb2af230c8feea87f9cd7344655af103ae0ef96071ba8bb82",
+    "net/netfilter/nft_reject.c": "379434188043849e76500d2b946ab9578c3cba5658c7584f0810b58e073a8f76",
+    "net/netfilter/nft_reject_inet.c": "36712331435c3fcdf5f9708f43b54d672103aed5cfb13244d7998934ee0e6fb2",
+    "net/netfilter/nft_reject_netdev.c": "f5ef4a497205ca929532d5150fc95fae658ba756645fe4ed07fa8260c1ceb99e",
+    "net/netfilter/nft_rt.c": "ee63f38b05aaaeaddf269bc648ff2b99199079dead2f2869cdafc1eeb79985e2",
+    "net/netfilter/nft_set_bitmap.c": "0ec6a870aceca37bda75cb3ab945493c5555aea477bf4502ab5371ba84560017",
+    "net/netfilter/nft_set_hash.c": "904e5176af7bcc2c2b5ac243a9b2ae4acf7e1acb3a1fbd9a3eb7c9a8c7e8f008",
+    "net/netfilter/nft_set_pipapo.c": "9e325d7a63d8465218d9839d39e0838761509b43dbd8aa028ce2103eb4c7c7b1",
+    "net/netfilter/nft_set_pipapo_avx2.c": "11da4def15244b692f079fc8f547df20207c0f2f4c6adabfff3bf49fbae9af41",
+    "net/netfilter/nft_set_rbtree.c": "4157dbdc68106b2885d4f08be571a51fc0c163ea3b5612a032e818e55ce9f042",
+    "net/netfilter/nft_socket.c": "f3c96742e87bb364217056e619ac2cf8f74457b2ae83d1d6fe7c4ccb614cd598",
+    "net/netfilter/nft_synproxy.c": "53da08b7572e431fd74a3eebcda5b41480cf795fe062d9386caf6977ca5c8943",
+    "net/netfilter/nft_tproxy.c": "02737411ecf3e242f867bff2b38a6cf08a7e993ec956643a1c52f4c9aeaf37c6",
+    "net/netfilter/nft_tunnel.c": "949d1b1d199c64ce9b1b479ed2bd3cd2c7ab8c397fe5eb8fba8419102252c83f",
+    "net/netfilter/nft_xfrm.c": "7da22946b51ef6d2ff088afd86bacadb251d83e9a80ac80bf9621bb8e8b7915c",
+    "net/netfilter/utils.c": "351cd65ac48949e09d7b77d2684b5786eebfe4667163af2fdbce0412f290f174",
+    "net/netfilter/x_tables.c": "1cf54b1824eca30b350768659297ca9e69b3514cc795c76d153e17269eb8bc4e",
+    "net/netfilter/xt_addrtype.c": "645a9e0d5503dbd02e95d51be8b188d7011c29f4b51734aa0682764ba2b67243",
+    "net/netfilter/xt_AUDIT.c": "9fc923a541bb6753534f5e92d5d71d4a4dedc0fbd70de5408dfa56149d43ab5d",
+    "net/netfilter/xt_bpf.c": "0d8acbbeb14da6c889137ac9f44b387610feb574d151da1197c2e5d5e4b6d868",
+    "net/netfilter/xt_cgroup.c": "26cb646cf55973af58127eb8e737c8535f6addeb62a1d1c0672e4944e9a63063",
+    "net/netfilter/xt_CHECKSUM.c": "4860d2c775cbf6b5677626fec79db428430f4e9c5057d9953ab9db66471ba844",
+    "net/netfilter/xt_CLASSIFY.c": "552f009cd46a34b5eb181aed7c529f00edde8bfae54ccfe7890fa4847b837a49",
+    "net/netfilter/xt_cluster.c": "6899c95ba435b4378cf5b8a5f054ac758eeb3ec6abdc648e5f36229ce74a3172",
+    "net/netfilter/xt_comment.c": "d1e53765db5f3365adcc255aede1402fca81ccc49e6b2aad4acd0057dda4bef5",
+    "net/netfilter/xt_connbytes.c": "883f66d25730933c2452847db79f3dcc7d0aba1703254cb1cdc74e1df3ac566b",
+    "net/netfilter/xt_connlabel.c": "6473c57da12070c73023a6d13f626ee2db91e2bf24f2ffd32f537816df8f2d5b",
+    "net/netfilter/xt_connlimit.c": "868aeb1c20f7206582ba4242e35c244fe6e16cb238120937db21008aa761e423",
+    "net/netfilter/xt_connmark.c": "7eb07e9af7f662171d50837af2d3e59281559587910f26a10885a161d5f31442",
+    "net/netfilter/xt_CONNSECMARK.c": "b49470169538a55161c3391c970f1ae8c98b4d0e99ea0384d05e402a8cfbb2b9",
+    "net/netfilter/xt_conntrack.c": "fcbc77aec4f01027cba2c6d7cbf26fd9f37c5cdf5121813cd1d1435deba33e18",
+    "net/netfilter/xt_cpu.c": "cb6f9fd78d34959dcde37a3c23380b118082ab29442407323d822da11f089cbc",
+    "net/netfilter/xt_CT.c": "81a9223cdb8ae3cc6d8586dc5d9db9ec8e7652b6bc50aff45dd864ecf689e928",
+    "net/netfilter/xt_dccp.c": "0f920cbb2822f2709131687035d2205e705ea368395413141e2373865d7ca71c",
+    "net/netfilter/xt_devgroup.c": "e889086b89a4a911eceb40431017736b5635224cc72cebdb6ebfa665e102530c",
+    "net/netfilter/xt_dscp.c": "87508fd29c851ce039edee3c09128a35df7b4a08236139c980ca49be332efca1",
+    "net/netfilter/xt_ecn.c": "a41fc18903f2c1dea9a0aeee51be15c5d5b96520f5a0a2c6e04e3ab2d7a25ce9",
+    "net/netfilter/xt_esp.c": "dc5ff17d2bc0d87e0c0a9ca3ea0951b7c73f9654ca044b7e748cb4134f32514e",
+    "net/netfilter/xt_hashlimit.c": "69b76a123a83cdee885a45ef82ace96b8f5d46c1108b153e067604229b8a184b",
+    "net/netfilter/xt_helper.c": "8d6cab5fe36c4b958a326ad4090488804d45728e8dd6e6d7b2c9071c89f1727f",
+    "net/netfilter/xt_hl.c": "472efea08f20d382701c63ed5069cd81545b93043a8288e9980976db027714dd",
+    "net/netfilter/xt_HMARK.c": "c0790783eb3aae509d16f68ff3278400d82bf514d3beeac52169a1dbba57700a",
+    "net/netfilter/xt_IDLETIMER.c": "6129ff34d8b766e53b636c9e8e868ca1f386813120e1b11986837c83e07d5003",
+    "net/netfilter/xt_ipcomp.c": "67fd05a2e8ad3d041113b0acc0b871ad500295e9169249d215d44b329e2cfd37",
+    "net/netfilter/xt_iprange.c": "b546706b6b95a2b5059ca0ad9d40746102e77ed8b21e8e2a30520aa92f9ab774",
+    "net/netfilter/xt_ipvs.c": "d0a10c2dd374b274761d7d7dfb5f05e7e4ceff7858d1f66a89ee437a7bf4af3e",
+    "net/netfilter/xt_l2tp.c": "e637b8a9645994dedf879933d1429fa49b19035b2704b053c423c71fc9321a29",
+    "net/netfilter/xt_LED.c": "538906ed1e5d7fbd0492d084b4e4010851d96786c6be0476d788a8095715951c",
+    "net/netfilter/xt_length.c": "f6cc5ffee78ffb907b9fe9b3d2e83a0d0eb842eb209aabe66fe9e07839d89eaa",
+    "net/netfilter/xt_limit.c": "72acbc88b772889d58207d553abde72c59596a83ffda710093dbc1f52c543954",
+    "net/netfilter/xt_LOG.c": "2f38ba0830f269ff74cbf34386bffb5cf8dd8dbc0ff29c0d293aa28b471c37ff",
+    "net/netfilter/xt_mac.c": "7a9f2db55fb61109c23cf437a51b445d66774d1e2bfc5cf5ea0fdbff6b13d1a6",
+    "net/netfilter/xt_mark.c": "864393370acb6409953135c8891831a51684f190ed34525401f6d23bb054c8b7",
+    "net/netfilter/xt_MASQUERADE.c": "b74b3a771dcfde8cf54796c8648945524c267804b272c802e9ad9e09b22ac5c8",
+    "net/netfilter/xt_multiport.c": "238d2acd40db270a0e5072a162d4cd52696600ca8dd8edb9a180416b44028e90",
+    "net/netfilter/xt_nat.c": "5b40d92775bf302f27abc15397db1a9fe38b73e7699fd888e38342c16ab7031b",
+    "net/netfilter/xt_NETMAP.c": "46e8000002d87eef21a1cacba8138d5f86982ce90bd0267a5686e269315a6e3e",
+    "net/netfilter/xt_nfacct.c": "8a448f5300e1f5c074674ee161dc646eb3318b0dcc165b88486a8dd38e541377",
+    "net/netfilter/xt_NFLOG.c": "35a1c3581ebdbc17eb1de759f53db51cb286801baac95fe64f1c15cee1e5ac8b",
+    "net/netfilter/xt_NFQUEUE.c": "6d8788ee17290f6cfe6037ffac7762973438c4d26d340edacb00f607bfa1aeaa",
+    "net/netfilter/xt_osf.c": "329e28c004a52fb8a6b66006cb36e4a13655e7c0b988b735e1abfea981f6886e",
+    "net/netfilter/xt_owner.c": "5c0d62eced61655c81a97f7ca20abc17faa1d75e874c59e9a9db102383eabeef",
+    "net/netfilter/xt_physdev.c": "946faeedb068c881bc6c9ef6bdc592da1cd984ec755257190d91153775b5100a",
+    "net/netfilter/xt_pkttype.c": "fa4c704c8abf7666ee60f6b7458a7aeaafda0d0c60cfbc77dcd12bb78aec4a73",
+    "net/netfilter/xt_policy.c": "537448191805d378da5c98d4ed71bca21ddf6f586f23fe5eceb2480bc93cf32c",
+    "net/netfilter/xt_quota.c": "3101ec14c968ae91a494fb40c3b89b388534a805eceb32d1270b773dbcdef8b5",
+    "net/netfilter/xt_rateest.c": "db310e4b83eabe358438470f1f8727073e91fd2ac99e064070d9b9d96ce8bf44",
+    "net/netfilter/xt_realm.c": "7e7b1bd2e8f37fac6643644a91d4652ce0aa69fda93aecfaa539c92ae633e060",
+    "net/netfilter/xt_recent.c": "d816b9b811c36fac2fd18dc38cf12c7c815af65f16f58b2e718f4314d2b8470d",
+    "net/netfilter/xt_REDIRECT.c": "7a888aeb0958bd3932b091f6b4b7566dd5442d8650655ffedde7a0941231f994",
+    "net/netfilter/xt_sctp.c": "093f3e5d540d784e3677ebb3965db9e37910200c2b3731accc0ff41147260098",
+    "net/netfilter/xt_SECMARK.c": "c0711f9c0079d3014bf01553da37a4134af6b101b8fe50e5b20100eb72314a36",
+    "net/netfilter/xt_set.c": "2845f65052c450f0f7d4065744bfb04db3d2eb738bafde096fc17517c8682cb6",
+    "net/netfilter/xt_socket.c": "09f06d6e2ae39f2365750d495b56aa13b7cb2767769662f204bb9eb13d70d9e9",
+    "net/netfilter/xt_state.c": "77d087f403ccac9f9b243b62970330ee616853d625c481ecfe563e672e22dab9",
+    "net/netfilter/xt_statistic.c": "315370861346e87ef4a5f6e921d4d79561e243faebc005b9e26bfff1e1a3d586",
+    "net/netfilter/xt_string.c": "135e29e15ba4ed7488b865a92ad0fe6f7ab9f0dca5774e5fd8643cb4f1772035",
+    "net/netfilter/xt_tcpmss.c": "cef08da78ca71c5eae3d06e25baf5439713ffef6eb5c75aaf97a8c661c3c1971",
+    "net/netfilter/xt_TCPOPTSTRIP.c": "f659ea769111f7e26905d08d0649b8bcf6a10977ba09d683124e535d9716f19d",
+    "net/netfilter/xt_tcpudp.c": "6f1162218734e84184fcd71b62df5edd915a86827e2c4012df8613d7de181c94",
+    "net/netfilter/xt_TEE.c": "cc5fde3d736d67926f9ca5b88d87bdd998209a1923927cfa3a8ee046f26c2c24",
+    "net/netfilter/xt_time.c": "26523c1876236438fdd9da8aa7840f92cf8e40b282de4f1e93dadb8845a76f4e",
+    "net/netfilter/xt_TPROXY.c": "7fc0eb8b65d04861e8224eacb5a60ff753818d1313c5ee45cdf1faf17dedbf32",
+    "net/netfilter/xt_TRACE.c": "81ad9ac30ba7a6c79a1df8fbe13761638f3f2464cb0173ecb256e3fc1527dfbc",
+    "net/netfilter/xt_u32.c": "64fdab8899ebc2e793b98e2e572403419f8b72e5a3d1c96f4ab299748c967594"
+  },
+  "attributes": {
+    "CTA_PROTO_SRC_PORT": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_core.c",
+          "line": 2112,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_core.c",
+          "line": 2088,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "CTA_PROTO_DST_PORT": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_core.c",
+          "line": 2119,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_core.c",
+          "line": 2089,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "CTA_FILTER_ORIG_FLAGS": {
+      "type": "u32",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 909,
+          "accessor": "u32"
+        }
+      ]
+    },
+    "CTA_FILTER_REPLY_FLAGS": {
+      "type": "u32",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 915,
+          "accessor": "u32"
+        }
+      ]
+    },
+    "CTA_MARK": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 936,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2011,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 345,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_MARK_MASK": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 939,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2009,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATUS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 953,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 1904,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2782,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 169,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATUS_MASK": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 955,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_PROTO_NUM": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 1373,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 78,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_ID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 1637,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 519,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 1999,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2321,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 190,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_SEQADJ_CORRECTION_POS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2065,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 450,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_SEQADJ_OFFSET_BEFORE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2071,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 452,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_SEQADJ_OFFSET_AFTER": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2077,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 454,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_SYNPROXY_ISN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2145,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 502,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_SYNPROXY_ITS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2146,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 503,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_SYNPROXY_TSOFF": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2147,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 504,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_EXPECT_ID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3347,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3422,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3054,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_EXPECT_TIMEOUT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3464,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3053,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_EXPECT_NAT_DIR": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3503,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3039,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_EXPECT_CLASS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3527,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3056,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_EXPECT_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3536,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3055,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_HELP_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 241,
+          "accessor": "string"
+        }
+      ]
+    },
+    "CTA_COUNTERS_PACKETS": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 278,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "CTA_COUNTERS_BYTES": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 280,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "CTA_TIMESTAMP_START": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 322,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "CTA_TIMESTAMP_STOP": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 324,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "CTA_SECCTX_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 372,
+          "accessor": "string"
+        }
+      ]
+    },
+    "CTA_USE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 529,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_FOUND": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2508,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_INVALID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2509,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_INSERT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2510,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_INSERT_FAILED": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2511,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_DROP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2513,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_EARLY_DROP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2514,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_ERROR": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2515,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_SEARCH_RESTART": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2516,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_CLASH_RESOLVE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2518,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_CHAIN_TOOLONG": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2520,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_GLOBAL_ENTRIES": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2589,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_GLOBAL_MAX_ENTRIES": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 2592,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_EXPECT_HELP_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3064,
+          "accessor": "string"
+        }
+      ]
+    },
+    "CTA_EXPECT_FN": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3069,
+          "accessor": "string"
+        }
+      ]
+    },
+    "CTA_STATS_EXP_NEW": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3707,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_EXP_CREATE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3708,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_STATS_EXP_DELETE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_netlink.c",
+          "line": 3709,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_PROTOINFO_DCCP_ROLE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_dccp.c",
+          "line": 701,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_dccp.c",
+          "line": 708,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_dccp.c",
+          "line": 655,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_PROTOINFO_DCCP_STATE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_dccp.c",
+          "line": 702,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_dccp.c",
+          "line": 707,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_dccp.c",
+          "line": 649,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_PROTOINFO_DCCP_HANDSHAKE_SEQ": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_dccp.c",
+          "line": 717,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_dccp.c",
+          "line": 657,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_GENERIC_TIMEOUT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_generic.c",
+          "line": 31,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_generic.c",
+          "line": 45,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_GRE_UNREPLIED": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_gre.c",
+          "line": 262,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_gre.c",
+          "line": 276,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_GRE_REPLIED": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_gre.c",
+          "line": 266,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_gre.c",
+          "line": 278,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_PROTO_ICMP_TYPE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmp.c",
+          "line": 282,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmp.c",
+          "line": 259,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_PROTO_ICMP_CODE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmp.c",
+          "line": 292,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmp.c",
+          "line": 260,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_PROTO_ICMP_ID": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmp.c",
+          "line": 299,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmp.c",
+          "line": 258,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_ICMP_TIMEOUT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmp.c",
+          "line": 331,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmp.c",
+          "line": 344,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_PROTO_ICMPV6_TYPE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmpv6.c",
+          "line": 257,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmpv6.c",
+          "line": 234,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_PROTO_ICMPV6_CODE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmpv6.c",
+          "line": 268,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmpv6.c",
+          "line": 235,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_PROTO_ICMPV6_ID": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmpv6.c",
+          "line": 275,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmpv6.c",
+          "line": 233,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_ICMPV6_TIMEOUT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmpv6.c",
+          "line": 307,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_icmpv6.c",
+          "line": 320,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_PROTOINFO_SCTP_STATE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_sctp.c",
+          "line": 621,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_sctp.c",
+          "line": 566,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_PROTOINFO_SCTP_VTAG_ORIGINAL": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_sctp.c",
+          "line": 623,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_sctp.c",
+          "line": 572,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_PROTOINFO_SCTP_VTAG_REPLY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_sctp.c",
+          "line": 625,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_sctp.c",
+          "line": 574,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_PROTOINFO_TCP_STATE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1418,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1423,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1355,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_PROTOINFO_TCP_WSCALE_ORIGINAL": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1444,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1361,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_PROTOINFO_TCP_WSCALE_REPLY": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1446,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1363,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_SYN_SENT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1484,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1537,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_SYN_RECV": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1489,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1539,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_ESTABLISHED": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1493,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1541,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_FIN_WAIT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1497,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1543,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_CLOSE_WAIT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1501,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1545,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_LAST_ACK": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1505,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1547,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_TIME_WAIT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1509,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1549,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_CLOSE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1513,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1551,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_SYN_SENT2": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1517,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1553,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_RETRANS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1521,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1555,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_TCP_UNACK": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1525,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_tcp.c",
+          "line": 1557,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_UDP_UNREPLIED": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_udp.c",
+          "line": 237,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_udp.c",
+          "line": 251,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_UDP_REPLIED": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_udp.c",
+          "line": 241,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_conntrack_proto_udp.c",
+          "line": 253,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_PROTONAT_PORT_MIN": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_nat_core.c",
+          "line": 935,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "CTA_PROTONAT_PORT_MAX": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_nat_core.c",
+          "line": 940,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "CTA_NAT_V4_MINIP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_nat_core.c",
+          "line": 973,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "CTA_NAT_V4_MAXIP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_nat_core.c",
+          "line": 978,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TABLE_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1373,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 977,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_COUNTER_BYTES": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 2005,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1722,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_counter.c",
+          "line": 77,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_counter.c",
+          "line": 150,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_COUNTER_PACKETS": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 2006,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1720,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_counter.c",
+          "line": 73,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_counter.c",
+          "line": 152,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_HOOK_HOOKNUM": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 2234,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 2257,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1745,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_HOOK_PRIORITY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 2235,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 2262,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1747,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_CHAIN_HANDLE": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 2766,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1796,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_CHAIN_POLICY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 2799,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1812,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_CHAIN_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 2810,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1826,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_RULE_HANDLE": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 3932,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 3365,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_RULE_POSITION": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 3954,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 3370,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_SET_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4256,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4991,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4542,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_FIELD_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4811,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4499,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_DESC_SIZE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4861,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4581,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_KEY_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4980,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4545,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_KEY_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4985,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4547,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_set_bitmap.c",
+          "line": 254,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_DATA_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5017,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4550,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_DATA_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5025,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4552,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_OBJ_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5037,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4556,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_GC_INTERVAL": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5066,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4565,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_POLICY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5071,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4569,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_OBJ_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 7661,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 7882,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 7936,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8013,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 7775,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_FLOWTABLE_HOOK_NUM": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8213,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8223,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8739,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_FLOWTABLE_HOOK_PRIORITY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8217,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8229,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8740,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_FLOWTABLE_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8409,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8534,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8733,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_VERDICT_CODE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 11008,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 11079,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TABLE_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 966,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_TABLE_USE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 967,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TABLE_HANDLE": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 968,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_TABLE_OWNER": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 982,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_DEVICE_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1762,
+          "accessor": "string"
+        },
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8751,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_HOOK_DEV": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1770,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_CHAIN_TABLE": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1794,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_CHAIN_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1795,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_CHAIN_TYPE": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1816,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_CHAIN_USE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 1829,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_EXPR_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 3076,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_RULE_TABLE": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 3361,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_RULE_CHAIN": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 3363,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_SET_TABLE": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4528,
+          "accessor": "string"
+        },
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5928,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_SET_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4530,
+          "accessor": "string"
+        },
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5930,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_SET_HANDLE": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4532,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_SET_TIMEOUT": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 4560,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_SET_ELEM_OBJREF": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5677,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_SET_ELEM_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5682,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SET_ELEM_TIMEOUT": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5687,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_SET_ELEM_EXPIRATION": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5701,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_SET_ELEM_LIST_TABLE": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5836,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_SET_ELEM_LIST_SET": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 5838,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_OBJ_TABLE": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 7764,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_OBJ_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 7765,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_OBJ_HANDLE": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 7766,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_OBJ_USE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 7776,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_FLOWTABLE_TABLE": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8721,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_FLOWTABLE_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8722,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_FLOWTABLE_HANDLE": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8723,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_FLOWTABLE_USE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8732,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_GEN_ID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8980,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_GEN_PROC_PID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8981,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_GEN_PROC_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 8982,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_VERDICT_CHAIN": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_api.c",
+          "line": 11085,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_TRACE_IIF": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 71,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TRACE_IIFTYPE": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 75,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_TRACE_OIF": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 81,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TRACE_OIFTYPE": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 85,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_TRACE_RULE_HANDLE": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 143,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_TRACE_NFPROTO": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 238,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TRACE_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 241,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TRACE_ID": {
+      "type": "u32",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 244,
+          "accessor": "u32"
+        }
+      ]
+    },
+    "NFTA_TRACE_CHAIN": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 247,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_TRACE_TABLE": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 250,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_TRACE_POLICY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 279,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TRACE_MARK": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nf_tables_trace.c",
+          "line": 285,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFNL_BATCH_GENID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink.c",
+          "line": 629,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFACCT_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 102,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 179,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFACCT_QUOTA": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 122,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 180,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFACCT_BYTES": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 130,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 172,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFACCT_PKTS": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 134,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 170,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFACCT_FILTER_MASK": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 267,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFACCT_FILTER_VALUE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 268,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFACCT_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 156,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFACCT_USE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_acct.c",
+          "line": 174,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFCTH_TUPLE_L3PROTONUM": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 89,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 475,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFCTH_TUPLE_L4PROTONUM": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 90,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 479,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFCTH_POLICY_EXPECT_MAX": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 156,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 309,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 513,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFCTH_POLICY_EXPECT_TIMEOUT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 161,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 314,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 517,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFCTH_POLICY_SET_NUM": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 189,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 376,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 500,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFCTH_PRIV_DATA_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 242,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 391,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 556,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFCTH_QUEUE_NUM": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 259,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 402,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 547,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFCTH_STATUS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 262,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 405,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 564,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFCTH_POLICY_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 509,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFCTH_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cthelper.c",
+          "line": 544,
+          "accessor": "string"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_L3PROTO": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 117,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 447,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 200,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 410,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_L4PROTO": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 118,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 374,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 448,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 202,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 411,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 199,
+          "accessor": "string"
+        }
+      ]
+    },
+    "CTA_TIMEOUT_USE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_cttimeout.c",
+          "line": 203,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFNLA_HOOK_HOOKNUM": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 354,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 208,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFNLA_HOOK_INFO_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 69,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFNLA_HOOK_BPF_ID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 99,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFNLA_CHAIN_TABLE": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 135,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFNLA_CHAIN_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 139,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFNLA_CHAIN_FAMILY": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 143,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFNLA_HOOK_MODULE_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 192,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFNLA_HOOK_FUNCTION_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 198,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFNLA_HOOK_PRIORITY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_hook.c",
+          "line": 212,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFULA_CFG_FLAGS": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_log.c",
+          "line": 916,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFULA_CFG_TIMEOUT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_log.c",
+          "line": 976,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFULA_CFG_NLBUFSIZ": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_log.c",
+          "line": 982,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFULA_CFG_QTHRESH": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_log.c",
+          "line": 988,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_MARK": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 1151,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 1280,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 590,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_PRIORITY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 1154,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 1283,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 594,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_VLAN_PROTO": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 1204,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 380,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFQA_VLAN_TCI": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 1205,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 379,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFQA_CFG_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 1339,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_CFG_MASK": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 1340,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_SKB_INFO": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 288,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_UID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 301,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_GID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 304,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_CGROUP_CLASSID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 322,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_IFINDEX_INDEV": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 523,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 534,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 542,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_IFINDEX_PHYSINDEV": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 530,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 548,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_IFINDEX_OUTDEV": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 557,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 568,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 576,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_IFINDEX_PHYSOUTDEV": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 564,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 582,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFQA_CAP_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nfnetlink_queue.c",
+          "line": 640,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_BITWISE_OP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_bitwise.c",
+          "line": 186,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_bitwise.c",
+          "line": 504,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_bitwise.c",
+          "line": 247,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_bitwise.c",
+          "line": 409,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_BITWISE_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_bitwise.c",
+          "line": 245,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_bitwise.c",
+          "line": 407,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_BYTEORDER_OP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_byteorder.c",
+          "line": 112,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_byteorder.c",
+          "line": 161,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_BYTEORDER_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_byteorder.c",
+          "line": 163,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_BYTEORDER_SIZE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_byteorder.c",
+          "line": 165,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_CMP_OP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_cmp.c",
+          "line": 90,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_cmp.c",
+          "line": 234,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_cmp.c",
+          "line": 331,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_cmp.c",
+          "line": 400,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_cmp.c",
+          "line": 102,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_cmp.c",
+          "line": 266,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_cmp.c",
+          "line": 360,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_CMP_SREG": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_cmp.c",
+          "line": 417,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_RULE_COMPAT_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 215,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_RULE_COMPAT_PROTO": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 222,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_COMPAT_REV": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 697,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 668,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_COMPAT_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 698,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 669,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_MATCH_REV": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 801,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 588,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TARGET_REV": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 881,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 341,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TARGET_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 340,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_MATCH_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 587,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_COMPAT_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_compat.c",
+          "line": 667,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_CONNLIMIT_COUNT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_connlimit.c",
+          "line": 70,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_connlimit.c",
+          "line": 110,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_CONNLIMIT_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_connlimit.c",
+          "line": 73,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_connlimit.c",
+          "line": 113,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_CT_KEY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 388,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 547,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 803,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 819,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 646,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 709,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_CT_DIRECTION": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 489,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 597,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 658,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 666,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 715,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_CT_TIMEOUT_L3PROTO": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 951,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1011,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_CT_TIMEOUT_L4PROTO": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 953,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1010,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_CT_HELPER_L4PROTO": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1064,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1198,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_CT_HELPER_L3PROTO": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1071,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1201,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_CT_EXPECT_L3PROTO": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1254,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1298,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_CT_EXPECT_L4PROTO": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1268,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1299,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_CT_EXPECT_DPORT": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1280,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1300,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_CT_EXPECT_TIMEOUT": {
+      "type": "u32",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1281,
+          "accessor": "u32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1301,
+          "accessor": "u32"
+        }
+      ]
+    },
+    "NFTA_CT_EXPECT_SIZE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1282,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1302,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_CT_HELPER_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_ct.c",
+          "line": 1195,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_DYNSET_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_dynset.c",
+          "line": 180,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_dynset.c",
+          "line": 409,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_DYNSET_OP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_dynset.c",
+          "line": 204,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_dynset.c",
+          "line": 381,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_DYNSET_SET_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_dynset.c",
+          "line": 383,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_DYNSET_TIMEOUT": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_dynset.c",
+          "line": 385,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_EXTHDR_TYPE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_exthdr.c",
+          "line": 535,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_exthdr.c",
+          "line": 585,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_exthdr.c",
+          "line": 611,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_exthdr.c",
+          "line": 657,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_EXTHDR_OP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_exthdr.c",
+          "line": 805,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_exthdr.c",
+          "line": 665,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_EXTHDR_OFFSET": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_exthdr.c",
+          "line": 659,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_EXTHDR_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_exthdr.c",
+          "line": 661,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_EXTHDR_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_exthdr.c",
+          "line": 663,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_FIB_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_fib.c",
+          "line": 79,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_fib.c",
+          "line": 132,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_FIB_RESULT": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_fib.c",
+          "line": 93,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_fib.c",
+          "line": 129,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_FLOW_TABLE_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_flow_offload.c",
+          "line": 453,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_FWD_NFPROTO": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_fwd_netdev.c",
+          "line": 168,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_fwd_netdev.c",
+          "line": 197,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_HASH_OFFSET": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 84,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 127,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 158,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 188,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_HASH_MODULUS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 98,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 129,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 152,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 185,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_HASH_SEED": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 106,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 155,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_HASH_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 250,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 160,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 190,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_HASH_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_hash.c",
+          "line": 150,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_INNER_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_inner.c",
+          "line": 307,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_inner.c",
+          "line": 358,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_INNER_NUM": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_inner.c",
+          "line": 311,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_inner.c",
+          "line": 356,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_INNER_HDRSIZE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_inner.c",
+          "line": 315,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_inner.c",
+          "line": 359,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_INNER_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_inner.c",
+          "line": 316,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_inner.c",
+          "line": 357,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_LAST_SET": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_last.c",
+          "line": 38,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_last.c",
+          "line": 87,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_LAST_MSECS": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_last.c",
+          "line": 88,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_LIMIT_RATE": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 68,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 132,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_LIMIT_UNIT": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 72,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 134,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_LIMIT_BURST": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 77,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 136,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_LIMIT_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 104,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 138,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_LIMIT_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 310,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 434,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_limit.c",
+          "line": 137,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_LOG_LEVEL": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 178,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 255,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_LOG_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 189,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 259,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_LOG_GROUP": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 197,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 265,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_LOG_SNAPLEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 201,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 269,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_LOG_QTHRESHOLD": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 205,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 274,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_LOG_PREFIX": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_log.c",
+          "line": 251,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_LOOKUP_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_lookup.c",
+          "line": 122,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_lookup.c",
+          "line": 199,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_LOOKUP_SET": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_lookup.c",
+          "line": 192,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_MASQ_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_masq.c",
+          "line": 52,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_masq.c",
+          "line": 80,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_META_KEY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_meta.c",
+          "line": 473,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_meta.c",
+          "line": 640,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_meta.c",
+          "line": 842,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_meta.c",
+          "line": 676,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_meta.c",
+          "line": 692,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SECMARK_CTX": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_meta.c",
+          "line": 975,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_NAT_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_nat.c",
+          "line": 184,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_nat.c",
+          "line": 268,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_nat.c",
+          "line": 272,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_NAT_FAMILY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_nat.c",
+          "line": 198,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_nat.c",
+          "line": 277,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_NAT_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_nat.c",
+          "line": 256,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_nat.c",
+          "line": 297,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_NG_OFFSET": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_numgen.c",
+          "line": 60,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_numgen.c",
+          "line": 159,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_numgen.c",
+          "line": 106,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_NG_MODULUS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_numgen.c",
+          "line": 62,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_numgen.c",
+          "line": 161,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_numgen.c",
+          "line": 102,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_NG_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_numgen.c",
+          "line": 221,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_numgen.c",
+          "line": 104,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_OBJREF_IMM_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_objref.c",
+          "line": 37,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_objref.c",
+          "line": 58,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_OBJREF_IMM_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_objref.c",
+          "line": 57,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_OBJREF_SET_NAME": {
+      "type": "string",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "string",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_objref.c",
+          "line": 167,
+          "accessor": "string"
+        }
+      ]
+    },
+    "NFTA_OSF_TTL": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_osf.c",
+          "line": 73,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_osf.c",
+          "line": 100,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_OSF_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_osf.c",
+          "line": 80,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_osf.c",
+          "line": 103,
+          "accessor": "u32"
+        }
+      ]
+    },
+    "NFTA_PAYLOAD_BASE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 237,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 662,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 891,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 996,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 252,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 941,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_PAYLOAD_OFFSET": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 238,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 674,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 892,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 253,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 942,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_PAYLOAD_LEN": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 239,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 675,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 893,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 254,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 943,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_PAYLOAD_CSUM_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 896,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 944,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_PAYLOAD_CSUM_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 908,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 947,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_PAYLOAD_CSUM_OFFSET": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_payload.c",
+          "line": 945,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_QUEUE_NUM": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_queue.c",
+          "line": 110,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_queue.c",
+          "line": 160,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_QUEUE_TOTAL": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_queue.c",
+          "line": 113,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_queue.c",
+          "line": 161,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_QUEUE_FLAGS": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_queue.c",
+          "line": 125,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_queue.c",
+          "line": 145,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_queue.c",
+          "line": 162,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_queue.c",
+          "line": 178,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_QUOTA_BYTES": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_quota.c",
+          "line": 75,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_quota.c",
+          "line": 150,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_QUOTA_CONSUMED": {
+      "type": "u64",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_quota.c",
+          "line": 80,
+          "accessor": "be64"
+        },
+        {
+          "type": "u64",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_quota.c",
+          "line": 152,
+          "accessor": "be64"
+        }
+      ]
+    },
+    "NFTA_QUOTA_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_quota.c",
+          "line": 86,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_quota.c",
+          "line": 154,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_RANGE_OP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_range.c",
+          "line": 121,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_REDIR_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_redir.c",
+          "line": 73,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_redir.c",
+          "line": 93,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_REJECT_TYPE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_reject.c",
+          "line": 48,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_reject.c",
+          "line": 77,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_REJECT_ICMP_CODE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_reject.c",
+          "line": 55,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_reject.c",
+          "line": 83,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_RT_KEY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_rt.c",
+          "line": 121,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_rt.c",
+          "line": 153,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SOCKET_KEY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_socket.c",
+          "line": 167,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_socket.c",
+          "line": 206,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SOCKET_LEVEL": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_socket.c",
+          "line": 183,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_socket.c",
+          "line": 211,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_SYNPROXY_MSS": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_synproxy.c",
+          "line": 161,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_synproxy.c",
+          "line": 230,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_SYNPROXY_WSCALE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_synproxy.c",
+          "line": 163,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_synproxy.c",
+          "line": 231,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_SYNPROXY_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_synproxy.c",
+          "line": 165,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_synproxy.c",
+          "line": 232,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TPROXY_FAMILY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tproxy.c",
+          "line": 203,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tproxy.c",
+          "line": 301,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 85,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 115,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_MODE": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 98,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 119,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_IP_SRC": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 207,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_IP_DST": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 209,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_IP6_FLOWLABEL": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 246,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 550,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_VXLAN_GBP": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 271,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 590,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_ERSPAN_VERSION": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 302,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 598,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_ERSPAN_V1_INDEX": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 309,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 603,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_ERSPAN_V2_HWID": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 316,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 608,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_ERSPAN_V2_DIR": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 317,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 610,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_GENEVE_CLASS": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 367,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 625,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_GENEVE_TYPE": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 368,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 627,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_ID": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 456,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 680,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_SPORT": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 472,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 649,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_DPORT": {
+      "type": "u16",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 475,
+          "accessor": "be16"
+        },
+        {
+          "type": "u16",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 650,
+          "accessor": "be16"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_FLAGS": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 481,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 668,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_TOS": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 493,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 685,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_TUNNEL_KEY_TTL": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 495,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_tunnel.c",
+          "line": 686,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_XFRM_KEY": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_xfrm.c",
+          "line": 54,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_xfrm.c",
+          "line": 222,
+          "accessor": "be32"
+        }
+      ]
+    },
+    "NFTA_XFRM_DIR": {
+      "type": "u8",
+      "byte-order": "little-endian",
+      "evidence": [
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_xfrm.c",
+          "line": 72,
+          "accessor": "u8"
+        },
+        {
+          "type": "u8",
+          "byte-order": "little-endian",
+          "source": "net/netfilter/nft_xfrm.c",
+          "line": 224,
+          "accessor": "u8"
+        }
+      ]
+    },
+    "NFTA_XFRM_SPNUM": {
+      "type": "u32",
+      "byte-order": "big-endian",
+      "evidence": [
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_xfrm.c",
+          "line": 83,
+          "accessor": "be32"
+        },
+        {
+          "type": "u32",
+          "byte-order": "big-endian",
+          "source": "net/netfilter/nft_xfrm.c",
+          "line": 226,
+          "accessor": "be32"
+        }
+      ]
+    }
+  },
+  "conflicts": {}
+}

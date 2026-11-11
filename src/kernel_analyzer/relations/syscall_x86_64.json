@@ -1,0 +1,1943 @@
+{
+  "schema": 1,
+  "abi": "x86_64",
+  "source": {
+    "project": "Linux",
+    "ref": "6628e7d4c6b25c8d18f1345e3a20d21829aae7e4",
+    "path": "arch/x86/entry/syscalls/syscall_64.tbl",
+    "sha256": "37794e7f9eb8dde12f95257c9414b0255fb008a8767be010b77717379aaa37c2",
+    "license": "GPL-2.0 WITH Linux-syscall-note"
+  },
+  "syscalls": [
+    {
+      "number": 0,
+      "name": "read",
+      "entry_point": "sys_read"
+    },
+    {
+      "number": 1,
+      "name": "write",
+      "entry_point": "sys_write"
+    },
+    {
+      "number": 2,
+      "name": "open",
+      "entry_point": "sys_open"
+    },
+    {
+      "number": 3,
+      "name": "close",
+      "entry_point": "sys_close"
+    },
+    {
+      "number": 4,
+      "name": "stat",
+      "entry_point": "sys_newstat"
+    },
+    {
+      "number": 5,
+      "name": "fstat",
+      "entry_point": "sys_newfstat"
+    },
+    {
+      "number": 6,
+      "name": "lstat",
+      "entry_point": "sys_newlstat"
+    },
+    {
+      "number": 7,
+      "name": "poll",
+      "entry_point": "sys_poll"
+    },
+    {
+      "number": 8,
+      "name": "lseek",
+      "entry_point": "sys_lseek"
+    },
+    {
+      "number": 9,
+      "name": "mmap",
+      "entry_point": "sys_mmap"
+    },
+    {
+      "number": 10,
+      "name": "mprotect",
+      "entry_point": "sys_mprotect"
+    },
+    {
+      "number": 11,
+      "name": "munmap",
+      "entry_point": "sys_munmap"
+    },
+    {
+      "number": 12,
+      "name": "brk",
+      "entry_point": "sys_brk"
+    },
+    {
+      "number": 13,
+      "name": "rt_sigaction",
+      "entry_point": "sys_rt_sigaction"
+    },
+    {
+      "number": 14,
+      "name": "rt_sigprocmask",
+      "entry_point": "sys_rt_sigprocmask"
+    },
+    {
+      "number": 15,
+      "name": "rt_sigreturn",
+      "entry_point": "sys_rt_sigreturn"
+    },
+    {
+      "number": 16,
+      "name": "ioctl",
+      "entry_point": "sys_ioctl"
+    },
+    {
+      "number": 17,
+      "name": "pread64",
+      "entry_point": "sys_pread64"
+    },
+    {
+      "number": 18,
+      "name": "pwrite64",
+      "entry_point": "sys_pwrite64"
+    },
+    {
+      "number": 19,
+      "name": "readv",
+      "entry_point": "sys_readv"
+    },
+    {
+      "number": 20,
+      "name": "writev",
+      "entry_point": "sys_writev"
+    },
+    {
+      "number": 21,
+      "name": "access",
+      "entry_point": "sys_access"
+    },
+    {
+      "number": 22,
+      "name": "pipe",
+      "entry_point": "sys_pipe"
+    },
+    {
+      "number": 23,
+      "name": "select",
+      "entry_point": "sys_select"
+    },
+    {
+      "number": 24,
+      "name": "sched_yield",
+      "entry_point": "sys_sched_yield"
+    },
+    {
+      "number": 25,
+      "name": "mremap",
+      "entry_point": "sys_mremap"
+    },
+    {
+      "number": 26,
+      "name": "msync",
+      "entry_point": "sys_msync"
+    },
+    {
+      "number": 27,
+      "name": "mincore",
+      "entry_point": "sys_mincore"
+    },
+    {
+      "number": 28,
+      "name": "madvise",
+      "entry_point": "sys_madvise"
+    },
+    {
+      "number": 29,
+      "name": "shmget",
+      "entry_point": "sys_shmget"
+    },
+    {
+      "number": 30,
+      "name": "shmat",
+      "entry_point": "sys_shmat"
+    },
+    {
+      "number": 31,
+      "name": "shmctl",
+      "entry_point": "sys_shmctl"
+    },
+    {
+      "number": 32,
+      "name": "dup",
+      "entry_point": "sys_dup"
+    },
+    {
+      "number": 33,
+      "name": "dup2",
+      "entry_point": "sys_dup2"
+    },
+    {
+      "number": 34,
+      "name": "pause",
+      "entry_point": "sys_pause"
+    },
+    {
+      "number": 35,
+      "name": "nanosleep",
+      "entry_point": "sys_nanosleep"
+    },
+    {
+      "number": 36,
+      "name": "getitimer",
+      "entry_point": "sys_getitimer"
+    },
+    {
+      "number": 37,
+      "name": "alarm",
+      "entry_point": "sys_alarm"
+    },
+    {
+      "number": 38,
+      "name": "setitimer",
+      "entry_point": "sys_setitimer"
+    },
+    {
+      "number": 39,
+      "name": "getpid",
+      "entry_point": "sys_getpid"
+    },
+    {
+      "number": 40,
+      "name": "sendfile",
+      "entry_point": "sys_sendfile64"
+    },
+    {
+      "number": 41,
+      "name": "socket",
+      "entry_point": "sys_socket"
+    },
+    {
+      "number": 42,
+      "name": "connect",
+      "entry_point": "sys_connect"
+    },
+    {
+      "number": 43,
+      "name": "accept",
+      "entry_point": "sys_accept"
+    },
+    {
+      "number": 44,
+      "name": "sendto",
+      "entry_point": "sys_sendto"
+    },
+    {
+      "number": 45,
+      "name": "recvfrom",
+      "entry_point": "sys_recvfrom"
+    },
+    {
+      "number": 46,
+      "name": "sendmsg",
+      "entry_point": "sys_sendmsg"
+    },
+    {
+      "number": 47,
+      "name": "recvmsg",
+      "entry_point": "sys_recvmsg"
+    },
+    {
+      "number": 48,
+      "name": "shutdown",
+      "entry_point": "sys_shutdown"
+    },
+    {
+      "number": 49,
+      "name": "bind",
+      "entry_point": "sys_bind"
+    },
+    {
+      "number": 50,
+      "name": "listen",
+      "entry_point": "sys_listen"
+    },
+    {
+      "number": 51,
+      "name": "getsockname",
+      "entry_point": "sys_getsockname"
+    },
+    {
+      "number": 52,
+      "name": "getpeername",
+      "entry_point": "sys_getpeername"
+    },
+    {
+      "number": 53,
+      "name": "socketpair",
+      "entry_point": "sys_socketpair"
+    },
+    {
+      "number": 54,
+      "name": "setsockopt",
+      "entry_point": "sys_setsockopt"
+    },
+    {
+      "number": 55,
+      "name": "getsockopt",
+      "entry_point": "sys_getsockopt"
+    },
+    {
+      "number": 56,
+      "name": "clone",
+      "entry_point": "sys_clone"
+    },
+    {
+      "number": 57,
+      "name": "fork",
+      "entry_point": "sys_fork"
+    },
+    {
+      "number": 58,
+      "name": "vfork",
+      "entry_point": "sys_vfork"
+    },
+    {
+      "number": 59,
+      "name": "execve",
+      "entry_point": "sys_execve"
+    },
+    {
+      "number": 60,
+      "name": "exit",
+      "entry_point": "sys_exit"
+    },
+    {
+      "number": 61,
+      "name": "wait4",
+      "entry_point": "sys_wait4"
+    },
+    {
+      "number": 62,
+      "name": "kill",
+      "entry_point": "sys_kill"
+    },
+    {
+      "number": 63,
+      "name": "uname",
+      "entry_point": "sys_newuname"
+    },
+    {
+      "number": 64,
+      "name": "semget",
+      "entry_point": "sys_semget"
+    },
+    {
+      "number": 65,
+      "name": "semop",
+      "entry_point": "sys_semop"
+    },
+    {
+      "number": 66,
+      "name": "semctl",
+      "entry_point": "sys_semctl"
+    },
+    {
+      "number": 67,
+      "name": "shmdt",
+      "entry_point": "sys_shmdt"
+    },
+    {
+      "number": 68,
+      "name": "msgget",
+      "entry_point": "sys_msgget"
+    },
+    {
+      "number": 69,
+      "name": "msgsnd",
+      "entry_point": "sys_msgsnd"
+    },
+    {
+      "number": 70,
+      "name": "msgrcv",
+      "entry_point": "sys_msgrcv"
+    },
+    {
+      "number": 71,
+      "name": "msgctl",
+      "entry_point": "sys_msgctl"
+    },
+    {
+      "number": 72,
+      "name": "fcntl",
+      "entry_point": "sys_fcntl"
+    },
+    {
+      "number": 73,
+      "name": "flock",
+      "entry_point": "sys_flock"
+    },
+    {
+      "number": 74,
+      "name": "fsync",
+      "entry_point": "sys_fsync"
+    },
+    {
+      "number": 75,
+      "name": "fdatasync",
+      "entry_point": "sys_fdatasync"
+    },
+    {
+      "number": 76,
+      "name": "truncate",
+      "entry_point": "sys_truncate"
+    },
+    {
+      "number": 77,
+      "name": "ftruncate",
+      "entry_point": "sys_ftruncate"
+    },
+    {
+      "number": 78,
+      "name": "getdents",
+      "entry_point": "sys_getdents"
+    },
+    {
+      "number": 79,
+      "name": "getcwd",
+      "entry_point": "sys_getcwd"
+    },
+    {
+      "number": 80,
+      "name": "chdir",
+      "entry_point": "sys_chdir"
+    },
+    {
+      "number": 81,
+      "name": "fchdir",
+      "entry_point": "sys_fchdir"
+    },
+    {
+      "number": 82,
+      "name": "rename",
+      "entry_point": "sys_rename"
+    },
+    {
+      "number": 83,
+      "name": "mkdir",
+      "entry_point": "sys_mkdir"
+    },
+    {
+      "number": 84,
+      "name": "rmdir",
+      "entry_point": "sys_rmdir"
+    },
+    {
+      "number": 85,
+      "name": "creat",
+      "entry_point": "sys_creat"
+    },
+    {
+      "number": 86,
+      "name": "link",
+      "entry_point": "sys_link"
+    },
+    {
+      "number": 87,
+      "name": "unlink",
+      "entry_point": "sys_unlink"
+    },
+    {
+      "number": 88,
+      "name": "symlink",
+      "entry_point": "sys_symlink"
+    },
+    {
+      "number": 89,
+      "name": "readlink",
+      "entry_point": "sys_readlink"
+    },
+    {
+      "number": 90,
+      "name": "chmod",
+      "entry_point": "sys_chmod"
+    },
+    {
+      "number": 91,
+      "name": "fchmod",
+      "entry_point": "sys_fchmod"
+    },
+    {
+      "number": 92,
+      "name": "chown",
+      "entry_point": "sys_chown"
+    },
+    {
+      "number": 93,
+      "name": "fchown",
+      "entry_point": "sys_fchown"
+    },
+    {
+      "number": 94,
+      "name": "lchown",
+      "entry_point": "sys_lchown"
+    },
+    {
+      "number": 95,
+      "name": "umask",
+      "entry_point": "sys_umask"
+    },
+    {
+      "number": 96,
+      "name": "gettimeofday",
+      "entry_point": "sys_gettimeofday"
+    },
+    {
+      "number": 97,
+      "name": "getrlimit",
+      "entry_point": "sys_getrlimit"
+    },
+    {
+      "number": 98,
+      "name": "getrusage",
+      "entry_point": "sys_getrusage"
+    },
+    {
+      "number": 99,
+      "name": "sysinfo",
+      "entry_point": "sys_sysinfo"
+    },
+    {
+      "number": 100,
+      "name": "times",
+      "entry_point": "sys_times"
+    },
+    {
+      "number": 101,
+      "name": "ptrace",
+      "entry_point": "sys_ptrace"
+    },
+    {
+      "number": 102,
+      "name": "getuid",
+      "entry_point": "sys_getuid"
+    },
+    {
+      "number": 103,
+      "name": "syslog",
+      "entry_point": "sys_syslog"
+    },
+    {
+      "number": 104,
+      "name": "getgid",
+      "entry_point": "sys_getgid"
+    },
+    {
+      "number": 105,
+      "name": "setuid",
+      "entry_point": "sys_setuid"
+    },
+    {
+      "number": 106,
+      "name": "setgid",
+      "entry_point": "sys_setgid"
+    },
+    {
+      "number": 107,
+      "name": "geteuid",
+      "entry_point": "sys_geteuid"
+    },
+    {
+      "number": 108,
+      "name": "getegid",
+      "entry_point": "sys_getegid"
+    },
+    {
+      "number": 109,
+      "name": "setpgid",
+      "entry_point": "sys_setpgid"
+    },
+    {
+      "number": 110,
+      "name": "getppid",
+      "entry_point": "sys_getppid"
+    },
+    {
+      "number": 111,
+      "name": "getpgrp",
+      "entry_point": "sys_getpgrp"
+    },
+    {
+      "number": 112,
+      "name": "setsid",
+      "entry_point": "sys_setsid"
+    },
+    {
+      "number": 113,
+      "name": "setreuid",
+      "entry_point": "sys_setreuid"
+    },
+    {
+      "number": 114,
+      "name": "setregid",
+      "entry_point": "sys_setregid"
+    },
+    {
+      "number": 115,
+      "name": "getgroups",
+      "entry_point": "sys_getgroups"
+    },
+    {
+      "number": 116,
+      "name": "setgroups",
+      "entry_point": "sys_setgroups"
+    },
+    {
+      "number": 117,
+      "name": "setresuid",
+      "entry_point": "sys_setresuid"
+    },
+    {
+      "number": 118,
+      "name": "getresuid",
+      "entry_point": "sys_getresuid"
+    },
+    {
+      "number": 119,
+      "name": "setresgid",
+      "entry_point": "sys_setresgid"
+    },
+    {
+      "number": 120,
+      "name": "getresgid",
+      "entry_point": "sys_getresgid"
+    },
+    {
+      "number": 121,
+      "name": "getpgid",
+      "entry_point": "sys_getpgid"
+    },
+    {
+      "number": 122,
+      "name": "setfsuid",
+      "entry_point": "sys_setfsuid"
+    },
+    {
+      "number": 123,
+      "name": "setfsgid",
+      "entry_point": "sys_setfsgid"
+    },
+    {
+      "number": 124,
+      "name": "getsid",
+      "entry_point": "sys_getsid"
+    },
+    {
+      "number": 125,
+      "name": "capget",
+      "entry_point": "sys_capget"
+    },
+    {
+      "number": 126,
+      "name": "capset",
+      "entry_point": "sys_capset"
+    },
+    {
+      "number": 127,
+      "name": "rt_sigpending",
+      "entry_point": "sys_rt_sigpending"
+    },
+    {
+      "number": 128,
+      "name": "rt_sigtimedwait",
+      "entry_point": "sys_rt_sigtimedwait"
+    },
+    {
+      "number": 129,
+      "name": "rt_sigqueueinfo",
+      "entry_point": "sys_rt_sigqueueinfo"
+    },
+    {
+      "number": 130,
+      "name": "rt_sigsuspend",
+      "entry_point": "sys_rt_sigsuspend"
+    },
+    {
+      "number": 131,
+      "name": "sigaltstack",
+      "entry_point": "sys_sigaltstack"
+    },
+    {
+      "number": 132,
+      "name": "utime",
+      "entry_point": "sys_utime"
+    },
+    {
+      "number": 133,
+      "name": "mknod",
+      "entry_point": "sys_mknod"
+    },
+    {
+      "number": 134,
+      "name": "uselib",
+      "entry_point": null
+    },
+    {
+      "number": 135,
+      "name": "personality",
+      "entry_point": "sys_personality"
+    },
+    {
+      "number": 136,
+      "name": "ustat",
+      "entry_point": "sys_ustat"
+    },
+    {
+      "number": 137,
+      "name": "statfs",
+      "entry_point": "sys_statfs"
+    },
+    {
+      "number": 138,
+      "name": "fstatfs",
+      "entry_point": "sys_fstatfs"
+    },
+    {
+      "number": 139,
+      "name": "sysfs",
+      "entry_point": "sys_sysfs"
+    },
+    {
+      "number": 140,
+      "name": "getpriority",
+      "entry_point": "sys_getpriority"
+    },
+    {
+      "number": 141,
+      "name": "setpriority",
+      "entry_point": "sys_setpriority"
+    },
+    {
+      "number": 142,
+      "name": "sched_setparam",
+      "entry_point": "sys_sched_setparam"
+    },
+    {
+      "number": 143,
+      "name": "sched_getparam",
+      "entry_point": "sys_sched_getparam"
+    },
+    {
+      "number": 144,
+      "name": "sched_setscheduler",
+      "entry_point": "sys_sched_setscheduler"
+    },
+    {
+      "number": 145,
+      "name": "sched_getscheduler",
+      "entry_point": "sys_sched_getscheduler"
+    },
+    {
+      "number": 146,
+      "name": "sched_get_priority_max",
+      "entry_point": "sys_sched_get_priority_max"
+    },
+    {
+      "number": 147,
+      "name": "sched_get_priority_min",
+      "entry_point": "sys_sched_get_priority_min"
+    },
+    {
+      "number": 148,
+      "name": "sched_rr_get_interval",
+      "entry_point": "sys_sched_rr_get_interval"
+    },
+    {
+      "number": 149,
+      "name": "mlock",
+      "entry_point": "sys_mlock"
+    },
+    {
+      "number": 150,
+      "name": "munlock",
+      "entry_point": "sys_munlock"
+    },
+    {
+      "number": 151,
+      "name": "mlockall",
+      "entry_point": "sys_mlockall"
+    },
+    {
+      "number": 152,
+      "name": "munlockall",
+      "entry_point": "sys_munlockall"
+    },
+    {
+      "number": 153,
+      "name": "vhangup",
+      "entry_point": "sys_vhangup"
+    },
+    {
+      "number": 154,
+      "name": "modify_ldt",
+      "entry_point": "sys_modify_ldt"
+    },
+    {
+      "number": 155,
+      "name": "pivot_root",
+      "entry_point": "sys_pivot_root"
+    },
+    {
+      "number": 156,
+      "name": "_sysctl",
+      "entry_point": "sys_ni_syscall"
+    },
+    {
+      "number": 157,
+      "name": "prctl",
+      "entry_point": "sys_prctl"
+    },
+    {
+      "number": 158,
+      "name": "arch_prctl",
+      "entry_point": "sys_arch_prctl"
+    },
+    {
+      "number": 159,
+      "name": "adjtimex",
+      "entry_point": "sys_adjtimex"
+    },
+    {
+      "number": 160,
+      "name": "setrlimit",
+      "entry_point": "sys_setrlimit"
+    },
+    {
+      "number": 161,
+      "name": "chroot",
+      "entry_point": "sys_chroot"
+    },
+    {
+      "number": 162,
+      "name": "sync",
+      "entry_point": "sys_sync"
+    },
+    {
+      "number": 163,
+      "name": "acct",
+      "entry_point": "sys_acct"
+    },
+    {
+      "number": 164,
+      "name": "settimeofday",
+      "entry_point": "sys_settimeofday"
+    },
+    {
+      "number": 165,
+      "name": "mount",
+      "entry_point": "sys_mount"
+    },
+    {
+      "number": 166,
+      "name": "umount2",
+      "entry_point": "sys_umount"
+    },
+    {
+      "number": 167,
+      "name": "swapon",
+      "entry_point": "sys_swapon"
+    },
+    {
+      "number": 168,
+      "name": "swapoff",
+      "entry_point": "sys_swapoff"
+    },
+    {
+      "number": 169,
+      "name": "reboot",
+      "entry_point": "sys_reboot"
+    },
+    {
+      "number": 170,
+      "name": "sethostname",
+      "entry_point": "sys_sethostname"
+    },
+    {
+      "number": 171,
+      "name": "setdomainname",
+      "entry_point": "sys_setdomainname"
+    },
+    {
+      "number": 172,
+      "name": "iopl",
+      "entry_point": "sys_iopl"
+    },
+    {
+      "number": 173,
+      "name": "ioperm",
+      "entry_point": "sys_ioperm"
+    },
+    {
+      "number": 174,
+      "name": "create_module",
+      "entry_point": null
+    },
+    {
+      "number": 175,
+      "name": "init_module",
+      "entry_point": "sys_init_module"
+    },
+    {
+      "number": 176,
+      "name": "delete_module",
+      "entry_point": "sys_delete_module"
+    },
+    {
+      "number": 177,
+      "name": "get_kernel_syms",
+      "entry_point": null
+    },
+    {
+      "number": 178,
+      "name": "query_module",
+      "entry_point": null
+    },
+    {
+      "number": 179,
+      "name": "quotactl",
+      "entry_point": "sys_quotactl"
+    },
+    {
+      "number": 180,
+      "name": "nfsservctl",
+      "entry_point": null
+    },
+    {
+      "number": 181,
+      "name": "getpmsg",
+      "entry_point": null
+    },
+    {
+      "number": 182,
+      "name": "putpmsg",
+      "entry_point": null
+    },
+    {
+      "number": 183,
+      "name": "afs_syscall",
+      "entry_point": null
+    },
+    {
+      "number": 184,
+      "name": "tuxcall",
+      "entry_point": null
+    },
+    {
+      "number": 185,
+      "name": "security",
+      "entry_point": null
+    },
+    {
+      "number": 186,
+      "name": "gettid",
+      "entry_point": "sys_gettid"
+    },
+    {
+      "number": 187,
+      "name": "readahead",
+      "entry_point": "sys_readahead"
+    },
+    {
+      "number": 188,
+      "name": "setxattr",
+      "entry_point": "sys_setxattr"
+    },
+    {
+      "number": 189,
+      "name": "lsetxattr",
+      "entry_point": "sys_lsetxattr"
+    },
+    {
+      "number": 190,
+      "name": "fsetxattr",
+      "entry_point": "sys_fsetxattr"
+    },
+    {
+      "number": 191,
+      "name": "getxattr",
+      "entry_point": "sys_getxattr"
+    },
+    {
+      "number": 192,
+      "name": "lgetxattr",
+      "entry_point": "sys_lgetxattr"
+    },
+    {
+      "number": 193,
+      "name": "fgetxattr",
+      "entry_point": "sys_fgetxattr"
+    },
+    {
+      "number": 194,
+      "name": "listxattr",
+      "entry_point": "sys_listxattr"
+    },
+    {
+      "number": 195,
+      "name": "llistxattr",
+      "entry_point": "sys_llistxattr"
+    },
+    {
+      "number": 196,
+      "name": "flistxattr",
+      "entry_point": "sys_flistxattr"
+    },
+    {
+      "number": 197,
+      "name": "removexattr",
+      "entry_point": "sys_removexattr"
+    },
+    {
+      "number": 198,
+      "name": "lremovexattr",
+      "entry_point": "sys_lremovexattr"
+    },
+    {
+      "number": 199,
+      "name": "fremovexattr",
+      "entry_point": "sys_fremovexattr"
+    },
+    {
+      "number": 200,
+      "name": "tkill",
+      "entry_point": "sys_tkill"
+    },
+    {
+      "number": 201,
+      "name": "time",
+      "entry_point": "sys_time"
+    },
+    {
+      "number": 202,
+      "name": "futex",
+      "entry_point": "sys_futex"
+    },
+    {
+      "number": 203,
+      "name": "sched_setaffinity",
+      "entry_point": "sys_sched_setaffinity"
+    },
+    {
+      "number": 204,
+      "name": "sched_getaffinity",
+      "entry_point": "sys_sched_getaffinity"
+    },
+    {
+      "number": 205,
+      "name": "set_thread_area",
+      "entry_point": null
+    },
+    {
+      "number": 206,
+      "name": "io_setup",
+      "entry_point": "sys_io_setup"
+    },
+    {
+      "number": 207,
+      "name": "io_destroy",
+      "entry_point": "sys_io_destroy"
+    },
+    {
+      "number": 208,
+      "name": "io_getevents",
+      "entry_point": "sys_io_getevents"
+    },
+    {
+      "number": 209,
+      "name": "io_submit",
+      "entry_point": "sys_io_submit"
+    },
+    {
+      "number": 210,
+      "name": "io_cancel",
+      "entry_point": "sys_io_cancel"
+    },
+    {
+      "number": 211,
+      "name": "get_thread_area",
+      "entry_point": null
+    },
+    {
+      "number": 212,
+      "name": "lookup_dcookie",
+      "entry_point": null
+    },
+    {
+      "number": 213,
+      "name": "epoll_create",
+      "entry_point": "sys_epoll_create"
+    },
+    {
+      "number": 214,
+      "name": "epoll_ctl_old",
+      "entry_point": null
+    },
+    {
+      "number": 215,
+      "name": "epoll_wait_old",
+      "entry_point": null
+    },
+    {
+      "number": 216,
+      "name": "remap_file_pages",
+      "entry_point": "sys_remap_file_pages"
+    },
+    {
+      "number": 217,
+      "name": "getdents64",
+      "entry_point": "sys_getdents64"
+    },
+    {
+      "number": 218,
+      "name": "set_tid_address",
+      "entry_point": "sys_set_tid_address"
+    },
+    {
+      "number": 219,
+      "name": "restart_syscall",
+      "entry_point": "sys_restart_syscall"
+    },
+    {
+      "number": 220,
+      "name": "semtimedop",
+      "entry_point": "sys_semtimedop"
+    },
+    {
+      "number": 221,
+      "name": "fadvise64",
+      "entry_point": "sys_fadvise64"
+    },
+    {
+      "number": 222,
+      "name": "timer_create",
+      "entry_point": "sys_timer_create"
+    },
+    {
+      "number": 223,
+      "name": "timer_settime",
+      "entry_point": "sys_timer_settime"
+    },
+    {
+      "number": 224,
+      "name": "timer_gettime",
+      "entry_point": "sys_timer_gettime"
+    },
+    {
+      "number": 225,
+      "name": "timer_getoverrun",
+      "entry_point": "sys_timer_getoverrun"
+    },
+    {
+      "number": 226,
+      "name": "timer_delete",
+      "entry_point": "sys_timer_delete"
+    },
+    {
+      "number": 227,
+      "name": "clock_settime",
+      "entry_point": "sys_clock_settime"
+    },
+    {
+      "number": 228,
+      "name": "clock_gettime",
+      "entry_point": "sys_clock_gettime"
+    },
+    {
+      "number": 229,
+      "name": "clock_getres",
+      "entry_point": "sys_clock_getres"
+    },
+    {
+      "number": 230,
+      "name": "clock_nanosleep",
+      "entry_point": "sys_clock_nanosleep"
+    },
+    {
+      "number": 231,
+      "name": "exit_group",
+      "entry_point": "sys_exit_group"
+    },
+    {
+      "number": 232,
+      "name": "epoll_wait",
+      "entry_point": "sys_epoll_wait"
+    },
+    {
+      "number": 233,
+      "name": "epoll_ctl",
+      "entry_point": "sys_epoll_ctl"
+    },
+    {
+      "number": 234,
+      "name": "tgkill",
+      "entry_point": "sys_tgkill"
+    },
+    {
+      "number": 235,
+      "name": "utimes",
+      "entry_point": "sys_utimes"
+    },
+    {
+      "number": 236,
+      "name": "vserver",
+      "entry_point": null
+    },
+    {
+      "number": 237,
+      "name": "mbind",
+      "entry_point": "sys_mbind"
+    },
+    {
+      "number": 238,
+      "name": "set_mempolicy",
+      "entry_point": "sys_set_mempolicy"
+    },
+    {
+      "number": 239,
+      "name": "get_mempolicy",
+      "entry_point": "sys_get_mempolicy"
+    },
+    {
+      "number": 240,
+      "name": "mq_open",
+      "entry_point": "sys_mq_open"
+    },
+    {
+      "number": 241,
+      "name": "mq_unlink",
+      "entry_point": "sys_mq_unlink"
+    },
+    {
+      "number": 242,
+      "name": "mq_timedsend",
+      "entry_point": "sys_mq_timedsend"
+    },
+    {
+      "number": 243,
+      "name": "mq_timedreceive",
+      "entry_point": "sys_mq_timedreceive"
+    },
+    {
+      "number": 244,
+      "name": "mq_notify",
+      "entry_point": "sys_mq_notify"
+    },
+    {
+      "number": 245,
+      "name": "mq_getsetattr",
+      "entry_point": "sys_mq_getsetattr"
+    },
+    {
+      "number": 246,
+      "name": "kexec_load",
+      "entry_point": "sys_kexec_load"
+    },
+    {
+      "number": 247,
+      "name": "waitid",
+      "entry_point": "sys_waitid"
+    },
+    {
+      "number": 248,
+      "name": "add_key",
+      "entry_point": "sys_add_key"
+    },
+    {
+      "number": 249,
+      "name": "request_key",
+      "entry_point": "sys_request_key"
+    },
+    {
+      "number": 250,
+      "name": "keyctl",
+      "entry_point": "sys_keyctl"
+    },
+    {
+      "number": 251,
+      "name": "ioprio_set",
+      "entry_point": "sys_ioprio_set"
+    },
+    {
+      "number": 252,
+      "name": "ioprio_get",
+      "entry_point": "sys_ioprio_get"
+    },
+    {
+      "number": 253,
+      "name": "inotify_init",
+      "entry_point": "sys_inotify_init"
+    },
+    {
+      "number": 254,
+      "name": "inotify_add_watch",
+      "entry_point": "sys_inotify_add_watch"
+    },
+    {
+      "number": 255,
+      "name": "inotify_rm_watch",
+      "entry_point": "sys_inotify_rm_watch"
+    },
+    {
+      "number": 256,
+      "name": "migrate_pages",
+      "entry_point": "sys_migrate_pages"
+    },
+    {
+      "number": 257,
+      "name": "openat",
+      "entry_point": "sys_openat"
+    },
+    {
+      "number": 258,
+      "name": "mkdirat",
+      "entry_point": "sys_mkdirat"
+    },
+    {
+      "number": 259,
+      "name": "mknodat",
+      "entry_point": "sys_mknodat"
+    },
+    {
+      "number": 260,
+      "name": "fchownat",
+      "entry_point": "sys_fchownat"
+    },
+    {
+      "number": 261,
+      "name": "futimesat",
+      "entry_point": "sys_futimesat"
+    },
+    {
+      "number": 262,
+      "name": "newfstatat",
+      "entry_point": "sys_newfstatat"
+    },
+    {
+      "number": 263,
+      "name": "unlinkat",
+      "entry_point": "sys_unlinkat"
+    },
+    {
+      "number": 264,
+      "name": "renameat",
+      "entry_point": "sys_renameat"
+    },
+    {
+      "number": 265,
+      "name": "linkat",
+      "entry_point": "sys_linkat"
+    },
+    {
+      "number": 266,
+      "name": "symlinkat",
+      "entry_point": "sys_symlinkat"
+    },
+    {
+      "number": 267,
+      "name": "readlinkat",
+      "entry_point": "sys_readlinkat"
+    },
+    {
+      "number": 268,
+      "name": "fchmodat",
+      "entry_point": "sys_fchmodat"
+    },
+    {
+      "number": 269,
+      "name": "faccessat",
+      "entry_point": "sys_faccessat"
+    },
+    {
+      "number": 270,
+      "name": "pselect6",
+      "entry_point": "sys_pselect6"
+    },
+    {
+      "number": 271,
+      "name": "ppoll",
+      "entry_point": "sys_ppoll"
+    },
+    {
+      "number": 272,
+      "name": "unshare",
+      "entry_point": "sys_unshare"
+    },
+    {
+      "number": 273,
+      "name": "set_robust_list",
+      "entry_point": "sys_set_robust_list"
+    },
+    {
+      "number": 274,
+      "name": "get_robust_list",
+      "entry_point": "sys_get_robust_list"
+    },
+    {
+      "number": 275,
+      "name": "splice",
+      "entry_point": "sys_splice"
+    },
+    {
+      "number": 276,
+      "name": "tee",
+      "entry_point": "sys_tee"
+    },
+    {
+      "number": 277,
+      "name": "sync_file_range",
+      "entry_point": "sys_sync_file_range"
+    },
+    {
+      "number": 278,
+      "name": "vmsplice",
+      "entry_point": "sys_vmsplice"
+    },
+    {
+      "number": 279,
+      "name": "move_pages",
+      "entry_point": "sys_move_pages"
+    },
+    {
+      "number": 280,
+      "name": "utimensat",
+      "entry_point": "sys_utimensat"
+    },
+    {
+      "number": 281,
+      "name": "epoll_pwait",
+      "entry_point": "sys_epoll_pwait"
+    },
+    {
+      "number": 282,
+      "name": "signalfd",
+      "entry_point": "sys_signalfd"
+    },
+    {
+      "number": 283,
+      "name": "timerfd_create",
+      "entry_point": "sys_timerfd_create"
+    },
+    {
+      "number": 284,
+      "name": "eventfd",
+      "entry_point": "sys_eventfd"
+    },
+    {
+      "number": 285,
+      "name": "fallocate",
+      "entry_point": "sys_fallocate"
+    },
+    {
+      "number": 286,
+      "name": "timerfd_settime",
+      "entry_point": "sys_timerfd_settime"
+    },
+    {
+      "number": 287,
+      "name": "timerfd_gettime",
+      "entry_point": "sys_timerfd_gettime"
+    },
+    {
+      "number": 288,
+      "name": "accept4",
+      "entry_point": "sys_accept4"
+    },
+    {
+      "number": 289,
+      "name": "signalfd4",
+      "entry_point": "sys_signalfd4"
+    },
+    {
+      "number": 290,
+      "name": "eventfd2",
+      "entry_point": "sys_eventfd2"
+    },
+    {
+      "number": 291,
+      "name": "epoll_create1",
+      "entry_point": "sys_epoll_create1"
+    },
+    {
+      "number": 292,
+      "name": "dup3",
+      "entry_point": "sys_dup3"
+    },
+    {
+      "number": 293,
+      "name": "pipe2",
+      "entry_point": "sys_pipe2"
+    },
+    {
+      "number": 294,
+      "name": "inotify_init1",
+      "entry_point": "sys_inotify_init1"
+    },
+    {
+      "number": 295,
+      "name": "preadv",
+      "entry_point": "sys_preadv"
+    },
+    {
+      "number": 296,
+      "name": "pwritev",
+      "entry_point": "sys_pwritev"
+    },
+    {
+      "number": 297,
+      "name": "rt_tgsigqueueinfo",
+      "entry_point": "sys_rt_tgsigqueueinfo"
+    },
+    {
+      "number": 298,
+      "name": "perf_event_open",
+      "entry_point": "sys_perf_event_open"
+    },
+    {
+      "number": 299,
+      "name": "recvmmsg",
+      "entry_point": "sys_recvmmsg"
+    },
+    {
+      "number": 300,
+      "name": "fanotify_init",
+      "entry_point": "sys_fanotify_init"
+    },
+    {
+      "number": 301,
+      "name": "fanotify_mark",
+      "entry_point": "sys_fanotify_mark"
+    },
+    {
+      "number": 302,
+      "name": "prlimit64",
+      "entry_point": "sys_prlimit64"
+    },
+    {
+      "number": 303,
+      "name": "name_to_handle_at",
+      "entry_point": "sys_name_to_handle_at"
+    },
+    {
+      "number": 304,
+      "name": "open_by_handle_at",
+      "entry_point": "sys_open_by_handle_at"
+    },
+    {
+      "number": 305,
+      "name": "clock_adjtime",
+      "entry_point": "sys_clock_adjtime"
+    },
+    {
+      "number": 306,
+      "name": "syncfs",
+      "entry_point": "sys_syncfs"
+    },
+    {
+      "number": 307,
+      "name": "sendmmsg",
+      "entry_point": "sys_sendmmsg"
+    },
+    {
+      "number": 308,
+      "name": "setns",
+      "entry_point": "sys_setns"
+    },
+    {
+      "number": 309,
+      "name": "getcpu",
+      "entry_point": "sys_getcpu"
+    },
+    {
+      "number": 310,
+      "name": "process_vm_readv",
+      "entry_point": "sys_process_vm_readv"
+    },
+    {
+      "number": 311,
+      "name": "process_vm_writev",
+      "entry_point": "sys_process_vm_writev"
+    },
+    {
+      "number": 312,
+      "name": "kcmp",
+      "entry_point": "sys_kcmp"
+    },
+    {
+      "number": 313,
+      "name": "finit_module",
+      "entry_point": "sys_finit_module"
+    },
+    {
+      "number": 314,
+      "name": "sched_setattr",
+      "entry_point": "sys_sched_setattr"
+    },
+    {
+      "number": 315,
+      "name": "sched_getattr",
+      "entry_point": "sys_sched_getattr"
+    },
+    {
+      "number": 316,
+      "name": "renameat2",
+      "entry_point": "sys_renameat2"
+    },
+    {
+      "number": 317,
+      "name": "seccomp",
+      "entry_point": "sys_seccomp"
+    },
+    {
+      "number": 318,
+      "name": "getrandom",
+      "entry_point": "sys_getrandom"
+    },
+    {
+      "number": 319,
+      "name": "memfd_create",
+      "entry_point": "sys_memfd_create"
+    },
+    {
+      "number": 320,
+      "name": "kexec_file_load",
+      "entry_point": "sys_kexec_file_load"
+    },
+    {
+      "number": 321,
+      "name": "bpf",
+      "entry_point": "sys_bpf"
+    },
+    {
+      "number": 322,
+      "name": "execveat",
+      "entry_point": "sys_execveat"
+    },
+    {
+      "number": 323,
+      "name": "userfaultfd",
+      "entry_point": "sys_userfaultfd"
+    },
+    {
+      "number": 324,
+      "name": "membarrier",
+      "entry_point": "sys_membarrier"
+    },
+    {
+      "number": 325,
+      "name": "mlock2",
+      "entry_point": "sys_mlock2"
+    },
+    {
+      "number": 326,
+      "name": "copy_file_range",
+      "entry_point": "sys_copy_file_range"
+    },
+    {
+      "number": 327,
+      "name": "preadv2",
+      "entry_point": "sys_preadv2"
+    },
+    {
+      "number": 328,
+      "name": "pwritev2",
+      "entry_point": "sys_pwritev2"
+    },
+    {
+      "number": 329,
+      "name": "pkey_mprotect",
+      "entry_point": "sys_pkey_mprotect"
+    },
+    {
+      "number": 330,
+      "name": "pkey_alloc",
+      "entry_point": "sys_pkey_alloc"
+    },
+    {
+      "number": 331,
+      "name": "pkey_free",
+      "entry_point": "sys_pkey_free"
+    },
+    {
+      "number": 332,
+      "name": "statx",
+      "entry_point": "sys_statx"
+    },
+    {
+      "number": 333,
+      "name": "io_pgetevents",
+      "entry_point": "sys_io_pgetevents"
+    },
+    {
+      "number": 334,
+      "name": "rseq",
+      "entry_point": "sys_rseq"
+    },
+    {
+      "number": 335,
+      "name": "uretprobe",
+      "entry_point": "sys_uretprobe"
+    },
+    {
+      "number": 336,
+      "name": "uprobe",
+      "entry_point": "sys_uprobe"
+    },
+    {
+      "number": 424,
+      "name": "pidfd_send_signal",
+      "entry_point": "sys_pidfd_send_signal"
+    },
+    {
+      "number": 425,
+      "name": "io_uring_setup",
+      "entry_point": "sys_io_uring_setup"
+    },
+    {
+      "number": 426,
+      "name": "io_uring_enter",
+      "entry_point": "sys_io_uring_enter"
+    },
+    {
+      "number": 427,
+      "name": "io_uring_register",
+      "entry_point": "sys_io_uring_register"
+    },
+    {
+      "number": 428,
+      "name": "open_tree",
+      "entry_point": "sys_open_tree"
+    },
+    {
+      "number": 429,
+      "name": "move_mount",
+      "entry_point": "sys_move_mount"
+    },
+    {
+      "number": 430,
+      "name": "fsopen",
+      "entry_point": "sys_fsopen"
+    },
+    {
+      "number": 431,
+      "name": "fsconfig",
+      "entry_point": "sys_fsconfig"
+    },
+    {
+      "number": 432,
+      "name": "fsmount",
+      "entry_point": "sys_fsmount"
+    },
+    {
+      "number": 433,
+      "name": "fspick",
+      "entry_point": "sys_fspick"
+    },
+    {
+      "number": 434,
+      "name": "pidfd_open",
+      "entry_point": "sys_pidfd_open"
+    },
+    {
+      "number": 435,
+      "name": "clone3",
+      "entry_point": "sys_clone3"
+    },
+    {
+      "number": 436,
+      "name": "close_range",
+      "entry_point": "sys_close_range"
+    },
+    {
+      "number": 437,
+      "name": "openat2",
+      "entry_point": "sys_openat2"
+    },
+    {
+      "number": 438,
+      "name": "pidfd_getfd",
+      "entry_point": "sys_pidfd_getfd"
+    },
+    {
+      "number": 439,
+      "name": "faccessat2",
+      "entry_point": "sys_faccessat2"
+    },
+    {
+      "number": 440,
+      "name": "process_madvise",
+      "entry_point": "sys_process_madvise"
+    },
+    {
+      "number": 441,
+      "name": "epoll_pwait2",
+      "entry_point": "sys_epoll_pwait2"
+    },
+    {
+      "number": 442,
+      "name": "mount_setattr",
+      "entry_point": "sys_mount_setattr"
+    },
+    {
+      "number": 443,
+      "name": "quotactl_fd",
+      "entry_point": "sys_quotactl_fd"
+    },
+    {
+      "number": 444,
+      "name": "landlock_create_ruleset",
+      "entry_point": "sys_landlock_create_ruleset"
+    },
+    {
+      "number": 445,
+      "name": "landlock_add_rule",
+      "entry_point": "sys_landlock_add_rule"
+    },
+    {
+      "number": 446,
+      "name": "landlock_restrict_self",
+      "entry_point": "sys_landlock_restrict_self"
+    },
+    {
+      "number": 447,
+      "name": "memfd_secret",
+      "entry_point": "sys_memfd_secret"
+    },
+    {
+      "number": 448,
+      "name": "process_mrelease",
+      "entry_point": "sys_process_mrelease"
+    },
+    {
+      "number": 449,
+      "name": "futex_waitv",
+      "entry_point": "sys_futex_waitv"
+    },
+    {
+      "number": 450,
+      "name": "set_mempolicy_home_node",
+      "entry_point": "sys_set_mempolicy_home_node"
+    },
+    {
+      "number": 451,
+      "name": "cachestat",
+      "entry_point": "sys_cachestat"
+    },
+    {
+      "number": 452,
+      "name": "fchmodat2",
+      "entry_point": "sys_fchmodat2"
+    },
+    {
+      "number": 453,
+      "name": "map_shadow_stack",
+      "entry_point": "sys_map_shadow_stack"
+    },
+    {
+      "number": 454,
+      "name": "futex_wake",
+      "entry_point": "sys_futex_wake"
+    },
+    {
+      "number": 455,
+      "name": "futex_wait",
+      "entry_point": "sys_futex_wait"
+    },
+    {
+      "number": 456,
+      "name": "futex_requeue",
+      "entry_point": "sys_futex_requeue"
+    },
+    {
+      "number": 457,
+      "name": "statmount",
+      "entry_point": "sys_statmount"
+    },
+    {
+      "number": 458,
+      "name": "listmount",
+      "entry_point": "sys_listmount"
+    },
+    {
+      "number": 459,
+      "name": "lsm_get_self_attr",
+      "entry_point": "sys_lsm_get_self_attr"
+    },
+    {
+      "number": 460,
+      "name": "lsm_set_self_attr",
+      "entry_point": "sys_lsm_set_self_attr"
+    },
+    {
+      "number": 461,
+      "name": "lsm_list_modules",
+      "entry_point": "sys_lsm_list_modules"
+    },
+    {
+      "number": 462,
+      "name": "mseal",
+      "entry_point": "sys_mseal"
+    },
+    {
+      "number": 463,
+      "name": "setxattrat",
+      "entry_point": "sys_setxattrat"
+    },
+    {
+      "number": 464,
+      "name": "getxattrat",
+      "entry_point": "sys_getxattrat"
+    },
+    {
+      "number": 465,
+      "name": "listxattrat",
+      "entry_point": "sys_listxattrat"
+    },
+    {
+      "number": 466,
+      "name": "removexattrat",
+      "entry_point": "sys_removexattrat"
+    },
+    {
+      "number": 467,
+      "name": "open_tree_attr",
+      "entry_point": "sys_open_tree_attr"
+    },
+    {
+      "number": 468,
+      "name": "file_getattr",
+      "entry_point": "sys_file_getattr"
+    },
+    {
+      "number": 469,
+      "name": "file_setattr",
+      "entry_point": "sys_file_setattr"
+    },
+    {
+      "number": 470,
+      "name": "listns",
+      "entry_point": "sys_listns"
+    },
+    {
+      "number": 471,
+      "name": "rseq_slice_yield",
+      "entry_point": "sys_rseq_slice_yield"
+    },
+    {
+      "number": 472,
+      "name": "fchroot",
+      "entry_point": "sys_fchroot"
+    }
+  ]
+}
