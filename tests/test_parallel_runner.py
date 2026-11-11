@@ -231,14 +231,11 @@ def test_installed_runtime_entry_point_uses_isolated_worker(monkeypatch):
     assert isinstance(default_registry().get("runtime"), ProcessAdapter)
 
 
-def test_duplicate_installed_runtime_is_rejected(monkeypatch):
+def test_duplicate_external_runtime_does_not_override_builtin(monkeypatch):
     from types import SimpleNamespace
 
     from memory_analyzer.sdk.runner.registry import default_registry
-    from memory_analyzer.sdk.util import SDKError
-
     monkeypatch.setattr("importlib.metadata.entry_points", lambda **kwargs: [
         SimpleNamespace(value="tests.worker_fixtures:CoreRuntime"), SimpleNamespace(value="other:Runtime"),
     ])
-    with pytest.raises(SDKError, match="Multiple installed"):
-        default_registry()
+    assert default_registry().get("runtime").factory == "memory_analyzer.sdk.integrations.go_runtime.adapter:GoAdapter"

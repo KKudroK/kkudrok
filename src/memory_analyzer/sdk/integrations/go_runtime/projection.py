@@ -105,16 +105,18 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
                         "status": "captured", "record_id": identity,
                     }]})
 
+        goroutine_details = []
         for index, goroutine in enumerate(runtime.goroutines.records):
-            # A single goroutine is bounded by native frame/read limits. Files
-            # stay independently queryable without loading runtime-state.json.
-            payload = {"address": hex(goroutine.address), "goid": goroutine.goid,
+            payload = {"address": None if goroutine.address is None else hex(goroutine.address), "goid": goroutine.goid,
                        "status": goroutine.status, "context_source": goroutine.context_source,
                        "frames": [_frame_summary(frame) for frame in goroutine.frames],
                        "fields": _summary(goroutine.fields), "completion": goroutine.completion,
                        "issues": list(goroutine.issues)}
-            filename = f"goroutine-{index:08d}.json"
-            atomic_json(detail_dir / filename, {"records": [payload]})
+            filename = f"goroutines-{index // 100:08d}.json"
+            goroutine_details.append(payload)
+            if len(goroutine_details) == 100 or index + 1 == len(runtime.goroutines.records):
+                atomic_json(detail_dir / filename, {"records": goroutine_details})
+                goroutine_details = []
             fields = goroutine.fields
             top = goroutine.frames[0] if goroutine.frames else {}
 
@@ -123,12 +125,13 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
                 return hex(field.value) if field is not None and type(field.value) is int else None
 
             yield ResultBatch(tables={"goroutines": [{
-                "target_id": target.target_id, "goid": str(goroutine.goid), "g_address": hex(goroutine.address),
+                "target_id": target.target_id, "goid": "" if goroutine.goid is None else str(goroutine.goid),
+                "g_address": payload["address"],
                 "atomicstatus": fields.get("atomicstatus"), "status_label": fields.get("state_name"),
-                "waitreason": fields.get("waitreason_name"), "top_func_name": top.get("function_name"),
+                "waitreason": fields.get("waitreason_name"), "top_func_name": top.get("name", top.get("function_name")),
                 "top_pc": hex(top["raw_pc"]) if type(top.get("raw_pc")) is int else None,
                 "stack_lo": stack("lo"), "stack_hi": stack("hi"), "frame_count": len(goroutine.frames),
-                "detail_file": f"{relative}/{filename}", "json_pointer": "/records/0",
+                "detail_file": f"{relative}/{filename}", "json_pointer": f"/records/{index % 100}",
             }]})
 
         for index, view in enumerate(runtime.objects):

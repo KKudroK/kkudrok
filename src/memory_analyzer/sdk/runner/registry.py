@@ -36,13 +36,5 @@ def default_registry():
 
     registry = AnalyzerRegistry()
     registry.register(KernelAdapter())
-    from importlib.metadata import entry_points
-
-    installed = list(entry_points(group="kkudrok.analyzers", name="runtime"))
-    if len(installed) > 1:
-        raise SDKError("duplicate_engine", "Multiple installed runtime adapters")
-    if installed:
-        registry.register_process("runtime", installed[0].value)
-    else:
-        registry.register(RuntimeAdapter())
+    registry.register(RuntimeAdapter())
     return registry

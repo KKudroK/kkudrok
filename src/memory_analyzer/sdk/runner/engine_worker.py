@@ -1,4 +1,4 @@
-"""Process entry point for installed Go/runtime adapters. No analyzer bundled."""
+"""Process entry point for built-in and explicitly registered adapters."""
 
 import importlib
 import sys
