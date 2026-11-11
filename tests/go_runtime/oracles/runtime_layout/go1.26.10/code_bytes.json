@@ -1,0 +1,526 @@
+{
+  "anchor_symbols": {
+    "runtime.allglen": {
+      "Name": "runtime.allglen",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 14,
+      "Value": 8100520,
+      "Size": 8,
+      "Version": "",
+      "Library": ""
+    },
+    "runtime.allglock": {
+      "Name": "runtime.allglock",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 14,
+      "Value": 8100512,
+      "Size": 8,
+      "Version": "",
+      "Library": ""
+    },
+    "runtime.allgptr": {
+      "Name": "runtime.allgptr",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 13,
+      "Value": 7945032,
+      "Size": 8,
+      "Version": "",
+      "Library": ""
+    },
+    "runtime.allgs": {
+      "Name": "runtime.allgs",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 13,
+      "Value": 7946864,
+      "Size": 24,
+      "Version": "",
+      "Library": ""
+    },
+    "runtime.writeBarrier": {
+      "Name": "runtime.writeBarrier",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 14,
+      "Value": 8101104,
+      "Size": 16,
+      "Version": "",
+      "Library": ""
+    }
+  },
+  "authority_limit": "ELF symbols and DWARF are verifier ground truth only; not production discovery inputs",
+  "elf": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/oracles/runtime_layout/go1.26.10/fixture.elf",
+  "elf_sha256": "09c2ab2322b419fbc2dfe45a3bb229d35275665c7762f7e91d83f6af77f83344",
+  "functions": [
+    {
+      "name": "runtime.allgadd",
+      "start": 4509856,
+      "end": 4510202,
+      "size": 346,
+      "bytes_hex": "493b66100f863c010000554889e54883ec48908b88900000000f1f800000000085c90f840801000048894424589090488d05cac93600e8a5f8fcff488b0d9e713400488b1d8f71340048ffc3488b057d7134004839d9733bbf01000000488d353cb81500e89744030048890d70713400833dd9cb3600007413488b0d50713400e81b90030049890349894b084889053d71340048891d3e713400833dafcb3600007507488b542458eb16488b4cd8f8e8ec8f0300488b54245849891349894b08488954d8f84885db7661488b1dff70340048391dd0693400742a90803d6ecb360000741648895c2440488d05b8693400e8cbff0200488b5c2440488d0da7693400488719488b0dcd703400488d15f6c8360048870a9090488d05e2c836006690e81bfcfcff4883c4485dc3e810930300488d05aae81800bb190000000f1f4000e8bb260300904889442408e8d0750300488b442408e9a6feffff",
+      "dwarf_lines": [
+        {
+          "address": 4509856,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 688,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509870,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 688,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509874,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 1208,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509875,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/internal/runtime/atomic/types.go",
+          "line": 194,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509881,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/internal/runtime/atomic/types.go",
+          "line": 194,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509888,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 689,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509890,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 689,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509901,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 693,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509902,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lock_spinbit.go",
+          "line": 152,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509903,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lockrank_off.go",
+          "line": 24,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509915,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 694,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4509922,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 694,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510003,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 694,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510010,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 694,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510053,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 695,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510056,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 695,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510058,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 695,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510065,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 695,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510074,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 696,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510075,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/atomic_pointer.go",
+          "line": 43,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510082,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/atomic_pointer.go",
+          "line": 43,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510084,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 695,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510089,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/atomic_pointer.go",
+          "line": 44,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510101,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/atomic_pointer.go",
+          "line": 49,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510106,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/atomic_pointer.go",
+          "line": 49,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510113,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/atomic_pointer.go",
+          "line": 49,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510116,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 698,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510123,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 698,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510133,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 699,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510134,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lock_spinbit.go",
+          "line": 261,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510135,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lockrank_off.go",
+          "line": 35,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510142,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lockrank_off.go",
+          "line": 35,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510144,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lockrank_off.go",
+          "line": 35,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510149,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 700,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510155,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 695,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510160,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 690,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510167,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 690,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510176,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 690,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510182,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 688,
+          "column": 0,
+          "end_sequence": false
+        }
+      ]
+    },
+    {
+      "name": "runtime.forEachG",
+      "start": 4510208,
+      "end": 4510357,
+      "size": 149,
+      "bytes_hex": "493b6610767b554889e54883ec2048894424309090488d0584c836000f1f4000e85bf7fcff488b0d4470340048894c2418488b1540703400488954241031c090eb254889442408488b04c1488b542430488b0affd1488b44240848ffc0488b4c2418488b5424104839d07cd69090488d052bc83600e866fbfcff4883c4205d90c34889442408e835750300488b442408e96bffffff",
+      "dwarf_lines": [
+        {
+          "address": 4510208,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 731,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510218,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 731,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510222,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 733,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510227,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 732,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510228,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lock_spinbit.go",
+          "line": 152,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510229,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lockrank_off.go",
+          "line": 24,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510236,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lockrank_off.go",
+          "line": 24,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510240,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lockrank_off.go",
+          "line": 24,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510245,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 733,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510252,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 733,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510283,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 734,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510288,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 734,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510293,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 733,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510298,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 733,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510311,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 733,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510314,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 733,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510316,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 736,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510317,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lock_spinbit.go",
+          "line": 261,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510318,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/lockrank_off.go",
+          "line": 35,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510330,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 737,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510335,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 737,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510336,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 737,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510337,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/dump/go126_patch_matrix_20261108_191933/toolchains/go1.26.10/go/src/runtime/proc.go",
+          "line": 731,
+          "column": 0,
+          "end_sequence": false
+        }
+      ]
+    }
+  ],
+  "other_function_symbols_inside_ranges": {
+    "runtime.allgadd": [],
+    "runtime.forEachG": []
+  },
+  "schema": "verifier-only-elf-symbol-dwarf-code-v1"
+}

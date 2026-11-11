@@ -1,0 +1,519 @@
+{
+  "anchor_symbols": {
+    "runtime.allglen": {
+      "Name": "runtime.allglen",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 14,
+      "Value": 8161744,
+      "Size": 8,
+      "Version": "",
+      "Library": ""
+    },
+    "runtime.allglock": {
+      "Name": "runtime.allglock",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 14,
+      "Value": 8161736,
+      "Size": 8,
+      "Version": "",
+      "Library": ""
+    },
+    "runtime.allgptr": {
+      "Name": "runtime.allgptr",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 13,
+      "Value": 8005880,
+      "Size": 8,
+      "Version": "",
+      "Library": ""
+    },
+    "runtime.allgs": {
+      "Name": "runtime.allgs",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 13,
+      "Value": 8008080,
+      "Size": 24,
+      "Version": "",
+      "Library": ""
+    },
+    "runtime.writeBarrier": {
+      "Name": "runtime.writeBarrier",
+      "Info": 17,
+      "Other": 0,
+      "HasVersion": false,
+      "VersionIndex": 0,
+      "Section": 14,
+      "Value": 8162336,
+      "Size": 16,
+      "Version": "",
+      "Library": ""
+    }
+  },
+  "authority_limit": "ELF symbols and DWARF are verifier ground truth only; not production discovery inputs",
+  "elf": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/oracles/runtime_layout/go1.27.3/fixture.elf",
+  "elf_sha256": "97bbe1ebe3ecb8be16b9114ee521200852245eb868f7a79d995f18c9755f1498",
+  "functions": [
+    {
+      "name": "runtime.allgadd",
+      "start": 4510336,
+      "end": 4510682,
+      "size": 346,
+      "bytes_hex": "493b66100f863c010000554889e54883ec488b88900000000f1f84000000000085c90f840801000048894424589090488d0512b73700e8e5e3fcff488b0dde5e3500488b1dcf5e350048ffc3488b05bd5e35004839d9733bbf01000000488d356cdf2c00e8d765030048890db05e3500833d29b93700007413488b0d905e3500e85baa030049890349894b084889057d5e350048891d7e5e3500833dffb83700007507488b542458eb16488b4cd8f8e82caa0300488b54245849891349894b08488954d8f84885db7661488b1d3f5e350048391da0553500742a90803dbeb8370000741648895c2440488d0588553500e8cb220300488b5c2440488d0d77553500488719488b0d0d5e3500488d153eb6370048870a9090488d052ab637006690e87be7fcff4883c4485dc3e850ad0300488d054a531400bb190000000f1f4000e81b490300904889442408e8f0900300488b442408e9a6feffff",
+      "dwarf_lines": [
+        {
+          "address": 4510336,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 700,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510350,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 700,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510354,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 1221,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510360,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 1221,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510368,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 701,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510370,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 701,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510381,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 705,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510382,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lock_spinbit.go",
+          "line": 161,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510383,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lockrank_off.go",
+          "line": 24,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510395,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 706,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510402,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 706,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510483,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 706,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510490,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 706,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510533,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 707,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510536,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 707,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510538,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 707,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510545,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 707,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510554,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 708,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510555,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/atomic_pointer.go",
+          "line": 43,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510562,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/atomic_pointer.go",
+          "line": 43,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510564,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 707,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510569,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/atomic_pointer.go",
+          "line": 44,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510581,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/atomic_pointer.go",
+          "line": 49,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510586,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/atomic_pointer.go",
+          "line": 49,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510593,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/atomic_pointer.go",
+          "line": 49,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510596,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 710,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510603,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 710,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510613,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 711,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510614,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lock_spinbit.go",
+          "line": 270,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510615,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lockrank_off.go",
+          "line": 36,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510622,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lockrank_off.go",
+          "line": 36,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510624,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lockrank_off.go",
+          "line": 36,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510629,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 712,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510635,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 707,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510640,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 702,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510647,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 702,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510656,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 702,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510662,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 700,
+          "column": 0,
+          "end_sequence": false
+        }
+      ]
+    },
+    {
+      "name": "runtime.forEachG",
+      "start": 4510688,
+      "end": 4510837,
+      "size": 149,
+      "bytes_hex": "493b6610767b554889e54883ec2048894424309090488d05ccb537000f1f4000e89be2fcff488b0d845d350048894c2418488b15805d3500488954241031c090eb254889442408488b04c1488b542430488b0affd1488b44240848ffc0488b4c2418488b5424104839d07cd69090488d0573b53700e8c6e6fcff4883c4205d90c34889442408e855900300488b442408e96bffffff",
+      "dwarf_lines": [
+        {
+          "address": 4510688,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 743,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510698,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 743,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510702,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 745,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510707,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 744,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510708,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lock_spinbit.go",
+          "line": 161,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510709,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lockrank_off.go",
+          "line": 24,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510716,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lockrank_off.go",
+          "line": 24,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510720,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lockrank_off.go",
+          "line": 24,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510725,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 745,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510732,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 745,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510763,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 746,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510768,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 746,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510773,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 745,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510778,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 745,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510791,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 745,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510794,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 745,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510796,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 748,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510797,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lock_spinbit.go",
+          "line": 270,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510798,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/lockrank_off.go",
+          "line": 36,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510810,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 749,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510815,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 749,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510816,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 749,
+          "column": 0,
+          "end_sequence": false
+        },
+        {
+          "address": 4510817,
+          "file": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/integration/portable-input-20261111/toolchains/go1.27.3/go/src/runtime/proc.go",
+          "line": 743,
+          "column": 0,
+          "end_sequence": false
+        }
+      ]
+    }
+  ],
+  "other_function_symbols_inside_ranges": {
+    "runtime.allgadd": [],
+    "runtime.forEachG": []
+  },
+  "schema": "verifier-only-elf-symbol-dwarf-code-v1"
+}
