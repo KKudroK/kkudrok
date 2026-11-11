@@ -7,8 +7,8 @@ import pytest
 
 from memory_analyzer.sdk.contracts import AnalysisRequest, EngineResult, ReadRequest
 from memory_analyzer.sdk.runner.registry import AnalyzerRegistry
-from memory_analyzer.sdk.runner.runtime_adapter import RuntimeAdapter
 from memory_analyzer.sdk.util import now
+from tests.unconnected_runtime import UnconnectedRuntime
 
 
 def write_json(path, value):
@@ -147,7 +147,7 @@ class FixtureEngine:
 def registry():
     registry = AnalyzerRegistry()
     registry.register(FixtureEngine())
-    registry.register(RuntimeAdapter())
+    registry.register(UnconnectedRuntime())
     return registry
 
 

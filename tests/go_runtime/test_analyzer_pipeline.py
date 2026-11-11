@@ -1,3 +1,4 @@
+import os
 """Single-session pipeline behavior over small real PodDump inputs."""
 from contextlib import contextmanager, redirect_stdout, redirect_stderr
 import importlib
@@ -221,12 +222,13 @@ class AnalyzerPipelineTests(unittest.TestCase):
             process = subprocess.Popen([sys.executable, '-m', 'go_runtime_analyzer.runtime_analyzer', '--format', 'json',
                 '--core', str(core), '--manifest', str(manifest),
                 '--out', str(Path(directory) / 'results')],
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                env={**os.environ, "PYTHONUTF8": "1"})
             process.stdout.close()
             error = process.stderr.read().decode()
             process.stderr.close()
             self.assertEqual(process.wait(), 1)
-            self.assertEqual(json.loads(error)['error']['type'], 'BrokenPipeError')
+            self.assertIn(json.loads(error)['error']['type'], ('BrokenPipeError', 'OSError') if os.name == 'nt' else ('BrokenPipeError',))
             self.assertNotIn('Exception ignored', error)
 
     def test_summary_bounds_issue_samples_and_preserves_full_layer_reasons(self):

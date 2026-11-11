@@ -28,6 +28,9 @@ class CoreFile:
     def __init__(self, path, limits=None):
         self.limits = limits or InputLimits()
         self.path = Path(path)
+        # Path stat and fstat can report different ctime meanings on Windows.
+        # Retain each observation for comparisons through the same API.
+        self.initial_path_stat = self.path.stat()
         self._lock = Lock()
         self._pread = getattr(os, 'pread', None)
         self._file = self.path.open('rb', buffering=0)

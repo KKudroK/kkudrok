@@ -1,3 +1,4 @@
+import os
 from contextlib import redirect_stdout, redirect_stderr
 import importlib
 import io
@@ -96,12 +97,13 @@ class CLIFailureTests(unittest.TestCase):
             core, manifest = pipeline.AnalyzerPipelineTests().fixture(directory)
             process = subprocess.Popen([sys.executable, '-m', 'go_runtime_analyzer.runtime_analyzer',
                 '--core', str(core), '--manifest', str(manifest), '--out', str(Path(directory) / 'out')],
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                env={**os.environ, "PYTHONUTF8": "1"})
             process.stdout.close()
             error = process.stderr.read().decode()
             process.stderr.close()
             self.assertEqual(process.wait(), 1)
-            self.assertIn('BrokenPipeError', error)
+            self.assertTrue(any(kind in error for kind in (('BrokenPipeError', 'OSError') if os.name == 'nt' else ('BrokenPipeError',))))
             self.assertNotIn('Exception ignored', error)
             self.assertNotIn('Traceback', error)
 

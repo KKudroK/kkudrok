@@ -159,7 +159,8 @@ class ProcessMemory:
         try:
             changed = (self.capture.input_changed
                 or stat_identity(os.fstat(self._core.fd)) != stat_identity(self._core.initial_stat)
-                or stat_identity(self._core.path.stat()) != stat_identity(self._core.initial_stat)
+                or stat_identity(self._core.initial_stat)[:4] != stat_identity(self._core.initial_path_stat)[:4]
+                or stat_identity(self._core.path.stat()) != stat_identity(self._core.initial_path_stat)
                 or stat_identity(self._manifest_path.stat()) != stat_identity(self._manifest_stat))
         except OSError:
             changed = True

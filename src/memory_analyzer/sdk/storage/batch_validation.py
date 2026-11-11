@@ -8,6 +8,7 @@ TABLE_ORDER = (
     "code_ranges",
     "code_representations",
     "runtime_objects",
+    "goroutines",
     "target_observations",
     "evidence_links",
 )
@@ -69,6 +70,19 @@ class BatchValidator:
             raise SDKError("wrong_evidence_input", "Evidence belongs to a different input")
 
     def row(self, table, row):
+        if table == "goroutines":
+            if self.engine != "runtime":
+                raise SDKError("wrong_evidence_owner", "Goroutines belong to the runtime engine")
+            if not row.get("target_id"):
+                raise SDKError("unknown_target", "Goroutines require a validated process target")
+            self.scope(row["target_id"], None)
+            path = row.get("detail_file", "")
+            if not path.startswith("details/runtime/") or not self.db.execute(
+                "SELECT 1 FROM artifacts WHERE path=?", (path,)
+            ).fetchone():
+                raise SDKError("wrong_artifact_owner", "Register runtime goroutine details before indexing")
+            if not isinstance(row.get("json_pointer"), str) or not row["json_pointer"].startswith("/"):
+                raise SDKError("invalid_json_pointer", "Goroutine detail needs an explicit JSON pointer")
         if table in ("code_units", "runtime_objects", "target_observations"):
             self.scope(row.get("target_id"), row.get("input_id"))
             if row.get("record_id"):

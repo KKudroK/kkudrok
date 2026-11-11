@@ -2,13 +2,13 @@
 
 PodDump의 프로세스 메모리와 KernelDump의 커널 메모리를 함께 받아 분석하는 오프라인 도구입니다. 분석 결과를 저장한 뒤 필요한 프로세스·열린 파일·소켓·스레드·커널 로그를 찾아봅니다.
 
-Python에서 공통 기능을 호출하는 SDK와 명령줄 도구인 CLI를 제공합니다. 기존 커널 분석기는 이 저장소에 포함돼 있습니다. **런타임 분석 로직은 아직 연결하지 않았습니다.** `runtime`과 `goroutines`는 `unconnected`로 표시합니다.
+Python에서 공통 기능을 호출하는 SDK와 명령줄 도구인 CLI를 제공합니다. 커널 분석기와 Go 런타임 분석기를 함께 포함합니다. 기본 `runtime`은 내장 Go 분석기로 실행하며 함수, 객체, 고루틴과 스택을 저장합니다. 지원 범위와 검증 근거는 [Go 런타임 통합](docs/go_runtime_integration.md)에 있습니다.
 
 폴더 구조와 모든 구현 파일의 역할은 [구현 명세](docs/implementation_specification.md)에 있습니다. 외부 프로토콜 자료의 출처와 이용 조건은 [원래 고지](third_party_protocols.txt)와 `licenses/`에 보존합니다.
 
 ## 설치
 
-[GitHub Release](https://github.com/KKudroK/kkudrok/releases)에서 Windows x64용 wheel과 소스 배포본을 받을 수 있습니다. Python 3.11 이상이 설치된 Windows에서는 내려받은 wheel로 설치합니다.
+[GitHub Release](https://github.com/KKudroK/kkudrok/releases)에는 기존 Windows x64용 배포본이 있습니다. 내장 Go 분석기를 사용하려면 이 브랜치에서 설치하거나 이 브랜치로 빌드한 wheel을 사용합니다. Python 3.11 이상이 설치된 Windows에서는 내려받은 wheel로 설치합니다.
 
 ```powershell
 python -m pip install ./kkudrok-0.1.0-cp311-abi3-win_amd64.whl
@@ -25,7 +25,7 @@ python -m venv .venv
 .venv\Scripts\kkudrok.exe --help
 ```
 
-Linux에서는 `.venv/bin/python`, `.venv/bin/kkudrok`을 사용합니다. `python -m memory_analyzer`도 같은 명령을 실행합니다. 별도 서버·WSL·Docker·다른 분석기 저장소는 필요하지 않습니다. 코드·가상환경·입력을 C드라이브에 두면 D드라이브 없이 실행할 수 있습니다.
+Linux와 macOS에서는 `.venv/bin/python`, `.venv/bin/kkudrok`을 사용합니다. `python -m memory_analyzer`도 같은 명령을 실행합니다. 별도 서버·WSL·Docker·다른 분석기 저장소는 필요하지 않습니다. 코드·가상환경·입력을 C드라이브에 두면 D드라이브 없이 실행할 수 있습니다.
 
 반복되는 메모리 읽기와 주소 계산은 Rust 확장을 자동으로 사용합니다. Python에서 Rust 함수를 부르는 연결에 PyO3를 사용합니다. 실제 사용 정보는 `show summary --json`의 기록에서 확인합니다. 설치 확인은 아래 명령으로 합니다. 전체 분석 비교와 파일별 역할은 [PyO3 구현·성능](docs/pyo3_acceleration.md)에 있습니다.
 
@@ -37,7 +37,7 @@ Linux에서는 `.venv/bin/python`, `.venv/bin/kkudrok`을 사용합니다. `pyth
 
 ## CLI 표시
 
-도움말·진행 단계·표 제목·상태 안내는 영어로 표시합니다. 입력 검사 뒤 런타임과 커널 작업을 함께 시작하고, 각각의 진행 상태를 표시합니다. 실행 중인 줄에는 움직이는 표시와 경과 시간이 나오며, 끝나면 실제 결과 개수와 저장 위치를 보여줍니다. 연결되지 않은 런타임은 `NOT CONNECTED`로 표시합니다.
+도움말·진행 단계·표 제목·상태 안내는 영어로 표시합니다. 입력 검사 뒤 런타임과 커널 작업을 함께 시작하고, 각각의 진행 상태를 표시합니다. 실행 중인 줄에는 움직이는 표시와 경과 시간이 나오며, 끝나면 실제 결과 개수와 저장 위치를 보여줍니다. 런타임 미지원과 미수집은 각각 지원 상태에 남깁니다.
 
 ```powershell
 kkudrok --help
@@ -111,7 +111,7 @@ kkudrok show code --out outputs/case_001
 kkudrok show code --engine runtime --out outputs/case_001
 ```
 
-목록의 자원·코드 ID를 `show resource <ID>`, `show code <ID>`에 넣으면 근거를 봅니다. 긴 내용은 `--json`으로 전체를 받습니다. 런타임 결과는 연결 전까지 `NOT CONNECTED`입니다. 새 저장 규격은 2이며 기존 규격 1 결과도 자동 변경 없이 조회합니다. 저장 방식과 선택 이유는 [조회·저장 구조](docs/query_storage_design.md), 연결 규약은 [런타임 전달 규약](docs/runtime_contract.md), 비교 결과는 [검증 문서](docs/storage_validation.md)에 있습니다.
+목록의 자원·코드 ID를 `show resource <ID>`, `show code <ID>`에 넣으면 근거를 봅니다. 긴 내용은 `--json`으로 전체를 받습니다. 런타임 결과는 실제 지원 여부와 복원 상태를 표시합니다. 새 저장 규격은 2이며 기존 규격 1 결과도 자동 변경 없이 조회합니다. 저장 방식과 선택 이유는 [조회·저장 구조](docs/query_storage_design.md), 연결 규약은 [런타임 전달 규약](docs/runtime_contract.md), 비교 결과는 [검증 문서](docs/storage_validation.md)에 있습니다.
 
 기존 목록 명령도 사용할 수 있습니다.
 

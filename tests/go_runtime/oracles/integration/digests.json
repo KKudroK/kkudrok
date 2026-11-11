@@ -1,0 +1,34 @@
+{
+  "source_revision": "c188341",
+  "normalization": "capture.core and capture.manifest host paths only; canonical JSON",
+  "cases": {
+    "go1.26.10:False": {
+      "artifacts.json": "09b72ddc9256c22ffbcdc61e29518ef24ea746539ffc3dd21c27752c7624b1dc",
+      "code-reconstruction.json": "bdd0c4d6716b74885b6dd1a6040aa0dad54bb29d4f929864371ec83add42ef1f",
+      "memory-input.json": "e70bfe559eb9cda11d0e5afea4ab2e74602bff5cba8e36f83fb26d8f095c4cef",
+      "metadata.json": "3de82490a57f37480cee7f260a59b415775140ce54ae62782f0ea7472d19fae0",
+      "runtime-state.json": "163d5836ad021c94623e5a0268efa607f4e5040b635276b2e45edb6198e89765"
+    },
+    "go1.26.10:True": {
+      "artifacts.json": "4b4351d496890f0988abb9ee7f9556d4c9c1d9d10e058a650f93790595fa722c",
+      "code-reconstruction.json": "86c779dba49d81c7f483d0fd5c180dc1f39cd208da2f1e3327354d76739b9cd4",
+      "memory-input.json": "4673650dc8633e5c42228022d853559962cbfd2005014dc171cc91de503f5dd2",
+      "metadata.json": "059823e91a5f13a5fc3231f60e4e0305f6615e6c5bc86790c9597a8cc114eb83",
+      "runtime-state.json": "5aaa502a063387b0e8bf8065dafdd0cd9a2735f6e525a2fdfea798b70575de99"
+    },
+    "go1.27.3:False": {
+      "artifacts.json": "9acc6cdd1a9ab862f540a1838e16b01aa6f86509dde4002a66f2fb0720025d0c",
+      "code-reconstruction.json": "2e03a7bffeff5af86b1e6bddb841e0b61d9d31775072ffe03a59437788d81293",
+      "memory-input.json": "846e2b8b5b2c7cb26077e07a7279df6f01ed2a7f92a97a4085ca8fb160d0a60b",
+      "metadata.json": "e8e79b373f5b851ed0ffd520dab479f1bbe4448daada57c2043fb874d046d11f",
+      "runtime-state.json": "f2592ea1a8a31c44bb416bc6fbda85396707ad3fd886049d10389dedfeff8e1b"
+    },
+    "go1.27.3:True": {
+      "artifacts.json": "c9b0ac7a9e65da5b788accd4547a730a2daf437de739bdb1704db2671784612d",
+      "code-reconstruction.json": "3a86bf78bbf88d54e5827ebddf0fb15e57b78922445878c23421a37b45d026e3",
+      "memory-input.json": "a6ed8d6ae0c71744fa8bf78c7793a91bc746f42bc92ee9ccebb1cac5d069ab55",
+      "metadata.json": "54cdaa3118d594d477c0f6eb5d9e4c6f2975fc23f9f6d7429c0b4f8978aab15a",
+      "runtime-state.json": "93d367be6e02c73c263531dec895f6f0985ba1fc5f93f44688704b23df683364"
+    }
+  }
+}

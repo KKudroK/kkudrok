@@ -1,10 +1,10 @@
 # 런타임 결과 전달 규약
 
-**런타임 분석기는 메모리를 해석하고, 공통 저장부는 받은 결과를 검증해 저장합니다.** 이 제품에는 런타임 분석 로직이 아직 없습니다. 기본 `RuntimeAdapter`는 `unconnected`와 기능별 지원 상태를 반환합니다.
+**런타임 분석기는 메모리를 해석하고, 공통 저장부는 받은 결과를 검증해 저장합니다.** 기본 `RuntimeAdapter`는 내장 Go 분석기를 worker에서 실행합니다. 원본 분석과 조회 대응은 [Go 런타임 통합](go_runtime_integration.md)에 있습니다.
 
 `AnalyzerRegistry`에 등록하는 실행 대상은 `name`과 `run(context, memory, request)`를 제공합니다. `run`이 반환하는 `EngineResult`의 기존 `summary_records`·`detail_files`는 그대로 쓸 수 있습니다. 새 코드·객체·대상별 관측은 `batches`로 전달합니다. Python과 Rust 중 어느 쪽이 분석해도 같은 전달 형식을 사용합니다. 저장부가 분석 방식이나 메모리 판독기를 바꾸지는 않습니다.
 
-Go 모듈 설치·병렬 실행·후속 결과 연결은 [병렬 실행 규약](parallel_execution.md)을 따릅니다. 기본 `run`은 다른 분석기의 완료를 기다리지 않습니다. 커널 자원과 연결할 근거가 있는 관계는 양쪽 저장 후 `link_results(context, reader, request)`에서 제출합니다.
+내장 Go 분석기의 병렬 실행·후속 결과 연결은 [병렬 실행 규약](parallel_execution.md)을 따릅니다. 기본 `run`은 다른 분석기의 완료를 기다리지 않습니다. 커널 자원과 연결할 근거가 있는 관계는 양쪽 저장 후 `link_results(context, reader, request)`에서 제출합니다.
 
 ## 전달 항목
 
@@ -28,6 +28,7 @@ Go 모듈 설치·병렬 실행·후속 결과 연결은 [병렬 실행 규약](
 | `code_units` | `unit_id`, `target_id`, `input_id`, `module_id`, `name`, `kind`, `record_id` |
 | `code_ranges` | `unit_id`, `ordinal`, `address_space`, `start_addr`, `end_addr` |
 | `code_representations` | `representation_id`, `unit_id`, `kind`, `producer`, `producer_version`, `status`, `record_id` |
+| `goroutines` | `target_id`, `goid`, 실행 상태, `detail_file`, `json_pointer` |
 | `runtime_objects` | `object_id`, `target_id`, `input_id`, `address`, `type_name`, `object_kind`, `status`, `record_id` |
 | `target_observations` | `target_id`, `section`, `record_id`, `status` |
 | `evidence_links` | `link_id`, `source_id`, `target_id`, `relationship`, `status`, `record_id` |
@@ -84,3 +85,5 @@ batch = ResultBatch(records=(detail,), blobs=tuple(captured_blobs), tables={
 완료된 결과에 배치를 뒤늦게 넣는 호출은 거부합니다. 새 분석이나 코드 변환 버전은 새 결과 폴더를 사용합니다. 파일 flush·fsync와 DB 커밋이 끝나기 전의 배치는 완료 결과로 표시하지 않습니다. 조회 화면은 분석기 설치 없이 저장 결과만 읽습니다.
 
 실제 시험 예는 `tests/test_browse_storage.py`의 런타임 선행 실행, 생성 코드·누락·추가 필드·바이트 왕복, 잘못된 참조와 저장 롤백 검사에 있습니다. 이 시험 성공을 실제 Go/CPython 분석기 병합으로 해석하지 않습니다.
+
+고루틴 배치는 runtime만 제출할 수 있으며 대상 ID와 먼저 등록한 `details/runtime/` 상세 파일을 검증합니다. 내부 Go 모델에서 원본 JSON 저장 후 생성하는 배치는 원본 JSON을 재입력하지 않습니다.
