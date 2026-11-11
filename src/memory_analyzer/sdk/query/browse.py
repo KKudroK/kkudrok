@@ -551,12 +551,15 @@ class Browser:
             for rep in reps:
                 data = self.r.record(rep["record_id"])
                 if self.f.section == "bytes":
-                    if not isinstance(data, dict) or "blob_ids" not in data:
+                    if not isinstance(data, dict):
                         continue
-                    data = {
-                        "saved_blobs": [self.r.blob(b) for b in data["blob_ids"]],
-                        **{k: data[k] for k in ("gaps", "unprocessed") if k in data},
-                    }
+                    if "blob_ids" in data:
+                        data = {
+                            "saved_blobs": [self.r.blob(b) for b in data["blob_ids"]],
+                            **{k: data[k] for k in ("gaps", "unprocessed") if k in data},
+                        }
+                    elif "component" not in data or rep["kind"] not in ("machine_code", "bytecode"):
+                        continue
                 elif self.f.section == "evidence" and isinstance(data, dict):
                     data = {k: v for k, v in data.items() if k != "text"}
                 evidence = self.rows("SELECT * FROM record_refs WHERE record_id=?", (rep["record_id"],))[0]

@@ -112,3 +112,20 @@ def test_code_with_only_missing_bytes_explains_the_gap(inputs, native_reports): 
     data = view.detail_payload['observations'][0]['data']
     assert data['saved_blobs'] == []
     assert data['gaps'][0]['start'] == '0x4000' and data['gaps'][0]['reason'] == 'not_captured'
+
+
+def test_bytes_view_exposes_split_missing_range_components(inputs, native_reports, monkeypatch):  # noqa: F811
+    from functools import partial
+
+    from go_runtime_analyzer.memory_input.models import MemoryGap
+    from memory_analyzer.sdk.integrations.go_runtime import projection
+
+    monkeypatch.setattr(projection, 'components', partial(projection.components, limit=160))
+    function = native_reports[2].functions[0]
+    function.fragments = []
+    function.gaps = [MemoryGap(0x4000 + i, 0x4001 + i, 'not_captured') for i in range(20)]
+    result = saved_go.__wrapped__(inputs, native_reports)
+    unit = query(QueryFilter(result.output_dir, 'code', engine='runtime')).records[0]['unit_id']
+    view = query(QueryFilter(result.output_dir, 'code', selector=unit, section='bytes'))
+    pieces = [o['data'] for o in view.detail_payload['observations'] if o['data'].get('component') == '/gaps']
+    assert sum(len(piece['value']) for piece in pieces) == 20
