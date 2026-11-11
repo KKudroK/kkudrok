@@ -1,0 +1,2665 @@
+{
+  "build_info": {
+    "GoVersion": "go1.27.3",
+    "Path": "command-line-arguments",
+    "Main": {},
+    "Settings": [
+      {
+        "Key": "-buildmode",
+        "Value": "exe"
+      },
+      {
+        "Key": "-compiler",
+        "Value": "gc"
+      },
+      {
+        "Key": "CGO_ENABLED",
+        "Value": "0"
+      },
+      {
+        "Key": "GOARCH",
+        "Value": "amd64"
+      },
+      {
+        "Key": "GOOS",
+        "Value": "linux"
+      },
+      {
+        "Key": "GOAMD64",
+        "Value": "v1"
+      }
+    ]
+  },
+  "class": "ELFCLASS64",
+  "elf": "/Users/choseong-yur/Desktop/dir/BoB/Project/7.tools/runtimeAnalysis/go/Runtime-Analyzer-Integrate/tests/oracles/runtime_layout/go1.27.3/fixture.elf",
+  "elf_sha256": "97bbe1ebe3ecb8be16b9114ee521200852245eb868f7a79d995f18c9755f1498",
+  "elf_type": "ET_EXEC",
+  "machine": "EM_X86_64",
+  "missing_requested_types": [
+    "internal/abi.OldMapType",
+    "internal/abi.SwissMapType"
+  ],
+  "schema": "independent-go-stdlib-dwarf-v1",
+  "symbols": {
+    "runtime.allgs": {
+      "size": 24,
+      "value": 8008080
+    },
+    "runtime.allm": {
+      "size": 8,
+      "value": 8005928
+    },
+    "runtime.buildVersion": {
+      "size": 16,
+      "value": 7968944
+    },
+    "runtime.firstmoduledata": {
+      "size": 568,
+      "value": 7729504
+    },
+    "runtime.mheap_": {
+      "size": 93464,
+      "value": 8067776
+    }
+  },
+  "types": {
+    "internal/abi.ArrayType": {
+      "size": 72,
+      "dwarf_offset": 604786,
+      "fields": [
+        {
+          "name": "Type",
+          "offset": 0,
+          "size": 48,
+          "type": "internal/abi.Type"
+        },
+        {
+          "name": "Elem",
+          "offset": 48,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "Slice",
+          "offset": 56,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "Len",
+          "offset": 64,
+          "size": 8,
+          "type": "uintptr"
+        }
+      ]
+    },
+    "internal/abi.ChanType": {
+      "size": 64,
+      "dwarf_offset": 604930,
+      "fields": [
+        {
+          "name": "Type",
+          "offset": 0,
+          "size": 48,
+          "type": "internal/abi.Type"
+        },
+        {
+          "name": "Elem",
+          "offset": 48,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "Dir",
+          "offset": 56,
+          "size": 8,
+          "type": "internal/abi.ChanDir"
+        }
+      ]
+    },
+    "internal/abi.EmptyInterface": {
+      "size": 16,
+      "dwarf_offset": 608911,
+      "fields": [
+        {
+          "name": "Type",
+          "offset": 0,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "Data",
+          "offset": 8,
+          "size": 8,
+          "type": "*void"
+        }
+      ]
+    },
+    "internal/abi.FuncType": {
+      "size": 56,
+      "dwarf_offset": 605059,
+      "fields": [
+        {
+          "name": "Type",
+          "offset": 0,
+          "size": 48,
+          "type": "internal/abi.Type"
+        },
+        {
+          "name": "InCount",
+          "offset": 48,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "OutCount",
+          "offset": 50,
+          "size": 2,
+          "type": "uint16"
+        }
+      ]
+    },
+    "internal/abi.ITab": {
+      "size": 32,
+      "dwarf_offset": 606318,
+      "fields": [
+        {
+          "name": "Inter",
+          "offset": 0,
+          "size": 8,
+          "type": "*internal/abi.InterfaceType"
+        },
+        {
+          "name": "Type",
+          "offset": 8,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "Hash",
+          "offset": 16,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "Fun",
+          "offset": 24,
+          "size": 8,
+          "type": "[1]uintptr"
+        }
+      ]
+    },
+    "internal/abi.Imethod": {
+      "size": 8,
+      "dwarf_offset": 606236,
+      "fields": [
+        {
+          "name": "Name",
+          "offset": 0,
+          "size": 4,
+          "type": "internal/abi.NameOff"
+        },
+        {
+          "name": "Typ",
+          "offset": 4,
+          "size": 4,
+          "type": "internal/abi.TypeOff"
+        }
+      ]
+    },
+    "internal/abi.InterfaceType": {
+      "size": 80,
+      "dwarf_offset": 606049,
+      "fields": [
+        {
+          "name": "Type",
+          "offset": 0,
+          "size": 48,
+          "type": "internal/abi.Type"
+        },
+        {
+          "name": "PkgPath",
+          "offset": 48,
+          "size": 8,
+          "type": "internal/abi.Name"
+        },
+        {
+          "name": "Methods",
+          "offset": 56,
+          "size": 24,
+          "type": "struct []internal/abi.Imethod"
+        }
+      ]
+    },
+    "internal/abi.MapType": {
+      "size": 136,
+      "dwarf_offset": 605182,
+      "fields": [
+        {
+          "name": "Type",
+          "offset": 0,
+          "size": 48,
+          "type": "internal/abi.Type"
+        },
+        {
+          "name": "Key",
+          "offset": 48,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "Elem",
+          "offset": 56,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "Group",
+          "offset": 64,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "Hasher",
+          "offset": 72,
+          "size": 8,
+          "type": "func(unsafe.Pointer, uintptr) uintptr"
+        },
+        {
+          "name": "GroupSize",
+          "offset": 80,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "KeysOff",
+          "offset": 88,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "KeyStride",
+          "offset": 96,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "ElemsOff",
+          "offset": 104,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "ElemStride",
+          "offset": 112,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "ElemOff",
+          "offset": 120,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "Flags",
+          "offset": 128,
+          "size": 4,
+          "type": "uint32"
+        }
+      ]
+    },
+    "internal/abi.Method": {
+      "size": 16,
+      "dwarf_offset": 607017,
+      "fields": [
+        {
+          "name": "Name",
+          "offset": 0,
+          "size": 4,
+          "type": "internal/abi.NameOff"
+        },
+        {
+          "name": "Mtyp",
+          "offset": 4,
+          "size": 4,
+          "type": "internal/abi.TypeOff"
+        },
+        {
+          "name": "Ifn",
+          "offset": 8,
+          "size": 4,
+          "type": "internal/abi.TextOff"
+        },
+        {
+          "name": "Tfn",
+          "offset": 12,
+          "size": 4,
+          "type": "internal/abi.TextOff"
+        }
+      ]
+    },
+    "internal/abi.NonEmptyInterface": {
+      "size": 16,
+      "dwarf_offset": 609054,
+      "fields": [
+        {
+          "name": "ITab",
+          "offset": 0,
+          "size": 8,
+          "type": "*internal/abi.ITab"
+        },
+        {
+          "name": "Data",
+          "offset": 8,
+          "size": 8,
+          "type": "*void"
+        }
+      ]
+    },
+    "internal/abi.PtrType": {
+      "size": 56,
+      "dwarf_offset": 605525,
+      "fields": [
+        {
+          "name": "Type",
+          "offset": 0,
+          "size": 48,
+          "type": "internal/abi.Type"
+        },
+        {
+          "name": "Elem",
+          "offset": 48,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        }
+      ]
+    },
+    "internal/abi.SliceType": {
+      "size": 56,
+      "dwarf_offset": 605608,
+      "fields": [
+        {
+          "name": "Type",
+          "offset": 0,
+          "size": 48,
+          "type": "internal/abi.Type"
+        },
+        {
+          "name": "Elem",
+          "offset": 48,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        }
+      ]
+    },
+    "internal/abi.StructField": {
+      "size": 24,
+      "dwarf_offset": 605945,
+      "fields": [
+        {
+          "name": "Name",
+          "offset": 0,
+          "size": 8,
+          "type": "internal/abi.Name"
+        },
+        {
+          "name": "Typ",
+          "offset": 8,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "Offset",
+          "offset": 16,
+          "size": 8,
+          "type": "uintptr"
+        }
+      ]
+    },
+    "internal/abi.StructType": {
+      "size": 80,
+      "dwarf_offset": 605695,
+      "fields": [
+        {
+          "name": "Type",
+          "offset": 0,
+          "size": 48,
+          "type": "internal/abi.Type"
+        },
+        {
+          "name": "PkgPath",
+          "offset": 48,
+          "size": 8,
+          "type": "internal/abi.Name"
+        },
+        {
+          "name": "Fields",
+          "offset": 56,
+          "size": 24,
+          "type": "struct []internal/abi.StructField"
+        }
+      ]
+    },
+    "internal/abi.Type": {
+      "size": 48,
+      "dwarf_offset": 604259,
+      "fields": [
+        {
+          "name": "Size_",
+          "offset": 0,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "PtrBytes",
+          "offset": 8,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "Hash",
+          "offset": 16,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "TFlag",
+          "offset": 20,
+          "size": 1,
+          "type": "internal/abi.TFlag"
+        },
+        {
+          "name": "Align_",
+          "offset": 21,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "FieldAlign_",
+          "offset": 22,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "Kind_",
+          "offset": 23,
+          "size": 1,
+          "type": "internal/abi.Kind"
+        },
+        {
+          "name": "Equal",
+          "offset": 24,
+          "size": 8,
+          "type": "func(unsafe.Pointer, unsafe.Pointer) bool"
+        },
+        {
+          "name": "GCData",
+          "offset": 32,
+          "size": 8,
+          "type": "*uint8"
+        },
+        {
+          "name": "Str",
+          "offset": 40,
+          "size": 4,
+          "type": "internal/abi.NameOff"
+        },
+        {
+          "name": "PtrToThis",
+          "offset": 44,
+          "size": 4,
+          "type": "internal/abi.TypeOff"
+        }
+      ]
+    },
+    "internal/abi.UncommonType": {
+      "size": 16,
+      "dwarf_offset": 607194,
+      "fields": [
+        {
+          "name": "PkgPath",
+          "offset": 0,
+          "size": 4,
+          "type": "internal/abi.NameOff"
+        },
+        {
+          "name": "Mcount",
+          "offset": 4,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "Xcount",
+          "offset": 6,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "Moff",
+          "offset": 8,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "_",
+          "offset": 12,
+          "size": 4,
+          "type": "uint32"
+        }
+      ]
+    },
+    "internal/runtime/maps.Map": {
+      "size": 48,
+      "dwarf_offset": 607679,
+      "fields": [
+        {
+          "name": "used",
+          "offset": 0,
+          "size": 8,
+          "type": "uint64"
+        },
+        {
+          "name": "seed",
+          "offset": 8,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "dirPtr",
+          "offset": 16,
+          "size": 8,
+          "type": "*void"
+        },
+        {
+          "name": "dirLen",
+          "offset": 24,
+          "size": 8,
+          "type": "int"
+        },
+        {
+          "name": "globalDepth",
+          "offset": 32,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "globalShift",
+          "offset": 33,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "writing",
+          "offset": 34,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "tombstonePossible",
+          "offset": 35,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "clearSeq",
+          "offset": 40,
+          "size": 8,
+          "type": "uint64"
+        }
+      ]
+    },
+    "internal/runtime/maps.groupReference": {
+      "size": 8,
+      "dwarf_offset": 608306,
+      "fields": [
+        {
+          "name": "data",
+          "offset": 0,
+          "size": 8,
+          "type": "*void"
+        }
+      ]
+    },
+    "internal/runtime/maps.groupsReference": {
+      "size": 16,
+      "dwarf_offset": 608183,
+      "fields": [
+        {
+          "name": "data",
+          "offset": 0,
+          "size": 8,
+          "type": "*void"
+        },
+        {
+          "name": "lengthMask",
+          "offset": 8,
+          "size": 8,
+          "type": "uint64"
+        }
+      ]
+    },
+    "internal/runtime/maps.table": {
+      "size": 32,
+      "dwarf_offset": 608019,
+      "fields": [
+        {
+          "name": "used",
+          "offset": 0,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "capacity",
+          "offset": 2,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "growthLeft",
+          "offset": 4,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "localDepth",
+          "offset": 6,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "index",
+          "offset": 8,
+          "size": 8,
+          "type": "int"
+        },
+        {
+          "name": "groups",
+          "offset": 16,
+          "size": 16,
+          "type": "internal/runtime/maps.groupsReference"
+        }
+      ]
+    },
+    "runtime.bitvector": {
+      "size": 16,
+      "dwarf_offset": 635415,
+      "fields": [
+        {
+          "name": "n",
+          "offset": 0,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "bytedata",
+          "offset": 8,
+          "size": 8,
+          "type": "*uint8"
+        }
+      ]
+    },
+    "runtime.g": {
+      "size": 456,
+      "dwarf_offset": 616676,
+      "fields": [
+        {
+          "name": "stack",
+          "offset": 0,
+          "size": 16,
+          "type": "runtime.stack"
+        },
+        {
+          "name": "stackguard0",
+          "offset": 16,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "stackguard1",
+          "offset": 24,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "_panic",
+          "offset": 32,
+          "size": 8,
+          "type": "*runtime._panic"
+        },
+        {
+          "name": "_defer",
+          "offset": 40,
+          "size": 8,
+          "type": "*runtime._defer"
+        },
+        {
+          "name": "m",
+          "offset": 48,
+          "size": 8,
+          "type": "*runtime.m"
+        },
+        {
+          "name": "sched",
+          "offset": 56,
+          "size": 48,
+          "type": "runtime.gobuf"
+        },
+        {
+          "name": "syscallsp",
+          "offset": 104,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "syscallpc",
+          "offset": 112,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "syscallbp",
+          "offset": 120,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "stktopsp",
+          "offset": 128,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "param",
+          "offset": 136,
+          "size": 8,
+          "type": "*void"
+        },
+        {
+          "name": "atomicstatus",
+          "offset": 144,
+          "size": 4,
+          "type": "internal/runtime/atomic.Uint32"
+        },
+        {
+          "name": "stackLock",
+          "offset": 148,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "goid",
+          "offset": 152,
+          "size": 8,
+          "type": "uint64"
+        },
+        {
+          "name": "schedlink",
+          "offset": 160,
+          "size": 8,
+          "type": "runtime.guintptr"
+        },
+        {
+          "name": "waitsince",
+          "offset": 168,
+          "size": 8,
+          "type": "int64"
+        },
+        {
+          "name": "waitreason",
+          "offset": 176,
+          "size": 1,
+          "type": "runtime.waitReason"
+        },
+        {
+          "name": "preempt",
+          "offset": 177,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "preemptStop",
+          "offset": 178,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "preemptShrink",
+          "offset": 179,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "asyncSafePoint",
+          "offset": 180,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "paniconfault",
+          "offset": 181,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "gcscandone",
+          "offset": 182,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "throwsplit",
+          "offset": 183,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "activeStackChans",
+          "offset": 184,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "parkingOnChan",
+          "offset": 185,
+          "size": 1,
+          "type": "internal/runtime/atomic.Bool"
+        },
+        {
+          "name": "inMarkAssist",
+          "offset": 186,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "coroexit",
+          "offset": 187,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "raceignore",
+          "offset": 188,
+          "size": 1,
+          "type": "int8"
+        },
+        {
+          "name": "nocgocallback",
+          "offset": 189,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "tracking",
+          "offset": 190,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "trackingSeq",
+          "offset": 191,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "trackingStamp",
+          "offset": 192,
+          "size": 8,
+          "type": "int64"
+        },
+        {
+          "name": "runnableTime",
+          "offset": 200,
+          "size": 8,
+          "type": "int64"
+        },
+        {
+          "name": "lockedm",
+          "offset": 208,
+          "size": 8,
+          "type": "runtime.muintptr"
+        },
+        {
+          "name": "fipsIndicator",
+          "offset": 216,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "fipsOnlyBypass",
+          "offset": 217,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "ditWanted",
+          "offset": 218,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "syncSafePoint",
+          "offset": 219,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "runningCleanups",
+          "offset": 220,
+          "size": 1,
+          "type": "internal/runtime/atomic.Bool"
+        },
+        {
+          "name": "sig",
+          "offset": 224,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "secret",
+          "offset": 228,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "writebuf",
+          "offset": 232,
+          "size": 24,
+          "type": "struct []uint8"
+        },
+        {
+          "name": "sigcode0",
+          "offset": 256,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "sigcode1",
+          "offset": 264,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "sigpc",
+          "offset": 272,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "parentGoid",
+          "offset": 280,
+          "size": 8,
+          "type": "uint64"
+        },
+        {
+          "name": "gopc",
+          "offset": 288,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "ancestors",
+          "offset": 296,
+          "size": 8,
+          "type": "*struct []runtime.ancestorInfo"
+        },
+        {
+          "name": "startpc",
+          "offset": 304,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "racectx",
+          "offset": 312,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "waiting",
+          "offset": 320,
+          "size": 8,
+          "type": "*runtime.sudog"
+        },
+        {
+          "name": "cgoCtxt",
+          "offset": 328,
+          "size": 24,
+          "type": "struct []uintptr"
+        },
+        {
+          "name": "labels",
+          "offset": 352,
+          "size": 8,
+          "type": "*void"
+        },
+        {
+          "name": "timer",
+          "offset": 360,
+          "size": 8,
+          "type": "*runtime.timer"
+        },
+        {
+          "name": "sleepWhen",
+          "offset": 368,
+          "size": 8,
+          "type": "int64"
+        },
+        {
+          "name": "selectDone",
+          "offset": 376,
+          "size": 4,
+          "type": "internal/runtime/atomic.Uint32"
+        },
+        {
+          "name": "goroutineProfiled",
+          "offset": 380,
+          "size": 4,
+          "type": "runtime.goroutineProfileStateHolder"
+        },
+        {
+          "name": "coroarg",
+          "offset": 384,
+          "size": 8,
+          "type": "*runtime.coro"
+        },
+        {
+          "name": "bubble",
+          "offset": 392,
+          "size": 8,
+          "type": "*runtime.synctestBubble"
+        },
+        {
+          "name": "xRegs",
+          "offset": 400,
+          "size": 8,
+          "type": "runtime.xRegPerG"
+        },
+        {
+          "name": "trace",
+          "offset": 408,
+          "size": 32,
+          "type": "runtime.gTraceState"
+        },
+        {
+          "name": "gcAssistBytes",
+          "offset": 440,
+          "size": 8,
+          "type": "int64"
+        },
+        {
+          "name": "valgrindStackID",
+          "offset": 448,
+          "size": 8,
+          "type": "uintptr"
+        }
+      ]
+    },
+    "runtime.gcBits": {
+      "size": 1,
+      "dwarf_offset": 614870,
+      "fields": [
+        {
+          "name": "_",
+          "offset": 0,
+          "size": 0,
+          "type": "internal/runtime/sys.NotInHeap"
+        },
+        {
+          "name": "x",
+          "offset": 0,
+          "size": 1,
+          "type": "uint8"
+        }
+      ]
+    },
+    "runtime.gobuf": {
+      "size": 48,
+      "dwarf_offset": 620070,
+      "fields": [
+        {
+          "name": "sp",
+          "offset": 0,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "pc",
+          "offset": 8,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "g",
+          "offset": 16,
+          "size": 8,
+          "type": "runtime.guintptr"
+        },
+        {
+          "name": "ctxt",
+          "offset": 24,
+          "size": 8,
+          "type": "*void"
+        },
+        {
+          "name": "lr",
+          "offset": 32,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "bp",
+          "offset": 40,
+          "size": 8,
+          "type": "uintptr"
+        }
+      ]
+    },
+    "runtime.hchan": {
+      "size": 112,
+      "dwarf_offset": 630935,
+      "fields": [
+        {
+          "name": "qcount",
+          "offset": 0,
+          "size": 8,
+          "type": "uint"
+        },
+        {
+          "name": "dataqsiz",
+          "offset": 8,
+          "size": 8,
+          "type": "uint"
+        },
+        {
+          "name": "buf",
+          "offset": 16,
+          "size": 8,
+          "type": "*void"
+        },
+        {
+          "name": "elemsize",
+          "offset": 24,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "closed",
+          "offset": 28,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "timer",
+          "offset": 32,
+          "size": 8,
+          "type": "*runtime.timer"
+        },
+        {
+          "name": "elemtype",
+          "offset": 40,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        },
+        {
+          "name": "sendx",
+          "offset": 48,
+          "size": 8,
+          "type": "uint"
+        },
+        {
+          "name": "recvx",
+          "offset": 56,
+          "size": 8,
+          "type": "uint"
+        },
+        {
+          "name": "recvq",
+          "offset": 64,
+          "size": 16,
+          "type": "runtime.waitq"
+        },
+        {
+          "name": "sendq",
+          "offset": 80,
+          "size": 16,
+          "type": "runtime.waitq"
+        },
+        {
+          "name": "bubble",
+          "offset": 96,
+          "size": 8,
+          "type": "*runtime.synctestBubble"
+        },
+        {
+          "name": "lock",
+          "offset": 104,
+          "size": 8,
+          "type": "runtime.mutex"
+        }
+      ]
+    },
+    "runtime.heapArena": {
+      "size": 69648,
+      "dwarf_offset": 616041,
+      "fields": [
+        {
+          "name": "_",
+          "offset": 0,
+          "size": 0,
+          "type": "internal/runtime/sys.NotInHeap"
+        },
+        {
+          "name": "spans",
+          "offset": 0,
+          "size": 65536,
+          "type": "[8192]*runtime.mspan"
+        },
+        {
+          "name": "pageInUse",
+          "offset": 65536,
+          "size": 1024,
+          "type": "[1024]uint8"
+        },
+        {
+          "name": "pageMarks",
+          "offset": 66560,
+          "size": 1024,
+          "type": "[1024]uint8"
+        },
+        {
+          "name": "pageSpecials",
+          "offset": 67584,
+          "size": 1024,
+          "type": "[1024]uint8"
+        },
+        {
+          "name": "pageUseSpanInlineMarkBits",
+          "offset": 68608,
+          "size": 1024,
+          "type": "[1024]uint8"
+        },
+        {
+          "name": "checkmarks",
+          "offset": 69632,
+          "size": 8,
+          "type": "*runtime.checkmarksMap"
+        },
+        {
+          "name": "zeroedBase",
+          "offset": 69640,
+          "size": 8,
+          "type": "uintptr"
+        }
+      ]
+    },
+    "runtime.m": {
+      "size": 1832,
+      "dwarf_offset": 618741,
+      "fields": [
+        {
+          "name": "g0",
+          "offset": 0,
+          "size": 8,
+          "type": "*runtime.g"
+        },
+        {
+          "name": "morebuf",
+          "offset": 8,
+          "size": 48,
+          "type": "runtime.gobuf"
+        },
+        {
+          "name": "divmod",
+          "offset": 56,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "procid",
+          "offset": 64,
+          "size": 8,
+          "type": "uint64"
+        },
+        {
+          "name": "gsignal",
+          "offset": 72,
+          "size": 8,
+          "type": "*runtime.g"
+        },
+        {
+          "name": "goSigStack",
+          "offset": 80,
+          "size": 40,
+          "type": "runtime.gsignalStack"
+        },
+        {
+          "name": "sigmask",
+          "offset": 120,
+          "size": 8,
+          "type": "runtime.sigset"
+        },
+        {
+          "name": "tls",
+          "offset": 128,
+          "size": 48,
+          "type": "[6]uintptr"
+        },
+        {
+          "name": "mstartfn",
+          "offset": 176,
+          "size": 8,
+          "type": "func()"
+        },
+        {
+          "name": "curg",
+          "offset": 184,
+          "size": 8,
+          "type": "*runtime.g"
+        },
+        {
+          "name": "caughtsig",
+          "offset": 192,
+          "size": 8,
+          "type": "runtime.guintptr"
+        },
+        {
+          "name": "signalSecret",
+          "offset": 200,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "p",
+          "offset": 208,
+          "size": 8,
+          "type": "runtime.puintptr"
+        },
+        {
+          "name": "nextp",
+          "offset": 216,
+          "size": 8,
+          "type": "runtime.puintptr"
+        },
+        {
+          "name": "oldp",
+          "offset": 224,
+          "size": 8,
+          "type": "runtime.puintptr"
+        },
+        {
+          "name": "id",
+          "offset": 232,
+          "size": 8,
+          "type": "int64"
+        },
+        {
+          "name": "mallocing",
+          "offset": 240,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "throwing",
+          "offset": 244,
+          "size": 4,
+          "type": "runtime.throwType"
+        },
+        {
+          "name": "preemptoff",
+          "offset": 248,
+          "size": 16,
+          "type": "struct string"
+        },
+        {
+          "name": "locks",
+          "offset": 264,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "dying",
+          "offset": 268,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "profilehz",
+          "offset": 272,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "spinning",
+          "offset": 276,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "blocked",
+          "offset": 277,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "newSigstack",
+          "offset": 278,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "printlock",
+          "offset": 279,
+          "size": 1,
+          "type": "int8"
+        },
+        {
+          "name": "incgo",
+          "offset": 280,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "isextra",
+          "offset": 281,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "isExtraInC",
+          "offset": 282,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "isExtraInSig",
+          "offset": 283,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "freeWait",
+          "offset": 284,
+          "size": 4,
+          "type": "internal/runtime/atomic.Uint32"
+        },
+        {
+          "name": "needextram",
+          "offset": 288,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "g0StackAccurate",
+          "offset": 289,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "traceback",
+          "offset": 290,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "allpSnapshot",
+          "offset": 296,
+          "size": 24,
+          "type": "struct []*runtime.p"
+        },
+        {
+          "name": "ncgocall",
+          "offset": 320,
+          "size": 8,
+          "type": "uint64"
+        },
+        {
+          "name": "ncgo",
+          "offset": 328,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "cgoCallersUse",
+          "offset": 332,
+          "size": 4,
+          "type": "internal/runtime/atomic.Uint32"
+        },
+        {
+          "name": "cgoCallers",
+          "offset": 336,
+          "size": 8,
+          "type": "*runtime.cgoCallers"
+        },
+        {
+          "name": "park",
+          "offset": 344,
+          "size": 8,
+          "type": "runtime.note"
+        },
+        {
+          "name": "alllink",
+          "offset": 352,
+          "size": 8,
+          "type": "*runtime.m"
+        },
+        {
+          "name": "schedlink",
+          "offset": 360,
+          "size": 8,
+          "type": "runtime.muintptr"
+        },
+        {
+          "name": "idleNode",
+          "offset": 368,
+          "size": 16,
+          "type": "runtime.listNodeManual"
+        },
+        {
+          "name": "lockedg",
+          "offset": 384,
+          "size": 8,
+          "type": "runtime.guintptr"
+        },
+        {
+          "name": "createstack",
+          "offset": 392,
+          "size": 256,
+          "type": "[32]uintptr"
+        },
+        {
+          "name": "lockedExt",
+          "offset": 648,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "lockedInt",
+          "offset": 652,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "mWaitList",
+          "offset": 656,
+          "size": 16,
+          "type": "runtime.mWaitList"
+        },
+        {
+          "name": "ditEnabled",
+          "offset": 672,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "mLockProfile",
+          "offset": 680,
+          "size": 56,
+          "type": "runtime.mLockProfile"
+        },
+        {
+          "name": "profStack",
+          "offset": 736,
+          "size": 24,
+          "type": "struct []uintptr"
+        },
+        {
+          "name": "waitunlockf",
+          "offset": 760,
+          "size": 8,
+          "type": "func(*runtime.g, unsafe.Pointer) bool"
+        },
+        {
+          "name": "waitlock",
+          "offset": 768,
+          "size": 8,
+          "type": "*void"
+        },
+        {
+          "name": "waitTraceSkip",
+          "offset": 776,
+          "size": 8,
+          "type": "int"
+        },
+        {
+          "name": "waitTraceBlockReason",
+          "offset": 784,
+          "size": 1,
+          "type": "runtime.traceBlockReason"
+        },
+        {
+          "name": "syscalltick",
+          "offset": 788,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "freelink",
+          "offset": 792,
+          "size": 8,
+          "type": "*runtime.m"
+        },
+        {
+          "name": "trace",
+          "offset": 800,
+          "size": 72,
+          "type": "runtime.mTraceState"
+        },
+        {
+          "name": "libcallpc",
+          "offset": 872,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "libcallsp",
+          "offset": 880,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "libcallg",
+          "offset": 888,
+          "size": 8,
+          "type": "runtime.guintptr"
+        },
+        {
+          "name": "winsyscall",
+          "offset": 896,
+          "size": 0,
+          "type": "runtime.winlibcall"
+        },
+        {
+          "name": "vdsoSP",
+          "offset": 896,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "vdsoPC",
+          "offset": 904,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "preemptGen",
+          "offset": 912,
+          "size": 4,
+          "type": "internal/runtime/atomic.Uint32"
+        },
+        {
+          "name": "signalPending",
+          "offset": 916,
+          "size": 4,
+          "type": "internal/runtime/atomic.Uint32"
+        },
+        {
+          "name": "pcvalueCache",
+          "offset": 920,
+          "size": 392,
+          "type": "runtime.pcvalueCache"
+        },
+        {
+          "name": "dlogPerM",
+          "offset": 1312,
+          "size": 0,
+          "type": "runtime.dlogPerM"
+        },
+        {
+          "name": "mOS",
+          "offset": 1312,
+          "size": 24,
+          "type": "runtime.mOS"
+        },
+        {
+          "name": "chacha8",
+          "offset": 1336,
+          "size": 304,
+          "type": "internal/chacha8rand.State"
+        },
+        {
+          "name": "cheaprand",
+          "offset": 1640,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "cheaprand64",
+          "offset": 1648,
+          "size": 8,
+          "type": "uint64"
+        },
+        {
+          "name": "locksHeldLen",
+          "offset": 1656,
+          "size": 8,
+          "type": "int"
+        },
+        {
+          "name": "locksHeld",
+          "offset": 1664,
+          "size": 160,
+          "type": "[10]runtime.heldLockInfo"
+        },
+        {
+          "name": "self",
+          "offset": 1824,
+          "size": 8,
+          "type": "runtime.mWeakPointer"
+        }
+      ]
+    },
+    "runtime.mheap": {
+      "size": 93464,
+      "dwarf_offset": 639490,
+      "fields": [
+        {
+          "name": "_",
+          "offset": 0,
+          "size": 0,
+          "type": "internal/runtime/sys.NotInHeap"
+        },
+        {
+          "name": "lock",
+          "offset": 0,
+          "size": 8,
+          "type": "runtime.mutex"
+        },
+        {
+          "name": "pages",
+          "offset": 8,
+          "size": 65848,
+          "type": "runtime.pageAlloc"
+        },
+        {
+          "name": "sweepgen",
+          "offset": 65856,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "allspans",
+          "offset": 65864,
+          "size": 24,
+          "type": "struct []*runtime.mspan"
+        },
+        {
+          "name": "pagesInUse",
+          "offset": 65888,
+          "size": 8,
+          "type": "internal/runtime/atomic.Uintptr"
+        },
+        {
+          "name": "pagesSwept",
+          "offset": 65896,
+          "size": 8,
+          "type": "internal/runtime/atomic.Uint64"
+        },
+        {
+          "name": "pagesSweptBasis",
+          "offset": 65904,
+          "size": 8,
+          "type": "internal/runtime/atomic.Uint64"
+        },
+        {
+          "name": "sweepHeapLiveBasis",
+          "offset": 65912,
+          "size": 8,
+          "type": "uint64"
+        },
+        {
+          "name": "sweepPagesPerByte",
+          "offset": 65920,
+          "size": 8,
+          "type": "float64"
+        },
+        {
+          "name": "reclaimIndex",
+          "offset": 65928,
+          "size": 8,
+          "type": "internal/runtime/atomic.Uint64"
+        },
+        {
+          "name": "reclaimCredit",
+          "offset": 65936,
+          "size": 8,
+          "type": "internal/runtime/atomic.Uintptr"
+        },
+        {
+          "name": "_",
+          "offset": 65944,
+          "size": 64,
+          "type": "internal/cpu.CacheLinePad"
+        },
+        {
+          "name": "arenas",
+          "offset": 66008,
+          "size": 8,
+          "type": "[1]*[4194304]*runtime.heapArena"
+        },
+        {
+          "name": "arenasHugePages",
+          "offset": 66016,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "heapArenaAlloc",
+          "offset": 66024,
+          "size": 32,
+          "type": "runtime.linearAlloc"
+        },
+        {
+          "name": "arenaHints",
+          "offset": 66056,
+          "size": 8,
+          "type": "*runtime.arenaHint"
+        },
+        {
+          "name": "arena",
+          "offset": 66064,
+          "size": 32,
+          "type": "runtime.linearAlloc"
+        },
+        {
+          "name": "heapArenas",
+          "offset": 66096,
+          "size": 24,
+          "type": "struct []runtime.arenaIdx"
+        },
+        {
+          "name": "userArenaArenas",
+          "offset": 66120,
+          "size": 24,
+          "type": "struct []runtime.arenaIdx"
+        },
+        {
+          "name": "sweepArenas",
+          "offset": 66144,
+          "size": 24,
+          "type": "struct []runtime.arenaIdx"
+        },
+        {
+          "name": "markArenas",
+          "offset": 66168,
+          "size": 24,
+          "type": "struct []runtime.arenaIdx"
+        },
+        {
+          "name": "curArena",
+          "offset": 66192,
+          "size": 16,
+          "type": "struct struct { runtime.base uintptr; runtime.end uintptr }"
+        },
+        {
+          "name": "central",
+          "offset": 66208,
+          "size": 26112,
+          "type": "[136]struct struct { runtime.mcentral runtime.mcentral; runtime.pad [24]uint8 }"
+        },
+        {
+          "name": "spanalloc",
+          "offset": 92320,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "spanSPMCAlloc",
+          "offset": 92392,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "cachealloc",
+          "offset": 92464,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialfinalizeralloc",
+          "offset": 92536,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialCleanupAlloc",
+          "offset": 92608,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialCheckFinalizerAlloc",
+          "offset": 92680,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialTinyBlockAlloc",
+          "offset": 92752,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialprofilealloc",
+          "offset": 92824,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialReachableAlloc",
+          "offset": 92896,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialPinCounterAlloc",
+          "offset": 92968,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialWeakHandleAlloc",
+          "offset": 93040,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialBubbleAlloc",
+          "offset": 93112,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "specialSecretAlloc",
+          "offset": 93184,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "speciallock",
+          "offset": 93256,
+          "size": 8,
+          "type": "runtime.mutex"
+        },
+        {
+          "name": "arenaHintAlloc",
+          "offset": 93264,
+          "size": 72,
+          "type": "runtime.fixalloc"
+        },
+        {
+          "name": "userArena",
+          "offset": 93336,
+          "size": 40,
+          "type": "struct struct { runtime.arenaHints *runtime.arenaHint; runtime.quarantineList runtime.mSpanList; runtime.readyList runtime.mSpanList }"
+        },
+        {
+          "name": "cleanupID",
+          "offset": 93376,
+          "size": 8,
+          "type": "uint64"
+        },
+        {
+          "name": "_",
+          "offset": 93384,
+          "size": 64,
+          "type": "internal/cpu.CacheLinePad"
+        },
+        {
+          "name": "immortalWeakHandles",
+          "offset": 93448,
+          "size": 8,
+          "type": "runtime.immortalWeakHandleMap"
+        },
+        {
+          "name": "unused",
+          "offset": 93456,
+          "size": 8,
+          "type": "*runtime.specialfinalizer"
+        }
+      ]
+    },
+    "runtime.moduledata": {
+      "size": 568,
+      "dwarf_offset": 633427,
+      "fields": [
+        {
+          "name": "NotInHeap",
+          "offset": 0,
+          "size": 0,
+          "type": "internal/runtime/sys.NotInHeap"
+        },
+        {
+          "name": "pcHeader",
+          "offset": 0,
+          "size": 8,
+          "type": "*runtime.pcHeader"
+        },
+        {
+          "name": "funcnametab",
+          "offset": 8,
+          "size": 24,
+          "type": "struct []uint8"
+        },
+        {
+          "name": "cutab",
+          "offset": 32,
+          "size": 24,
+          "type": "struct []uint32"
+        },
+        {
+          "name": "filetab",
+          "offset": 56,
+          "size": 24,
+          "type": "struct []uint8"
+        },
+        {
+          "name": "pctab",
+          "offset": 80,
+          "size": 24,
+          "type": "struct []uint8"
+        },
+        {
+          "name": "pclntable",
+          "offset": 104,
+          "size": 24,
+          "type": "struct []uint8"
+        },
+        {
+          "name": "ftab",
+          "offset": 128,
+          "size": 24,
+          "type": "struct []runtime.functab"
+        },
+        {
+          "name": "findfunctab",
+          "offset": 152,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "minpc",
+          "offset": 160,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "maxpc",
+          "offset": 168,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "text",
+          "offset": 176,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "etext",
+          "offset": 184,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "noptrdata",
+          "offset": 192,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "enoptrdata",
+          "offset": 200,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "data",
+          "offset": 208,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "edata",
+          "offset": 216,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "bss",
+          "offset": 224,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "ebss",
+          "offset": 232,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "noptrbss",
+          "offset": 240,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "enoptrbss",
+          "offset": 248,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "covctrs",
+          "offset": 256,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "ecovctrs",
+          "offset": 264,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "end",
+          "offset": 272,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "gcdata",
+          "offset": 280,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "gcbss",
+          "offset": 288,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "types",
+          "offset": 296,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "typedesclen",
+          "offset": 304,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "etypes",
+          "offset": 312,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "itaboffset",
+          "offset": 320,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "itabsize",
+          "offset": 328,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "rodata",
+          "offset": 336,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "gofunc",
+          "offset": 344,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "epclntab",
+          "offset": 352,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "textsectmap",
+          "offset": 360,
+          "size": 24,
+          "type": "struct []runtime.textsect"
+        },
+        {
+          "name": "ptab",
+          "offset": 384,
+          "size": 24,
+          "type": "struct []runtime.ptabEntry"
+        },
+        {
+          "name": "pluginpath",
+          "offset": 408,
+          "size": 16,
+          "type": "struct string"
+        },
+        {
+          "name": "pkghashes",
+          "offset": 424,
+          "size": 24,
+          "type": "struct []runtime.modulehash"
+        },
+        {
+          "name": "inittasks",
+          "offset": 448,
+          "size": 24,
+          "type": "struct []*runtime.initTask"
+        },
+        {
+          "name": "modulename",
+          "offset": 472,
+          "size": 16,
+          "type": "struct string"
+        },
+        {
+          "name": "modulehashes",
+          "offset": 488,
+          "size": 24,
+          "type": "struct []runtime.modulehash"
+        },
+        {
+          "name": "hasmain",
+          "offset": 512,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "bad",
+          "offset": 513,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "gcdatamask",
+          "offset": 520,
+          "size": 16,
+          "type": "runtime.bitvector"
+        },
+        {
+          "name": "gcbssmask",
+          "offset": 536,
+          "size": 16,
+          "type": "runtime.bitvector"
+        },
+        {
+          "name": "typemap",
+          "offset": 552,
+          "size": 8,
+          "type": "map[*internal/abi.Type]*internal/abi.Type"
+        },
+        {
+          "name": "next",
+          "offset": 560,
+          "size": 8,
+          "type": "*runtime.moduledata"
+        }
+      ]
+    },
+    "runtime.mspan": {
+      "size": 160,
+      "dwarf_offset": 614008,
+      "fields": [
+        {
+          "name": "_",
+          "offset": 0,
+          "size": 0,
+          "type": "internal/runtime/sys.NotInHeap"
+        },
+        {
+          "name": "next",
+          "offset": 0,
+          "size": 8,
+          "type": "*runtime.mspan"
+        },
+        {
+          "name": "prev",
+          "offset": 8,
+          "size": 8,
+          "type": "*runtime.mspan"
+        },
+        {
+          "name": "list",
+          "offset": 16,
+          "size": 8,
+          "type": "*runtime.mSpanList"
+        },
+        {
+          "name": "startAddr",
+          "offset": 24,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "npages",
+          "offset": 32,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "manualFreeList",
+          "offset": 40,
+          "size": 8,
+          "type": "runtime.gclinkptr"
+        },
+        {
+          "name": "freeindex",
+          "offset": 48,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "nelems",
+          "offset": 50,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "freeIndexForScan",
+          "offset": 52,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "allocCache",
+          "offset": 56,
+          "size": 8,
+          "type": "uint64"
+        },
+        {
+          "name": "allocBits",
+          "offset": 64,
+          "size": 8,
+          "type": "*runtime.gcBits"
+        },
+        {
+          "name": "gcmarkBits",
+          "offset": 72,
+          "size": 8,
+          "type": "*runtime.gcBits"
+        },
+        {
+          "name": "pinnerBits",
+          "offset": 80,
+          "size": 8,
+          "type": "*runtime.gcBits"
+        },
+        {
+          "name": "sweepgen",
+          "offset": 88,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "divMul",
+          "offset": 92,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "allocCount",
+          "offset": 96,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "spanclass",
+          "offset": 98,
+          "size": 1,
+          "type": "runtime.spanClass"
+        },
+        {
+          "name": "state",
+          "offset": 99,
+          "size": 1,
+          "type": "runtime.mSpanStateBox"
+        },
+        {
+          "name": "needzero",
+          "offset": 100,
+          "size": 1,
+          "type": "uint8"
+        },
+        {
+          "name": "isUserArenaChunk",
+          "offset": 101,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "allocCountBeforeCache",
+          "offset": 102,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "elemsize",
+          "offset": 104,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "limit",
+          "offset": 112,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "speciallock",
+          "offset": 120,
+          "size": 8,
+          "type": "runtime.mutex"
+        },
+        {
+          "name": "specials",
+          "offset": 128,
+          "size": 8,
+          "type": "*runtime.special"
+        },
+        {
+          "name": "userArenaChunkFree",
+          "offset": 136,
+          "size": 16,
+          "type": "runtime.addrRange"
+        },
+        {
+          "name": "largeType",
+          "offset": 152,
+          "size": 8,
+          "type": "*internal/abi.Type"
+        }
+      ]
+    },
+    "runtime.stack": {
+      "size": 16,
+      "dwarf_offset": 617878,
+      "fields": [
+        {
+          "name": "lo",
+          "offset": 0,
+          "size": 8,
+          "type": "uintptr"
+        },
+        {
+          "name": "hi",
+          "offset": 8,
+          "size": 8,
+          "type": "uintptr"
+        }
+      ]
+    },
+    "runtime.stackObjectRecord": {
+      "size": 16,
+      "dwarf_offset": 652663,
+      "fields": [
+        {
+          "name": "off",
+          "offset": 0,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "size",
+          "offset": 4,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "ptrBytes",
+          "offset": 8,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "gcdataoff",
+          "offset": 12,
+          "size": 4,
+          "type": "uint32"
+        }
+      ]
+    },
+    "runtime.stackmap": {
+      "size": 12,
+      "dwarf_offset": 672613,
+      "fields": [
+        {
+          "name": "n",
+          "offset": 0,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "nbit",
+          "offset": 4,
+          "size": 4,
+          "type": "int32"
+        },
+        {
+          "name": "bytedata",
+          "offset": 8,
+          "size": 1,
+          "type": "[1]uint8"
+        }
+      ]
+    },
+    "runtime.sudog": {
+      "size": 104,
+      "dwarf_offset": 622754,
+      "fields": [
+        {
+          "name": "g",
+          "offset": 0,
+          "size": 8,
+          "type": "*runtime.g"
+        },
+        {
+          "name": "next",
+          "offset": 8,
+          "size": 8,
+          "type": "*runtime.sudog"
+        },
+        {
+          "name": "prev",
+          "offset": 16,
+          "size": 8,
+          "type": "*runtime.sudog"
+        },
+        {
+          "name": "elem",
+          "offset": 24,
+          "size": 16,
+          "type": "runtime.maybeTraceablePtr"
+        },
+        {
+          "name": "acquiretime",
+          "offset": 40,
+          "size": 8,
+          "type": "int64"
+        },
+        {
+          "name": "releasetime",
+          "offset": 48,
+          "size": 8,
+          "type": "int64"
+        },
+        {
+          "name": "ticket",
+          "offset": 56,
+          "size": 4,
+          "type": "uint32"
+        },
+        {
+          "name": "isSelect",
+          "offset": 60,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "success",
+          "offset": 61,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "waiters",
+          "offset": 62,
+          "size": 2,
+          "type": "uint16"
+        },
+        {
+          "name": "parent",
+          "offset": 64,
+          "size": 8,
+          "type": "*runtime.sudog"
+        },
+        {
+          "name": "waitlink",
+          "offset": 72,
+          "size": 8,
+          "type": "*runtime.sudog"
+        },
+        {
+          "name": "waittail",
+          "offset": 80,
+          "size": 8,
+          "type": "*runtime.sudog"
+        },
+        {
+          "name": "c",
+          "offset": 88,
+          "size": 16,
+          "type": "runtime.maybeTraceableChan"
+        }
+      ]
+    },
+    "runtime.waitq": {
+      "size": 16,
+      "dwarf_offset": 631158,
+      "fields": [
+        {
+          "name": "first",
+          "offset": 0,
+          "size": 8,
+          "type": "*runtime.sudog"
+        },
+        {
+          "name": "last",
+          "offset": 8,
+          "size": 8,
+          "type": "*runtime.sudog"
+        }
+      ]
+    }
+  }
+}

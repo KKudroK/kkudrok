@@ -9,7 +9,7 @@ description = "Offline Kubernetes memory forensics SDK and CLI"
 requires-python = ">=3.11"
 readme = "README.md"
 license-files = ["third_party_protocols.txt", "licenses/*.txt"]
-dependencies = []
+dependencies = ["capstone>=5,<6"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.9", "build>=1"]
@@ -29,6 +29,7 @@ py-limited-api = true
 cargo-manifest-args = ["--locked"]
 
 [tool.setuptools.package-data]
+"go_runtime_analyzer" = ["UPSTREAM.txt"]
 "memory_analyzer.sdk.storage" = ["schema.sql", "schema_v2.sql"]
 "kernel_analyzer.relations" = ["*.json"]
 "kernel_analyzer.network" = ["*.json"]
@@ -40,5 +41,5 @@ pythonpath = ["src"]
 [tool.ruff]
 target-version = "py311"
 line-length = 120
-extend-exclude = ["src/kernel_analyzer", "src/memory_analyzer/sdk/memory/elf_backend.py", "src/memory_analyzer/sdk/memory/physical_io.py"]
+extend-exclude = ["src/go_runtime_analyzer", "tests/go_runtime", "src/kernel_analyzer", "src/memory_analyzer/sdk/memory/elf_backend.py", "src/memory_analyzer/sdk/memory/physical_io.py"]
 

@@ -9,3 +9,4 @@ recursive-include docs *.md *.json
 recursive-include tests *.py
 recursive-include .github/workflows *.yml
 recursive-include src *.json *.sql
+recursive-include tests/go_runtime/oracles *.json *.stderr

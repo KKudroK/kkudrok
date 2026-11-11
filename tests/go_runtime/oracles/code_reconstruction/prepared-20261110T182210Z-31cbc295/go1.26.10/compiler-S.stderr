@@ -1,0 +1,3302 @@
+# command-line-arguments
+main.Narrow8 STEXT nosplit size=4 args=0x8 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:10)	TEXT	main.Narrow8(SB), NOSPLIT|NOFRAME|ABIInternal, $0-8
+	0x0000 00000 (./fixture.go:10)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:10)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:10)	FUNCDATA	$5, main.Narrow8.arginfo1(SB)
+	0x0000 00000 (./fixture.go:10)	FUNCDATA	$6, main.Narrow8.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:10)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:10)	MOVBLZX	AL, AX
+	0x0003 00003 (./fixture.go:10)	RET
+	0x0000 0f b6 c0 c3                                      ....
+main.Narrow16 STEXT nosplit size=4 args=0x8 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:13)	TEXT	main.Narrow16(SB), NOSPLIT|NOFRAME|ABIInternal, $0-8
+	0x0000 00000 (./fixture.go:13)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:13)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:13)	FUNCDATA	$5, main.Narrow16.arginfo1(SB)
+	0x0000 00000 (./fixture.go:13)	FUNCDATA	$6, main.Narrow16.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:13)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:13)	MOVWLZX	AX, AX
+	0x0003 00003 (./fixture.go:13)	RET
+	0x0000 0f b7 c0 c3                                      ....
+main.Narrow32 STEXT nosplit size=3 args=0x8 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:16)	TEXT	main.Narrow32(SB), NOSPLIT|NOFRAME|ABIInternal, $0-8
+	0x0000 00000 (./fixture.go:16)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:16)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:16)	FUNCDATA	$5, main.Narrow32.arginfo1(SB)
+	0x0000 00000 (./fixture.go:16)	FUNCDATA	$6, main.Narrow32.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:16)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:16)	MOVL	AX, AX
+	0x0002 00002 (./fixture.go:16)	RET
+	0x0000 89 c0 c3                                         ...
+main.Signed8 STEXT nosplit size=5 args=0x8 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:19)	TEXT	main.Signed8(SB), NOSPLIT|NOFRAME|ABIInternal, $0-8
+	0x0000 00000 (./fixture.go:19)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:19)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:19)	FUNCDATA	$5, main.Signed8.arginfo1(SB)
+	0x0000 00000 (./fixture.go:19)	FUNCDATA	$6, main.Signed8.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:19)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:19)	MOVBQSX	AL, AX
+	0x0004 00004 (./fixture.go:19)	RET
+	0x0000 48 0f be c0 c3                                   H....
+main.Signed32 STEXT nosplit size=4 args=0x8 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:22)	TEXT	main.Signed32(SB), NOSPLIT|NOFRAME|ABIInternal, $0-8
+	0x0000 00000 (./fixture.go:22)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:22)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:22)	FUNCDATA	$5, main.Signed32.arginfo1(SB)
+	0x0000 00000 (./fixture.go:22)	FUNCDATA	$6, main.Signed32.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:22)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:22)	MOVLQSX	AX, AX
+	0x0003 00003 (./fixture.go:22)	RET
+	0x0000 48 63 c0 c3                                      Hc..
+main.Shift64 STEXT nosplit size=17 args=0x10 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:25)	TEXT	main.Shift64(SB), NOSPLIT|NOFRAME|ABIInternal, $0-16
+	0x0000 00000 (./fixture.go:25)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:25)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:25)	FUNCDATA	$5, main.Shift64.arginfo1(SB)
+	0x0000 00000 (./fixture.go:25)	FUNCDATA	$6, main.Shift64.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:25)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:25)	MOVQ	BX, CX
+	0x0003 00003 (./fixture.go:25)	SHLQ	CX, AX
+	0x0006 00006 (./fixture.go:25)	CMPQ	CX, $64
+	0x000a 00010 (./fixture.go:25)	SBBQ	DX, DX
+	0x000d 00013 (./fixture.go:25)	ANDQ	DX, AX
+	0x0010 00016 (./fixture.go:25)	RET
+	0x0000 48 89 d9 48 d3 e0 48 83 f9 40 48 19 d2 48 21 d0  H..H..H..@H..H!.
+	0x0010 c3                                               .
+main.Shift32 STEXT nosplit size=14 args=0x10 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:28)	TEXT	main.Shift32(SB), NOSPLIT|NOFRAME|ABIInternal, $0-16
+	0x0000 00000 (./fixture.go:28)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:28)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:28)	FUNCDATA	$5, main.Shift32.arginfo1(SB)
+	0x0000 00000 (./fixture.go:28)	FUNCDATA	$6, main.Shift32.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:28)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:28)	MOVQ	BX, CX
+	0x0003 00003 (./fixture.go:28)	SHLL	CX, AX
+	0x0005 00005 (./fixture.go:28)	CMPQ	CX, $32
+	0x0009 00009 (./fixture.go:28)	SBBL	DX, DX
+	0x000b 00011 (./fixture.go:28)	ANDL	DX, AX
+	0x000d 00013 (./fixture.go:28)	RET
+	0x0000 48 89 d9 d3 e0 48 83 f9 20 19 d2 21 d0 c3        H....H.. ..!..
+main.ArithmeticShift STEXT nosplit size=17 args=0x10 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:31)	TEXT	main.ArithmeticShift(SB), NOSPLIT|NOFRAME|ABIInternal, $0-16
+	0x0000 00000 (./fixture.go:31)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:31)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:31)	FUNCDATA	$5, main.ArithmeticShift.arginfo1(SB)
+	0x0000 00000 (./fixture.go:31)	FUNCDATA	$6, main.ArithmeticShift.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:31)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:31)	CMPQ	BX, $64
+	0x0004 00004 (./fixture.go:31)	SBBQ	CX, CX
+	0x0007 00007 (./fixture.go:31)	NOTQ	CX
+	0x000a 00010 (./fixture.go:31)	ORQ	BX, CX
+	0x000d 00013 (./fixture.go:31)	SARQ	CX, AX
+	0x0010 00016 (./fixture.go:31)	RET
+	0x0000 48 83 fb 40 48 19 c9 48 f7 d1 48 09 d9 48 d3 f8  H..@H..H..H..H..
+	0x0010 c3                                               .
+main.Add STEXT nosplit size=4 args=0x10 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:34)	TEXT	main.Add(SB), NOSPLIT|NOFRAME|ABIInternal, $0-16
+	0x0000 00000 (./fixture.go:34)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:34)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:34)	FUNCDATA	$5, main.Add.arginfo1(SB)
+	0x0000 00000 (./fixture.go:34)	FUNCDATA	$6, main.Add.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:34)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:34)	ADDQ	BX, AX
+	0x0003 00003 (./fixture.go:34)	RET
+	0x0000 48 01 d8 c3                                      H...
+main.Branch STEXT nosplit size=14 args=0x8 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:37)	TEXT	main.Branch(SB), NOSPLIT|NOFRAME|ABIInternal, $0-8
+	0x0000 00000 (./fixture.go:37)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:37)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:37)	FUNCDATA	$5, main.Branch.arginfo1(SB)
+	0x0000 00000 (./fixture.go:37)	FUNCDATA	$6, main.Branch.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:37)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:38)	TESTQ	AX, AX
+	0x0003 00003 (./fixture.go:38)	JGE	9
+	0x0005 00005 (./fixture.go:39)	NEGQ	AX
+	0x0008 00008 (./fixture.go:39)	RET
+	0x0009 00009 (./fixture.go:41)	ADDQ	$3, AX
+	0x000d 00013 (./fixture.go:41)	RET
+	0x0000 48 85 c0 7d 04 48 f7 d8 c3 48 83 c0 03 c3        H..}.H...H....
+main.Loop STEXT nosplit size=21 args=0x8 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:45)	TEXT	main.Loop(SB), NOSPLIT|NOFRAME|ABIInternal, $0-8
+	0x0000 00000 (./fixture.go:45)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:45)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:45)	FUNCDATA	$5, main.Loop.arginfo1(SB)
+	0x0000 00000 (./fixture.go:45)	FUNCDATA	$6, main.Loop.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:45)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:47)	XORL	CX, CX
+	0x0002 00002 (./fixture.go:47)	XORL	DX, DX
+	0x0004 00004 (./fixture.go:47)	JMP	12
+	0x0006 00006 (./fixture.go:48)	ADDQ	CX, DX
+	0x0009 00009 (./fixture.go:47)	INCQ	CX
+	0x000c 00012 (./fixture.go:47)	CMPQ	AX, CX
+	0x000f 00015 (./fixture.go:47)	JGT	6
+	0x0011 00017 (./fixture.go:50)	MOVQ	DX, AX
+	0x0014 00020 (./fixture.go:50)	RET
+	0x0000 31 c9 31 d2 eb 06 48 01 ca 48 ff c1 48 39 c8 7f  1.1...H..H..H9..
+	0x0010 f5 48 89 d0 c3                                   .H...
+main.StoreAlias STEXT nosplit size=11 args=0x18 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:54)	TEXT	main.StoreAlias(SB), NOSPLIT|NOFRAME|ABIInternal, $0-24
+	0x0000 00000 (./fixture.go:54)	FUNCDATA	$0, gclocals·TswRR9Pia9Wsluv5u1sUnA==(SB)
+	0x0000 00000 (./fixture.go:54)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x0000 00000 (./fixture.go:54)	FUNCDATA	$5, main.StoreAlias.arginfo1(SB)
+	0x0000 00000 (./fixture.go:54)	FUNCDATA	$6, main.StoreAlias.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:54)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:54)	MOVQ	CX, (AX)
+	0x0003 00003 (./fixture.go:54)	ADDQ	$7, (BX)
+	0x0007 00007 (./fixture.go:54)	MOVQ	(AX), AX
+	0x000a 00010 (./fixture.go:54)	RET
+	0x0000 48 89 08 48 83 03 07 48 8b 00 c3                 H..H...H...
+main.Direct STEXT size=51 args=0x8 locals=0x18 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:57)	TEXT	main.Direct(SB), ABIInternal, $24-8
+	0x0000 00000 (./fixture.go:57)	CMPQ	SP, 16(R14)
+	0x0004 00004 (./fixture.go:57)	PCDATA	$0, $-2
+	0x0004 00004 (./fixture.go:57)	JLS	34
+	0x0006 00006 (./fixture.go:57)	PCDATA	$0, $-1
+	0x0006 00006 (./fixture.go:57)	PUSHQ	BP
+	0x0007 00007 (./fixture.go:57)	MOVQ	SP, BP
+	0x000a 00010 (./fixture.go:57)	SUBQ	$16, SP
+	0x000e 00014 (./fixture.go:57)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (./fixture.go:57)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (./fixture.go:57)	FUNCDATA	$5, main.Direct.arginfo1(SB)
+	0x000e 00014 (./fixture.go:57)	FUNCDATA	$6, main.Direct.argliveinfo(SB)
+	0x000e 00014 (./fixture.go:57)	PCDATA	$3, $1
+	0x000e 00014 (./fixture.go:57)	MOVL	$11, BX
+	0x0013 00019 (./fixture.go:57)	PCDATA	$1, $0
+	0x0013 00019 (./fixture.go:57)	CALL	main.Add(SB)
+	0x0018 00024 (./fixture.go:57)	ADDQ	$2, AX
+	0x001c 00028 (./fixture.go:57)	ADDQ	$16, SP
+	0x0020 00032 (./fixture.go:57)	POPQ	BP
+	0x0021 00033 (./fixture.go:57)	RET
+	0x0022 00034 (./fixture.go:57)	NOP
+	0x0022 00034 (./fixture.go:57)	PCDATA	$1, $-1
+	0x0022 00034 (./fixture.go:57)	PCDATA	$0, $-2
+	0x0022 00034 (./fixture.go:57)	MOVQ	AX, 8(SP)
+	0x0027 00039 (./fixture.go:57)	CALL	runtime.morestack_noctxt(SB)
+	0x002c 00044 (./fixture.go:57)	PCDATA	$0, $-1
+	0x002c 00044 (./fixture.go:57)	MOVQ	8(SP), AX
+	0x0031 00049 (./fixture.go:57)	JMP	0
+	0x0000 49 3b 66 10 76 1c 55 48 89 e5 48 83 ec 10 bb 0b  I;f.v.UH..H.....
+	0x0010 00 00 00 e8 00 00 00 00 48 83 c0 02 48 83 c4 10  ........H...H...
+	0x0020 5d c3 48 89 44 24 08 e8 00 00 00 00 48 8b 44 24  ].H.D$......H.D$
+	0x0030 08 eb cd                                         ...
+	rel 20+4 t=R_CALL main.Add+0
+	rel 40+4 t=R_CALL runtime.morestack_noctxt+0
+main.FuncCall STEXT size=62 args=0x10 locals=0x10 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:60)	TEXT	main.FuncCall(SB), ABIInternal, $16-16
+	0x0000 00000 (./fixture.go:60)	CMPQ	SP, 16(R14)
+	0x0004 00004 (./fixture.go:60)	PCDATA	$0, $-2
+	0x0004 00004 (./fixture.go:60)	JLS	35
+	0x0006 00006 (./fixture.go:60)	PCDATA	$0, $-1
+	0x0006 00006 (./fixture.go:60)	PUSHQ	BP
+	0x0007 00007 (./fixture.go:60)	MOVQ	SP, BP
+	0x000a 00010 (./fixture.go:60)	SUBQ	$8, SP
+	0x000e 00014 (./fixture.go:60)	FUNCDATA	$0, gclocals·wvjpxkknJ4nY1JtrArJJaw==(SB)
+	0x000e 00014 (./fixture.go:60)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x000e 00014 (./fixture.go:60)	FUNCDATA	$5, main.FuncCall.arginfo1(SB)
+	0x000e 00014 (./fixture.go:60)	FUNCDATA	$6, main.FuncCall.argliveinfo(SB)
+	0x000e 00014 (./fixture.go:60)	PCDATA	$3, $1
+	0x000e 00014 (./fixture.go:60)	MOVQ	(AX), CX
+	0x0011 00017 (./fixture.go:60)	MOVQ	AX, DX
+	0x0014 00020 (./fixture.go:60)	MOVQ	BX, AX
+	0x0017 00023 (./fixture.go:60)	PCDATA	$1, $1
+	0x0017 00023 (./fixture.go:60)	CALL	CX
+	0x0019 00025 (./fixture.go:60)	ADDQ	$5, AX
+	0x001d 00029 (./fixture.go:60)	ADDQ	$8, SP
+	0x0021 00033 (./fixture.go:60)	POPQ	BP
+	0x0022 00034 (./fixture.go:60)	RET
+	0x0023 00035 (./fixture.go:60)	NOP
+	0x0023 00035 (./fixture.go:60)	PCDATA	$1, $-1
+	0x0023 00035 (./fixture.go:60)	PCDATA	$0, $-2
+	0x0023 00035 (./fixture.go:60)	MOVQ	AX, 8(SP)
+	0x0028 00040 (./fixture.go:60)	MOVQ	BX, 16(SP)
+	0x002d 00045 (./fixture.go:60)	CALL	runtime.morestack_noctxt(SB)
+	0x0032 00050 (./fixture.go:60)	PCDATA	$0, $-1
+	0x0032 00050 (./fixture.go:60)	MOVQ	8(SP), AX
+	0x0037 00055 (./fixture.go:60)	MOVQ	16(SP), BX
+	0x003c 00060 (./fixture.go:60)	JMP	0
+	0x0000 49 3b 66 10 76 1d 55 48 89 e5 48 83 ec 08 48 8b  I;f.v.UH..H...H.
+	0x0010 08 48 89 c2 48 89 d8 ff d1 48 83 c0 05 48 83 c4  .H..H....H...H..
+	0x0020 08 5d c3 48 89 44 24 08 48 89 5c 24 10 e8 00 00  .].H.D$.H.\$....
+	0x0030 00 00 48 8b 44 24 08 48 8b 5c 24 10 eb c2        ..H.D$.H.\$...
+	rel 23+0 t=R_CALLIND +0
+	rel 46+4 t=R_CALL runtime.morestack_noctxt+0
+main.MakeClosure STEXT size=76 args=0x8 locals=0x18 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:63)	TEXT	main.MakeClosure(SB), ABIInternal, $24-8
+	0x0000 00000 (./fixture.go:63)	CMPQ	SP, 16(R14)
+	0x0004 00004 (./fixture.go:63)	PCDATA	$0, $-2
+	0x0004 00004 (./fixture.go:63)	JLS	56
+	0x0006 00006 (./fixture.go:63)	PCDATA	$0, $-1
+	0x0006 00006 (./fixture.go:63)	PUSHQ	BP
+	0x0007 00007 (./fixture.go:63)	MOVQ	SP, BP
+	0x000a 00010 (./fixture.go:63)	SUBQ	$16, SP
+	0x000e 00014 (./fixture.go:63)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (./fixture.go:63)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (./fixture.go:63)	FUNCDATA	$5, main.MakeClosure.arginfo1(SB)
+	0x000e 00014 (./fixture.go:63)	FUNCDATA	$6, main.MakeClosure.argliveinfo(SB)
+	0x000e 00014 (./fixture.go:63)	PCDATA	$3, $1
+	0x000e 00014 (./fixture.go:63)	MOVQ	AX, main.bias+32(SP)
+	0x0013 00019 (./fixture.go:63)	PCDATA	$3, $-1
+	0x0013 00019 (./fixture.go:63)	LEAQ	type:noalg.struct { F uintptr; X0 int64 }(SB), AX
+	0x001a 00026 (./fixture.go:63)	PCDATA	$1, $0
+	0x001a 00026 (./fixture.go:63)	CALL	runtime.newobject(SB)
+	0x001f 00031 (./fixture.go:63)	LEAQ	main.MakeClosure.func1(SB), CX
+	0x0026 00038 (./fixture.go:63)	MOVQ	CX, (AX)
+	0x0029 00041 (./fixture.go:63)	MOVQ	main.bias+32(SP), CX
+	0x002e 00046 (./fixture.go:63)	MOVQ	CX, 8(AX)
+	0x0032 00050 (./fixture.go:63)	ADDQ	$16, SP
+	0x0036 00054 (./fixture.go:63)	POPQ	BP
+	0x0037 00055 (./fixture.go:63)	RET
+	0x0038 00056 (./fixture.go:63)	NOP
+	0x0038 00056 (./fixture.go:63)	PCDATA	$1, $-1
+	0x0038 00056 (./fixture.go:63)	PCDATA	$0, $-2
+	0x0038 00056 (./fixture.go:63)	MOVQ	AX, 8(SP)
+	0x003d 00061 (./fixture.go:63)	NOP
+	0x0040 00064 (./fixture.go:63)	CALL	runtime.morestack_noctxt(SB)
+	0x0045 00069 (./fixture.go:63)	PCDATA	$0, $-1
+	0x0045 00069 (./fixture.go:63)	MOVQ	8(SP), AX
+	0x004a 00074 (./fixture.go:63)	JMP	0
+	0x0000 49 3b 66 10 76 32 55 48 89 e5 48 83 ec 10 48 89  I;f.v2UH..H...H.
+	0x0010 44 24 20 48 8d 05 00 00 00 00 e8 00 00 00 00 48  D$ H...........H
+	0x0020 8d 0d 00 00 00 00 48 89 08 48 8b 4c 24 20 48 89  ......H..H.L$ H.
+	0x0030 48 08 48 83 c4 10 5d c3 48 89 44 24 08 0f 1f 00  H.H...].H.D$....
+	0x0040 e8 00 00 00 00 48 8b 44 24 08 eb b4              .....H.D$...
+	rel 22+4 t=R_PCREL type:noalg.struct { F uintptr; X0 int64 }+0
+	rel 27+4 t=R_CALL runtime.newobject+0
+	rel 34+4 t=R_PCREL main.MakeClosure.func1+0
+	rel 65+4 t=R_CALL runtime.morestack_noctxt+0
+main.MakeClosure.func1 STEXT nosplit size=5 args=0x8 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:63)	TEXT	main.MakeClosure.func1(SB), NOSPLIT|NEEDCTXT|NOFRAME|ABIInternal, $0-8
+	0x0000 00000 (./fixture.go:63)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:63)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:63)	FUNCDATA	$5, main.MakeClosure.func1.arginfo1(SB)
+	0x0000 00000 (./fixture.go:63)	FUNCDATA	$6, main.MakeClosure.func1.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:63)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:63)	ADDQ	8(DX), AX
+	0x0004 00004 (./fixture.go:63)	RET
+	0x0000 48 03 42 08 c3                                   H.B..
+main.(*Box).Apply STEXT nosplit size=7 args=0x10 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:69)	TEXT	main.(*Box).Apply(SB), NOSPLIT|NOFRAME|ABIInternal, $0-16
+	0x0000 00000 (./fixture.go:69)	FUNCDATA	$0, gclocals·wvjpxkknJ4nY1JtrArJJaw==(SB)
+	0x0000 00000 (./fixture.go:69)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x0000 00000 (./fixture.go:69)	FUNCDATA	$5, main.(*Box).Apply.arginfo1(SB)
+	0x0000 00000 (./fixture.go:69)	FUNCDATA	$6, main.(*Box).Apply.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:69)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:69)	ADDQ	(AX), BX
+	0x0003 00003 (./fixture.go:69)	MOVQ	BX, AX
+	0x0006 00006 (./fixture.go:69)	RET
+	0x0000 48 03 18 48 89 d8 c3                             H..H...
+main.InterfaceCall STEXT size=86 args=0x18 locals=0x18 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:72)	TEXT	main.InterfaceCall(SB), ABIInternal, $24-24
+	0x0000 00000 (./fixture.go:72)	CMPQ	SP, 16(R14)
+	0x0004 00004 (./fixture.go:72)	PCDATA	$0, $-2
+	0x0004 00004 (./fixture.go:72)	JLS	46
+	0x0006 00006 (./fixture.go:72)	PCDATA	$0, $-1
+	0x0006 00006 (./fixture.go:72)	PUSHQ	BP
+	0x0007 00007 (./fixture.go:72)	MOVQ	SP, BP
+	0x000a 00010 (./fixture.go:72)	SUBQ	$16, SP
+	0x000e 00014 (./fixture.go:72)	MOVQ	AX, main.a+32(FP)
+	0x0013 00019 (./fixture.go:72)	MOVQ	BX, main.a+40(FP)
+	0x0018 00024 (./fixture.go:72)	FUNCDATA	$0, gclocals·Ih7UaEzxol4qYE7mnpMg6w==(SB)
+	0x0018 00024 (./fixture.go:72)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x0018 00024 (./fixture.go:72)	FUNCDATA	$5, main.InterfaceCall.arginfo1(SB)
+	0x0018 00024 (./fixture.go:72)	FUNCDATA	$6, main.InterfaceCall.argliveinfo(SB)
+	0x0018 00024 (./fixture.go:72)	PCDATA	$3, $1
+	0x0018 00024 (./fixture.go:72)	MOVQ	24(AX), DX
+	0x001c 00028 (./fixture.go:72)	MOVQ	BX, AX
+	0x001f 00031 (./fixture.go:72)	MOVQ	CX, BX
+	0x0022 00034 (./fixture.go:72)	PCDATA	$1, $1
+	0x0022 00034 (./fixture.go:72)	CALL	DX
+	0x0024 00036 (./fixture.go:72)	ADDQ	$3, AX
+	0x0028 00040 (./fixture.go:72)	ADDQ	$16, SP
+	0x002c 00044 (./fixture.go:72)	POPQ	BP
+	0x002d 00045 (./fixture.go:72)	RET
+	0x002e 00046 (./fixture.go:72)	NOP
+	0x002e 00046 (./fixture.go:72)	PCDATA	$1, $-1
+	0x002e 00046 (./fixture.go:72)	PCDATA	$0, $-2
+	0x002e 00046 (./fixture.go:72)	MOVQ	AX, 8(SP)
+	0x0033 00051 (./fixture.go:72)	MOVQ	BX, 16(SP)
+	0x0038 00056 (./fixture.go:72)	MOVQ	CX, 24(SP)
+	0x003d 00061 (./fixture.go:72)	NOP
+	0x0040 00064 (./fixture.go:72)	CALL	runtime.morestack_noctxt(SB)
+	0x0045 00069 (./fixture.go:72)	PCDATA	$0, $-1
+	0x0045 00069 (./fixture.go:72)	MOVQ	8(SP), AX
+	0x004a 00074 (./fixture.go:72)	MOVQ	16(SP), BX
+	0x004f 00079 (./fixture.go:72)	MOVQ	24(SP), CX
+	0x0054 00084 (./fixture.go:72)	JMP	0
+	0x0000 49 3b 66 10 76 28 55 48 89 e5 48 83 ec 10 48 89  I;f.v(UH..H...H.
+	0x0010 44 24 20 48 89 5c 24 28 48 8b 50 18 48 89 d8 48  D$ H.\$(H.P.H..H
+	0x0020 89 cb ff d2 48 83 c0 03 48 83 c4 10 5d c3 48 89  ....H...H...].H.
+	0x0030 44 24 08 48 89 5c 24 10 48 89 4c 24 18 0f 1f 00  D$.H.\$.H.L$....
+	0x0040 e8 00 00 00 00 48 8b 44 24 08 48 8b 5c 24 10 48  .....H.D$.H.\$.H
+	0x0050 8b 4c 24 18 eb aa                                .L$...
+	rel 2+0 t=R_USEIFACEMETHOD type:main.Adder+96
+	rel 34+0 t=R_CALLIND +0
+	rel 65+4 t=R_CALL runtime.morestack_noctxt+0
+main.Aggregate STEXT nosplit size=79 args=0x38 locals=0x8 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:75)	TEXT	main.Aggregate(SB), NOSPLIT|ABIInternal, $8-56
+	0x0000 00000 (./fixture.go:75)	PUSHQ	BP
+	0x0001 00001 (./fixture.go:75)	MOVQ	SP, BP
+	0x0004 00004 (./fixture.go:75)	MOVQ	AX, main.s+16(FP)
+	0x0009 00009 (./fixture.go:75)	MOVQ	CX, main.b+32(FP)
+	0x000e 00014 (./fixture.go:75)	MOVQ	R8, main.v+56(FP)
+	0x0013 00019 (./fixture.go:75)	MOVQ	R9, main.v+64(FP)
+	0x0018 00024 (./fixture.go:75)	FUNCDATA	$0, gclocals·f3/tO93DZfBMnNl0vzE1pw==(SB)
+	0x0018 00024 (./fixture.go:75)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x0018 00024 (./fixture.go:75)	FUNCDATA	$5, main.Aggregate.arginfo1(SB)
+	0x0018 00024 (./fixture.go:75)	FUNCDATA	$6, main.Aggregate.argliveinfo(SB)
+	0x0018 00024 (./fixture.go:75)	PCDATA	$3, $1
+	0x0018 00024 (./fixture.go:75)	CMPQ	BX, $1
+	0x001c 00028 (./fixture.go:75)	JCS	73
+	0x001e 00030 (./fixture.go:75)	DECQ	BX
+	0x0021 00033 (./fixture.go:75)	MOVQ	BX, DX
+	0x0024 00036 (./fixture.go:75)	NEGQ	DX
+	0x0027 00039 (./fixture.go:75)	SARQ	$63, DX
+	0x002b 00043 (./fixture.go:75)	ANDL	$1, DX
+	0x002e 00046 (./fixture.go:75)	ADDQ	DX, AX
+	0x0031 00049 (./fixture.go:75)	CMPQ	SI, $3
+	0x0035 00053 (./fixture.go:75)	JCS	68
+	0x0037 00055 (./fixture.go:75)	DECQ	SI
+	0x003a 00058 (./fixture.go:75)	INCQ	CX
+	0x003d 00061 (./fixture.go:75)	MOVL	$2, DI
+	0x0042 00066 (./fixture.go:75)	POPQ	BP
+	0x0043 00067 (./fixture.go:75)	RET
+	0x0044 00068 (./fixture.go:75)	PCDATA	$1, $1
+	0x0044 00068 (./fixture.go:75)	PCDATA	$4, $7040
+	0x0044 00068 (./fixture.go:75)	CALL	runtime.panicBounds(SB)
+	0x0049 00073 (./fixture.go:75)	PCDATA	$4, $39
+	0x0049 00073 (./fixture.go:75)	CALL	runtime.panicBounds(SB)
+	0x004e 00078 (./fixture.go:75)	XCHGL	AX, AX
+	0x0000 55 48 89 e5 48 89 44 24 10 48 89 4c 24 20 4c 89  UH..H.D$.H.L$ L.
+	0x0010 44 24 38 4c 89 4c 24 40 48 83 fb 01 72 2b 48 ff  D$8L.L$@H...r+H.
+	0x0020 cb 48 89 da 48 f7 da 48 c1 fa 3f 83 e2 01 48 01  .H..H..H..?...H.
+	0x0030 d0 48 83 fe 03 72 0d 48 ff ce 48 ff c1 bf 02 00  .H...r.H..H.....
+	0x0040 00 00 5d c3 e8 00 00 00 00 e8 00 00 00 00 90     ..]............
+	rel 69+4 t=R_CALL runtime.panicBounds+0
+	rel 74+4 t=R_CALL runtime.panicBounds+0
+main.Overflow10 STEXT nosplit size=50 args=0x58 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:80)	TEXT	main.Overflow10(SB), NOSPLIT|NOFRAME|ABIInternal, $0-88
+	0x0000 00000 (./fixture.go:80)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:80)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x0000 00000 (./fixture.go:80)	FUNCDATA	$5, main.Overflow10.arginfo1(SB)
+	0x0000 00000 (./fixture.go:80)	FUNCDATA	$6, main.Overflow10.argliveinfo(SB)
+	0x0000 00000 (./fixture.go:80)	PCDATA	$3, $1
+	0x0000 00000 (./fixture.go:81)	INCQ	AX
+	0x0003 00003 (./fixture.go:81)	ADDQ	$2, BX
+	0x0007 00007 (./fixture.go:81)	ADDQ	$3, CX
+	0x000b 00011 (./fixture.go:81)	ADDQ	$4, DI
+	0x000f 00015 (./fixture.go:81)	ADDQ	$5, SI
+	0x0013 00019 (./fixture.go:81)	ADDQ	$6, R8
+	0x0017 00023 (./fixture.go:81)	ADDQ	$7, R9
+	0x001b 00027 (./fixture.go:81)	ADDQ	$8, R10
+	0x001f 00031 (./fixture.go:81)	ADDQ	$9, R11
+	0x0023 00035 (./fixture.go:81)	MOVQ	main.j+8(SP), DX
+	0x0028 00040 (./fixture.go:81)	ADDQ	$10, DX
+	0x002c 00044 (./fixture.go:81)	MOVQ	DX, main.~r9+16(SP)
+	0x0031 00049 (./fixture.go:81)	RET
+	0x0000 48 ff c0 48 83 c3 02 48 83 c1 03 48 83 c7 04 48  H..H...H...H...H
+	0x0010 83 c6 05 49 83 c0 06 49 83 c1 07 49 83 c2 08 49  ...I...I...I...I
+	0x0020 83 c3 09 48 8b 54 24 08 48 83 c2 0a 48 89 54 24  ...H.T$.H...H.T$
+	0x0030 10 c3                                            ..
+main.MixedExhaust STEXT nosplit size=142 args=0xb0 locals=0x8 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:87)	TEXT	main.MixedExhaust(SB), NOSPLIT|ABIInternal, $8-176
+	0x0000 00000 (./fixture.go:87)	PUSHQ	BP
+	0x0001 00001 (./fixture.go:87)	MOVQ	SP, BP
+	0x0004 00004 (./fixture.go:87)	FUNCDATA	$0, gclocals·I/hls/eDPC5p/Sb7tTk8bg==(SB)
+	0x0004 00004 (./fixture.go:87)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x0004 00004 (./fixture.go:87)	FUNCDATA	$5, main.MixedExhaust.arginfo1(SB)
+	0x0004 00004 (./fixture.go:87)	FUNCDATA	$6, main.MixedExhaust.argliveinfo(SB)
+	0x0004 00004 (./fixture.go:87)	PCDATA	$3, $1
+	0x0004 00004 (./fixture.go:88)	MOVQ	main.s+24(SP), DX
+	0x0009 00009 (./fixture.go:88)	CMPQ	DX, $1
+	0x000d 00013 (./fixture.go:88)	JCS	136
+	0x000f 00015 (./fixture.go:88)	DECQ	DX
+	0x0012 00018 (./fixture.go:88)	MOVQ	DX, R11
+	0x0015 00021 (./fixture.go:88)	NEGQ	DX
+	0x0018 00024 (./fixture.go:88)	SARQ	$63, DX
+	0x001c 00028 (./fixture.go:88)	ANDL	$1, DX
+	0x001f 00031 (./fixture.go:88)	MOVQ	main.s+16(SP), R12
+	0x0024 00036 (./fixture.go:88)	ADDQ	R12, DX
+	0x0027 00039 (./fixture.go:88)	MOVQ	main.v+40(SP), R12
+	0x002c 00044 (./fixture.go:88)	CMPQ	R12, $1
+	0x0030 00048 (./fixture.go:88)	JCS	131
+	0x0032 00050 (./fixture.go:88)	MOVQ	DX, main.~r8+72(SP)
+	0x0037 00055 (./fixture.go:88)	MOVQ	R11, main.~r8+80(SP)
+	0x003c 00060 (./fixture.go:88)	MOVQ	main.v+48(SP), DX
+	0x0041 00065 (./fixture.go:88)	DECQ	DX
+	0x0044 00068 (./fixture.go:88)	LEAQ	-1(R12), R11
+	0x0049 00073 (./fixture.go:88)	MOVQ	DX, R12
+	0x004c 00076 (./fixture.go:88)	NEGQ	DX
+	0x004f 00079 (./fixture.go:88)	SARQ	$63, DX
+	0x0053 00083 (./fixture.go:88)	ANDL	$1, DX
+	0x0056 00086 (./fixture.go:88)	MOVQ	main.v+32(SP), R13
+	0x005b 00091 (./fixture.go:88)	ADDQ	R13, DX
+	0x005e 00094 (./fixture.go:88)	MOVQ	DX, main.~r9+88(SP)
+	0x0063 00099 (./fixture.go:88)	MOVQ	R11, main.~r9+96(SP)
+	0x0068 00104 (./fixture.go:88)	MOVQ	R12, main.~r9+104(SP)
+	0x006d 00109 (./fixture.go:88)	MOVQ	main.x+56(SP), DX
+	0x0072 00114 (./fixture.go:88)	MOVQ	DX, main.~r10+112(SP)
+	0x0077 00119 (./fixture.go:88)	MOVQ	main.x+64(SP), DX
+	0x007c 00124 (./fixture.go:88)	MOVQ	DX, main.~r10+120(SP)
+	0x0081 00129 (./fixture.go:88)	POPQ	BP
+	0x0082 00130 (./fixture.go:88)	RET
+	0x0083 00131 (./fixture.go:88)	PCDATA	$1, $1
+	0x0083 00131 (./fixture.go:88)	PCDATA	$4, $39
+	0x0083 00131 (./fixture.go:88)	CALL	runtime.panicBounds(SB)
+	0x0088 00136 (./fixture.go:88)	PCDATA	$4, $39
+	0x0088 00136 (./fixture.go:88)	CALL	runtime.panicBounds(SB)
+	0x008d 00141 (./fixture.go:88)	XCHGL	AX, AX
+	0x0000 55 48 89 e5 48 8b 54 24 18 48 83 fa 01 72 79 48  UH..H.T$.H...ryH
+	0x0010 ff ca 49 89 d3 48 f7 da 48 c1 fa 3f 83 e2 01 4c  ..I..H..H..?...L
+	0x0020 8b 64 24 10 4c 01 e2 4c 8b 64 24 28 49 83 fc 01  .d$.L..L.d$(I...
+	0x0030 72 51 48 89 54 24 48 4c 89 5c 24 50 48 8b 54 24  rQH.T$HL.\$PH.T$
+	0x0040 30 48 ff ca 4d 8d 5c 24 ff 49 89 d4 48 f7 da 48  0H..M.\$.I..H..H
+	0x0050 c1 fa 3f 83 e2 01 4c 8b 6c 24 20 4c 01 ea 48 89  ..?...L.l$ L..H.
+	0x0060 54 24 58 4c 89 5c 24 60 4c 89 64 24 68 48 8b 54  T$XL.\$`L.d$hH.T
+	0x0070 24 38 48 89 54 24 70 48 8b 54 24 40 48 89 54 24  $8H.T$pH.T$@H.T$
+	0x0080 78 5d c3 e8 00 00 00 00 e8 00 00 00 00 90        x]............
+	rel 132+4 t=R_CALL runtime.panicBounds+0
+	rel 137+4 t=R_CALL runtime.panicBounds+0
+main.main STEXT size=4682 args=0x0 locals=0x1b8 funcid=0x0 align=0x0
+	0x0000 00000 (./fixture.go:91)	TEXT	main.main(SB), ABIInternal, $440-0
+	0x0000 00000 (./fixture.go:91)	LEAQ	-312(SP), R12
+	0x0008 00008 (./fixture.go:91)	CMPQ	R12, 16(R14)
+	0x000c 00012 (./fixture.go:91)	PCDATA	$0, $-2
+	0x000c 00012 (./fixture.go:91)	JLS	4667
+	0x0012 00018 (./fixture.go:91)	PCDATA	$0, $-1
+	0x0012 00018 (./fixture.go:91)	PUSHQ	BP
+	0x0013 00019 (./fixture.go:91)	MOVQ	SP, BP
+	0x0016 00022 (./fixture.go:91)	SUBQ	$432, SP
+	0x001d 00029 (./fixture.go:91)	FUNCDATA	$0, gclocals·XhHydcwudYgAAAHTAKMedg==(SB)
+	0x001d 00029 (./fixture.go:91)	FUNCDATA	$1, gclocals·L52uej+2WcSy00w87Ms8iw==(SB)
+	0x001d 00029 (./fixture.go:91)	FUNCDATA	$2, main.main.stkobj(SB)
+	0x001d 00029 (./fixture.go:92)	PCDATA	$1, $0
+	0x001d 00029 (./fixture.go:92)	NOP
+	0x0020 00032 (./fixture.go:92)	CALL	runtime.makemap_small(SB)
+	0x0025 00037 (./fixture.go:92)	MOVQ	AX, main.out+384(SP)
+	0x002d 00045 (./fixture.go:94)	MOVQ	$-81985528930155521, AX
+	0x0037 00055 (./fixture.go:94)	PCDATA	$1, $1
+	0x0037 00055 (./fixture.go:94)	CALL	main.Narrow8(SB)
+	0x003c 00060 (./fixture.go:94)	MOVQ	AX, main..autotmp_175+352(SP)
+	0x0044 00068 (./fixture.go:94)	MOVQ	$-81985528930155521, AX
+	0x004e 00078 (./fixture.go:94)	CALL	main.Narrow16(SB)
+	0x0053 00083 (./fixture.go:94)	MOVQ	AX, main..autotmp_176+344(SP)
+	0x005b 00091 (./fixture.go:94)	MOVQ	$-81985528930155521, AX
+	0x0065 00101 (./fixture.go:94)	CALL	main.Narrow32(SB)
+	0x006a 00106 (./fixture.go:94)	MOVQ	AX, main..autotmp_177+336(SP)
+	0x0072 00114 (./fixture.go:94)	LEAQ	type:[3]uint64(SB), AX
+	0x0079 00121 (./fixture.go:94)	CALL	runtime.newobject(SB)
+	0x007e 00126 (./fixture.go:94)	MOVQ	main..autotmp_175+352(SP), CX
+	0x0086 00134 (./fixture.go:94)	MOVQ	CX, (AX)
+	0x0089 00137 (./fixture.go:94)	MOVQ	main..autotmp_176+344(SP), CX
+	0x0091 00145 (./fixture.go:94)	MOVQ	CX, 8(AX)
+	0x0095 00149 (./fixture.go:94)	MOVQ	main..autotmp_177+336(SP), CX
+	0x009d 00157 (./fixture.go:94)	MOVQ	CX, 16(AX)
+	0x00a1 00161 (./fixture.go:94)	MOVL	$3, BX
+	0x00a6 00166 (./fixture.go:94)	MOVQ	BX, CX
+	0x00a9 00169 (./fixture.go:94)	CALL	runtime.convTslice(SB)
+	0x00ae 00174 (./fixture.go:94)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x00b6 00182 (./fixture.go:94)	LEAQ	type:map[string]interface {}(SB), AX
+	0x00bd 00189 (./fixture.go:94)	MOVQ	main.out+384(SP), BX
+	0x00c5 00197 (./fixture.go:94)	LEAQ	go:string."narrow"(SB), CX
+	0x00cc 00204 (./fixture.go:94)	MOVL	$6, DI
+	0x00d1 00209 (./fixture.go:94)	PCDATA	$1, $2
+	0x00d1 00209 (./fixture.go:94)	CALL	runtime.mapassign_faststr(SB)
+	0x00d6 00214 (./fixture.go:94)	LEAQ	type:[]uint64(SB), CX
+	0x00dd 00221 (./fixture.go:94)	MOVQ	CX, (AX)
+	0x00e0 00224 (./fixture.go:94)	CMPL	runtime.writeBarrier(SB), $0
+	0x00e7 00231 (./fixture.go:94)	PCDATA	$0, $-2
+	0x00e7 00231 (./fixture.go:94)	JNE	243
+	0x00e9 00233 (./fixture.go:94)	MOVQ	main..autotmp_178+408(SP), DX
+	0x00f1 00241 (./fixture.go:94)	JMP	267
+	0x00f3 00243 (./fixture.go:94)	MOVQ	8(AX), CX
+	0x00f7 00247 (./fixture.go:94)	CALL	runtime.gcWriteBarrier2(SB)
+	0x00fc 00252 (./fixture.go:94)	MOVQ	main..autotmp_178+408(SP), DX
+	0x0104 00260 (./fixture.go:94)	MOVQ	DX, (R11)
+	0x0107 00263 (./fixture.go:94)	MOVQ	CX, 8(R11)
+	0x010b 00267 (./fixture.go:94)	MOVQ	DX, 8(AX)
+	0x010f 00271 (./fixture.go:95)	PCDATA	$0, $-1
+	0x010f 00271 (./fixture.go:95)	MOVQ	$-81985528930155521, AX
+	0x0119 00281 (./fixture.go:95)	PCDATA	$1, $1
+	0x0119 00281 (./fixture.go:95)	CALL	main.Signed8(SB)
+	0x011e 00286 (./fixture.go:95)	MOVQ	AX, main..autotmp_179+328(SP)
+	0x0126 00294 (./fixture.go:95)	MOVQ	$-81985528930155521, AX
+	0x0130 00304 (./fixture.go:95)	CALL	main.Signed32(SB)
+	0x0135 00309 (./fixture.go:95)	MOVQ	AX, main..autotmp_180+320(SP)
+	0x013d 00317 (./fixture.go:95)	LEAQ	type:[2]int64(SB), AX
+	0x0144 00324 (./fixture.go:95)	CALL	runtime.newobject(SB)
+	0x0149 00329 (./fixture.go:95)	MOVQ	main..autotmp_179+328(SP), CX
+	0x0151 00337 (./fixture.go:95)	MOVQ	CX, (AX)
+	0x0154 00340 (./fixture.go:95)	MOVQ	main..autotmp_180+320(SP), CX
+	0x015c 00348 (./fixture.go:95)	MOVQ	CX, 8(AX)
+	0x0160 00352 (./fixture.go:95)	MOVL	$2, BX
+	0x0165 00357 (./fixture.go:95)	MOVQ	BX, CX
+	0x0168 00360 (./fixture.go:95)	CALL	runtime.convTslice(SB)
+	0x016d 00365 (./fixture.go:95)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x0175 00373 (./fixture.go:95)	LEAQ	type:map[string]interface {}(SB), AX
+	0x017c 00380 (./fixture.go:95)	MOVQ	main.out+384(SP), BX
+	0x0184 00388 (./fixture.go:95)	LEAQ	go:string."signed"(SB), CX
+	0x018b 00395 (./fixture.go:95)	MOVL	$6, DI
+	0x0190 00400 (./fixture.go:95)	PCDATA	$1, $2
+	0x0190 00400 (./fixture.go:95)	CALL	runtime.mapassign_faststr(SB)
+	0x0195 00405 (./fixture.go:95)	LEAQ	type:[]int64(SB), CX
+	0x019c 00412 (./fixture.go:95)	MOVQ	CX, (AX)
+	0x019f 00415 (./fixture.go:95)	CMPL	runtime.writeBarrier(SB), $0
+	0x01a6 00422 (./fixture.go:95)	PCDATA	$0, $-2
+	0x01a6 00422 (./fixture.go:95)	JNE	434
+	0x01a8 00424 (./fixture.go:95)	MOVQ	main..autotmp_178+408(SP), DX
+	0x01b0 00432 (./fixture.go:95)	JMP	458
+	0x01b2 00434 (./fixture.go:95)	MOVQ	8(AX), CX
+	0x01b6 00438 (./fixture.go:95)	CALL	runtime.gcWriteBarrier2(SB)
+	0x01bb 00443 (./fixture.go:95)	MOVQ	main..autotmp_178+408(SP), DX
+	0x01c3 00451 (./fixture.go:95)	MOVQ	DX, (R11)
+	0x01c6 00454 (./fixture.go:95)	MOVQ	CX, 8(R11)
+	0x01ca 00458 (./fixture.go:95)	MOVQ	DX, 8(AX)
+	0x01ce 00462 (./fixture.go:96)	PCDATA	$0, $-1
+	0x01ce 00462 (./fixture.go:96)	MOVL	$3, AX
+	0x01d3 00467 (./fixture.go:96)	MOVL	$4, BX
+	0x01d8 00472 (./fixture.go:96)	PCDATA	$1, $1
+	0x01d8 00472 (./fixture.go:96)	CALL	main.Shift64(SB)
+	0x01dd 00477 (./fixture.go:96)	MOVQ	AX, main..autotmp_175+352(SP)
+	0x01e5 00485 (./fixture.go:96)	MOVL	$3, AX
+	0x01ea 00490 (./fixture.go:96)	MOVL	$64, BX
+	0x01ef 00495 (./fixture.go:96)	CALL	main.Shift64(SB)
+	0x01f4 00500 (./fixture.go:96)	MOVQ	AX, main..autotmp_176+344(SP)
+	0x01fc 00508 (./fixture.go:96)	MOVL	$3, AX
+	0x0201 00513 (./fixture.go:96)	MOVL	$65, BX
+	0x0206 00518 (./fixture.go:96)	CALL	main.Shift64(SB)
+	0x020b 00523 (./fixture.go:96)	MOVQ	AX, main..autotmp_177+336(SP)
+	0x0213 00531 (./fixture.go:96)	MOVL	$-1, AX
+	0x0218 00536 (./fixture.go:96)	MOVL	$4, BX
+	0x021d 00541 (./fixture.go:96)	NOP
+	0x0220 00544 (./fixture.go:96)	CALL	main.Shift32(SB)
+	0x0225 00549 (./fixture.go:96)	MOVL	AX, main..autotmp_181+180(SP)
+	0x022c 00556 (./fixture.go:96)	MOVL	$3, AX
+	0x0231 00561 (./fixture.go:96)	MOVL	$32, BX
+	0x0236 00566 (./fixture.go:96)	CALL	main.Shift32(SB)
+	0x023b 00571 (./fixture.go:96)	MOVL	AX, main..autotmp_182+176(SP)
+	0x0242 00578 (./fixture.go:96)	LEAQ	type:[5]uint64(SB), AX
+	0x0249 00585 (./fixture.go:96)	CALL	runtime.newobject(SB)
+	0x024e 00590 (./fixture.go:96)	MOVQ	main..autotmp_175+352(SP), CX
+	0x0256 00598 (./fixture.go:96)	MOVQ	CX, (AX)
+	0x0259 00601 (./fixture.go:96)	MOVQ	main..autotmp_176+344(SP), CX
+	0x0261 00609 (./fixture.go:96)	MOVQ	CX, 8(AX)
+	0x0265 00613 (./fixture.go:96)	MOVQ	main..autotmp_177+336(SP), CX
+	0x026d 00621 (./fixture.go:96)	MOVQ	CX, 16(AX)
+	0x0271 00625 (./fixture.go:96)	MOVL	main..autotmp_181+180(SP), CX
+	0x0278 00632 (./fixture.go:96)	MOVL	CX, CX
+	0x027a 00634 (./fixture.go:96)	MOVQ	CX, 24(AX)
+	0x027e 00638 (./fixture.go:96)	MOVL	main..autotmp_182+176(SP), CX
+	0x0285 00645 (./fixture.go:96)	MOVL	CX, CX
+	0x0287 00647 (./fixture.go:96)	MOVQ	CX, 32(AX)
+	0x028b 00651 (./fixture.go:96)	MOVL	$5, BX
+	0x0290 00656 (./fixture.go:96)	MOVQ	BX, CX
+	0x0293 00659 (./fixture.go:96)	CALL	runtime.convTslice(SB)
+	0x0298 00664 (./fixture.go:96)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x02a0 00672 (./fixture.go:96)	LEAQ	type:map[string]interface {}(SB), AX
+	0x02a7 00679 (./fixture.go:96)	MOVQ	main.out+384(SP), BX
+	0x02af 00687 (./fixture.go:96)	LEAQ	go:string."shifts"(SB), CX
+	0x02b6 00694 (./fixture.go:96)	MOVL	$6, DI
+	0x02bb 00699 (./fixture.go:96)	PCDATA	$1, $2
+	0x02bb 00699 (./fixture.go:96)	NOP
+	0x02c0 00704 (./fixture.go:96)	CALL	runtime.mapassign_faststr(SB)
+	0x02c5 00709 (./fixture.go:96)	LEAQ	type:[]uint64(SB), CX
+	0x02cc 00716 (./fixture.go:96)	MOVQ	CX, (AX)
+	0x02cf 00719 (./fixture.go:96)	CMPL	runtime.writeBarrier(SB), $0
+	0x02d6 00726 (./fixture.go:96)	PCDATA	$0, $-2
+	0x02d6 00726 (./fixture.go:96)	JNE	738
+	0x02d8 00728 (./fixture.go:96)	MOVQ	main..autotmp_178+408(SP), DX
+	0x02e0 00736 (./fixture.go:96)	JMP	762
+	0x02e2 00738 (./fixture.go:96)	MOVQ	8(AX), CX
+	0x02e6 00742 (./fixture.go:96)	CALL	runtime.gcWriteBarrier2(SB)
+	0x02eb 00747 (./fixture.go:96)	MOVQ	main..autotmp_178+408(SP), DX
+	0x02f3 00755 (./fixture.go:96)	MOVQ	DX, (R11)
+	0x02f6 00758 (./fixture.go:96)	MOVQ	CX, 8(R11)
+	0x02fa 00762 (./fixture.go:96)	MOVQ	DX, 8(AX)
+	0x02fe 00766 (./fixture.go:97)	PCDATA	$0, $-1
+	0x02fe 00766 (./fixture.go:97)	MOVQ	$-33, AX
+	0x0305 00773 (./fixture.go:97)	MOVL	$2, BX
+	0x030a 00778 (./fixture.go:97)	PCDATA	$1, $1
+	0x030a 00778 (./fixture.go:97)	CALL	main.ArithmeticShift(SB)
+	0x030f 00783 (./fixture.go:97)	MOVQ	AX, main..autotmp_179+328(SP)
+	0x0317 00791 (./fixture.go:97)	MOVQ	$-33, AX
+	0x031e 00798 (./fixture.go:97)	MOVL	$64, BX
+	0x0323 00803 (./fixture.go:97)	CALL	main.ArithmeticShift(SB)
+	0x0328 00808 (./fixture.go:97)	MOVQ	AX, main..autotmp_180+320(SP)
+	0x0330 00816 (./fixture.go:97)	LEAQ	type:[2]int64(SB), AX
+	0x0337 00823 (./fixture.go:97)	CALL	runtime.newobject(SB)
+	0x033c 00828 (./fixture.go:97)	MOVQ	main..autotmp_179+328(SP), CX
+	0x0344 00836 (./fixture.go:97)	MOVQ	CX, (AX)
+	0x0347 00839 (./fixture.go:97)	MOVQ	main..autotmp_180+320(SP), CX
+	0x034f 00847 (./fixture.go:97)	MOVQ	CX, 8(AX)
+	0x0353 00851 (./fixture.go:97)	MOVL	$2, BX
+	0x0358 00856 (./fixture.go:97)	MOVQ	BX, CX
+	0x035b 00859 (./fixture.go:97)	NOP
+	0x0360 00864 (./fixture.go:97)	CALL	runtime.convTslice(SB)
+	0x0365 00869 (./fixture.go:97)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x036d 00877 (./fixture.go:97)	LEAQ	type:map[string]interface {}(SB), AX
+	0x0374 00884 (./fixture.go:97)	MOVQ	main.out+384(SP), BX
+	0x037c 00892 (./fixture.go:97)	LEAQ	go:string."arithmetic_shift"(SB), CX
+	0x0383 00899 (./fixture.go:97)	MOVL	$16, DI
+	0x0388 00904 (./fixture.go:97)	PCDATA	$1, $2
+	0x0388 00904 (./fixture.go:97)	CALL	runtime.mapassign_faststr(SB)
+	0x038d 00909 (./fixture.go:97)	LEAQ	type:[]int64(SB), CX
+	0x0394 00916 (./fixture.go:97)	MOVQ	CX, (AX)
+	0x0397 00919 (./fixture.go:97)	CMPL	runtime.writeBarrier(SB), $0
+	0x039e 00926 (./fixture.go:97)	PCDATA	$0, $-2
+	0x039e 00926 (./fixture.go:97)	NOP
+	0x03a0 00928 (./fixture.go:97)	JNE	940
+	0x03a2 00930 (./fixture.go:97)	MOVQ	main..autotmp_178+408(SP), DX
+	0x03aa 00938 (./fixture.go:97)	JMP	964
+	0x03ac 00940 (./fixture.go:97)	MOVQ	8(AX), CX
+	0x03b0 00944 (./fixture.go:97)	CALL	runtime.gcWriteBarrier2(SB)
+	0x03b5 00949 (./fixture.go:97)	MOVQ	main..autotmp_178+408(SP), DX
+	0x03bd 00957 (./fixture.go:97)	MOVQ	DX, (R11)
+	0x03c0 00960 (./fixture.go:97)	MOVQ	CX, 8(R11)
+	0x03c4 00964 (./fixture.go:97)	MOVQ	DX, 8(AX)
+	0x03c8 00968 (./fixture.go:98)	PCDATA	$0, $-1
+	0x03c8 00968 (./fixture.go:98)	MOVL	$8, AX
+	0x03cd 00973 (./fixture.go:98)	MOVL	$9, BX
+	0x03d2 00978 (./fixture.go:98)	PCDATA	$1, $1
+	0x03d2 00978 (./fixture.go:98)	CALL	main.Add(SB)
+	0x03d7 00983 (./fixture.go:98)	MOVQ	AX, main..autotmp_179+328(SP)
+	0x03df 00991 (./fixture.go:98)	MOVQ	$9223372036854775807, AX
+	0x03e9 01001 (./fixture.go:98)	MOVL	$1, BX
+	0x03ee 01006 (./fixture.go:98)	CALL	main.Add(SB)
+	0x03f3 01011 (./fixture.go:98)	MOVQ	AX, main..autotmp_180+320(SP)
+	0x03fb 01019 (./fixture.go:98)	LEAQ	type:[2]int64(SB), AX
+	0x0402 01026 (./fixture.go:98)	CALL	runtime.newobject(SB)
+	0x0407 01031 (./fixture.go:98)	MOVQ	main..autotmp_179+328(SP), CX
+	0x040f 01039 (./fixture.go:98)	MOVQ	CX, (AX)
+	0x0412 01042 (./fixture.go:98)	MOVQ	main..autotmp_180+320(SP), CX
+	0x041a 01050 (./fixture.go:98)	MOVQ	CX, 8(AX)
+	0x041e 01054 (./fixture.go:98)	MOVL	$2, BX
+	0x0423 01059 (./fixture.go:98)	MOVQ	BX, CX
+	0x0426 01062 (./fixture.go:98)	CALL	runtime.convTslice(SB)
+	0x042b 01067 (./fixture.go:98)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x0433 01075 (./fixture.go:98)	LEAQ	type:map[string]interface {}(SB), AX
+	0x043a 01082 (./fixture.go:98)	MOVQ	main.out+384(SP), BX
+	0x0442 01090 (./fixture.go:98)	LEAQ	go:string."add"(SB), CX
+	0x0449 01097 (./fixture.go:98)	MOVL	$3, DI
+	0x044e 01102 (./fixture.go:98)	PCDATA	$1, $2
+	0x044e 01102 (./fixture.go:98)	CALL	runtime.mapassign_faststr(SB)
+	0x0453 01107 (./fixture.go:98)	LEAQ	type:[]int64(SB), CX
+	0x045a 01114 (./fixture.go:98)	MOVQ	CX, (AX)
+	0x045d 01117 (./fixture.go:98)	CMPL	runtime.writeBarrier(SB), $0
+	0x0464 01124 (./fixture.go:98)	PCDATA	$0, $-2
+	0x0464 01124 (./fixture.go:98)	JNE	1136
+	0x0466 01126 (./fixture.go:98)	MOVQ	main..autotmp_178+408(SP), DX
+	0x046e 01134 (./fixture.go:98)	JMP	1160
+	0x0470 01136 (./fixture.go:98)	MOVQ	8(AX), CX
+	0x0474 01140 (./fixture.go:98)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0479 01145 (./fixture.go:98)	MOVQ	main..autotmp_178+408(SP), DX
+	0x0481 01153 (./fixture.go:98)	MOVQ	DX, (R11)
+	0x0484 01156 (./fixture.go:98)	MOVQ	CX, 8(R11)
+	0x0488 01160 (./fixture.go:98)	MOVQ	DX, 8(AX)
+	0x048c 01164 (./fixture.go:99)	PCDATA	$0, $-1
+	0x048c 01164 (./fixture.go:99)	MOVQ	$-9, AX
+	0x0493 01171 (./fixture.go:99)	PCDATA	$1, $1
+	0x0493 01171 (./fixture.go:99)	CALL	main.Branch(SB)
+	0x0498 01176 (./fixture.go:99)	MOVQ	AX, main..autotmp_179+328(SP)
+	0x04a0 01184 (./fixture.go:99)	MOVL	$4, AX
+	0x04a5 01189 (./fixture.go:99)	CALL	main.Branch(SB)
+	0x04aa 01194 (./fixture.go:99)	MOVQ	AX, main..autotmp_180+320(SP)
+	0x04b2 01202 (./fixture.go:99)	LEAQ	type:[2]int64(SB), AX
+	0x04b9 01209 (./fixture.go:99)	CALL	runtime.newobject(SB)
+	0x04be 01214 (./fixture.go:99)	MOVQ	main..autotmp_179+328(SP), CX
+	0x04c6 01222 (./fixture.go:99)	MOVQ	CX, (AX)
+	0x04c9 01225 (./fixture.go:99)	MOVQ	main..autotmp_180+320(SP), CX
+	0x04d1 01233 (./fixture.go:99)	MOVQ	CX, 8(AX)
+	0x04d5 01237 (./fixture.go:99)	MOVL	$2, BX
+	0x04da 01242 (./fixture.go:99)	MOVQ	BX, CX
+	0x04dd 01245 (./fixture.go:99)	NOP
+	0x04e0 01248 (./fixture.go:99)	CALL	runtime.convTslice(SB)
+	0x04e5 01253 (./fixture.go:99)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x04ed 01261 (./fixture.go:99)	LEAQ	type:map[string]interface {}(SB), AX
+	0x04f4 01268 (./fixture.go:99)	MOVQ	main.out+384(SP), BX
+	0x04fc 01276 (./fixture.go:99)	LEAQ	go:string."branch"(SB), CX
+	0x0503 01283 (./fixture.go:99)	MOVL	$6, DI
+	0x0508 01288 (./fixture.go:99)	PCDATA	$1, $2
+	0x0508 01288 (./fixture.go:99)	CALL	runtime.mapassign_faststr(SB)
+	0x050d 01293 (./fixture.go:99)	LEAQ	type:[]int64(SB), CX
+	0x0514 01300 (./fixture.go:99)	MOVQ	CX, (AX)
+	0x0517 01303 (./fixture.go:99)	CMPL	runtime.writeBarrier(SB), $0
+	0x051e 01310 (./fixture.go:99)	PCDATA	$0, $-2
+	0x051e 01310 (./fixture.go:99)	NOP
+	0x0520 01312 (./fixture.go:99)	JNE	1324
+	0x0522 01314 (./fixture.go:99)	MOVQ	main..autotmp_178+408(SP), DX
+	0x052a 01322 (./fixture.go:99)	JMP	1348
+	0x052c 01324 (./fixture.go:99)	MOVQ	8(AX), CX
+	0x0530 01328 (./fixture.go:99)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0535 01333 (./fixture.go:99)	MOVQ	main..autotmp_178+408(SP), DX
+	0x053d 01341 (./fixture.go:99)	MOVQ	DX, (R11)
+	0x0540 01344 (./fixture.go:99)	MOVQ	CX, 8(R11)
+	0x0544 01348 (./fixture.go:99)	MOVQ	DX, 8(AX)
+	0x0548 01352 (./fixture.go:100)	PCDATA	$0, $-1
+	0x0548 01352 (./fixture.go:100)	XORL	AX, AX
+	0x054a 01354 (./fixture.go:100)	PCDATA	$1, $1
+	0x054a 01354 (./fixture.go:100)	CALL	main.Loop(SB)
+	0x054f 01359 (./fixture.go:100)	MOVQ	AX, main..autotmp_179+328(SP)
+	0x0557 01367 (./fixture.go:100)	MOVL	$7, AX
+	0x055c 01372 (./fixture.go:100)	NOP
+	0x0560 01376 (./fixture.go:100)	CALL	main.Loop(SB)
+	0x0565 01381 (./fixture.go:100)	MOVQ	AX, main..autotmp_180+320(SP)
+	0x056d 01389 (./fixture.go:100)	LEAQ	type:[2]int64(SB), AX
+	0x0574 01396 (./fixture.go:100)	CALL	runtime.newobject(SB)
+	0x0579 01401 (./fixture.go:100)	MOVQ	main..autotmp_179+328(SP), CX
+	0x0581 01409 (./fixture.go:100)	MOVQ	CX, (AX)
+	0x0584 01412 (./fixture.go:100)	MOVQ	main..autotmp_180+320(SP), CX
+	0x058c 01420 (./fixture.go:100)	MOVQ	CX, 8(AX)
+	0x0590 01424 (./fixture.go:100)	MOVL	$2, BX
+	0x0595 01429 (./fixture.go:100)	MOVQ	BX, CX
+	0x0598 01432 (./fixture.go:100)	CALL	runtime.convTslice(SB)
+	0x059d 01437 (./fixture.go:100)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x05a5 01445 (./fixture.go:100)	LEAQ	type:map[string]interface {}(SB), AX
+	0x05ac 01452 (./fixture.go:100)	MOVQ	main.out+384(SP), BX
+	0x05b4 01460 (./fixture.go:100)	LEAQ	go:string."loop"(SB), CX
+	0x05bb 01467 (./fixture.go:100)	MOVL	$4, DI
+	0x05c0 01472 (./fixture.go:100)	PCDATA	$1, $2
+	0x05c0 01472 (./fixture.go:100)	CALL	runtime.mapassign_faststr(SB)
+	0x05c5 01477 (./fixture.go:100)	LEAQ	type:[]int64(SB), CX
+	0x05cc 01484 (./fixture.go:100)	MOVQ	CX, (AX)
+	0x05cf 01487 (./fixture.go:100)	CMPL	runtime.writeBarrier(SB), $0
+	0x05d6 01494 (./fixture.go:100)	PCDATA	$0, $-2
+	0x05d6 01494 (./fixture.go:100)	JNE	1506
+	0x05d8 01496 (./fixture.go:100)	MOVQ	main..autotmp_178+408(SP), SI
+	0x05e0 01504 (./fixture.go:100)	JMP	1530
+	0x05e2 01506 (./fixture.go:100)	MOVQ	8(AX), DX
+	0x05e6 01510 (./fixture.go:100)	CALL	runtime.gcWriteBarrier2(SB)
+	0x05eb 01515 (./fixture.go:100)	MOVQ	main..autotmp_178+408(SP), SI
+	0x05f3 01523 (./fixture.go:100)	MOVQ	SI, (R11)
+	0x05f6 01526 (./fixture.go:100)	MOVQ	DX, 8(R11)
+	0x05fa 01530 (./fixture.go:100)	MOVQ	SI, 8(AX)
+	0x05fe 01534 (./fixture.go:101)	PCDATA	$0, $-1
+	0x05fe 01534 (./fixture.go:101)	MOVQ	$1, main.p+232(SP)
+	0x060a 01546 (./fixture.go:101)	MOVQ	$2, main.q+224(SP)
+	0x0616 01558 (./fixture.go:102)	LEAQ	main.p+232(SP), AX
+	0x061e 01566 (./fixture.go:102)	LEAQ	main.q+224(SP), BX
+	0x0626 01574 (./fixture.go:102)	MOVL	$20, CX
+	0x062b 01579 (./fixture.go:102)	PCDATA	$1, $1
+	0x062b 01579 (./fixture.go:102)	CALL	main.StoreAlias(SB)
+	0x0630 01584 (./fixture.go:102)	MOVQ	AX, main.r+216(SP)
+	0x0638 01592 (./fixture.go:103)	LEAQ	type:[3]int64(SB), AX
+	0x063f 01599 (./fixture.go:103)	NOP
+	0x0640 01600 (./fixture.go:103)	CALL	runtime.newobject(SB)
+	0x0645 01605 (./fixture.go:103)	MOVQ	main.r+216(SP), DX
+	0x064d 01613 (./fixture.go:103)	MOVQ	DX, (AX)
+	0x0650 01616 (./fixture.go:103)	MOVQ	main.p+232(SP), DX
+	0x0658 01624 (./fixture.go:103)	MOVQ	DX, 8(AX)
+	0x065c 01628 (./fixture.go:103)	MOVQ	main.q+224(SP), DX
+	0x0664 01636 (./fixture.go:103)	MOVQ	DX, 16(AX)
+	0x0668 01640 (./fixture.go:103)	MOVL	$3, BX
+	0x066d 01645 (./fixture.go:103)	MOVQ	BX, CX
+	0x0670 01648 (./fixture.go:103)	CALL	runtime.convTslice(SB)
+	0x0675 01653 (./fixture.go:103)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x067d 01661 (./fixture.go:103)	LEAQ	type:map[string]interface {}(SB), AX
+	0x0684 01668 (./fixture.go:103)	MOVQ	main.out+384(SP), BX
+	0x068c 01676 (./fixture.go:103)	LEAQ	go:string."distinct_store"(SB), CX
+	0x0693 01683 (./fixture.go:103)	MOVL	$14, DI
+	0x0698 01688 (./fixture.go:103)	PCDATA	$1, $2
+	0x0698 01688 (./fixture.go:103)	CALL	runtime.mapassign_faststr(SB)
+	0x069d 01693 (./fixture.go:103)	LEAQ	type:[]int64(SB), DX
+	0x06a4 01700 (./fixture.go:103)	MOVQ	DX, (AX)
+	0x06a7 01703 (./fixture.go:103)	CMPL	runtime.writeBarrier(SB), $0
+	0x06ae 01710 (./fixture.go:103)	PCDATA	$0, $-2
+	0x06ae 01710 (./fixture.go:103)	JNE	1722
+	0x06b0 01712 (./fixture.go:103)	MOVQ	main..autotmp_178+408(SP), SI
+	0x06b8 01720 (./fixture.go:103)	JMP	1748
+	0x06ba 01722 (./fixture.go:103)	MOVQ	8(AX), DX
+	0x06be 01726 (./fixture.go:103)	NOP
+	0x06c0 01728 (./fixture.go:103)	CALL	runtime.gcWriteBarrier2(SB)
+	0x06c5 01733 (./fixture.go:103)	MOVQ	main..autotmp_178+408(SP), SI
+	0x06cd 01741 (./fixture.go:103)	MOVQ	SI, (R11)
+	0x06d0 01744 (./fixture.go:103)	MOVQ	DX, 8(R11)
+	0x06d4 01748 (./fixture.go:103)	MOVQ	SI, 8(AX)
+	0x06d8 01752 (./fixture.go:104)	PCDATA	$0, $-1
+	0x06d8 01752 (./fixture.go:104)	LEAQ	main.p+232(SP), AX
+	0x06e0 01760 (./fixture.go:104)	MOVQ	AX, BX
+	0x06e3 01763 (./fixture.go:104)	MOVL	$30, CX
+	0x06e8 01768 (./fixture.go:104)	PCDATA	$1, $1
+	0x06e8 01768 (./fixture.go:104)	CALL	main.StoreAlias(SB)
+	0x06ed 01773 (./fixture.go:104)	MOVQ	AX, main.r+216(SP)
+	0x06f5 01781 (./fixture.go:105)	LEAQ	type:[2]int64(SB), AX
+	0x06fc 01788 (./fixture.go:105)	NOP
+	0x0700 01792 (./fixture.go:105)	CALL	runtime.newobject(SB)
+	0x0705 01797 (./fixture.go:105)	MOVQ	main.r+216(SP), DX
+	0x070d 01805 (./fixture.go:105)	MOVQ	DX, (AX)
+	0x0710 01808 (./fixture.go:105)	MOVQ	main.p+232(SP), DX
+	0x0718 01816 (./fixture.go:105)	MOVQ	DX, 8(AX)
+	0x071c 01820 (./fixture.go:105)	MOVL	$2, BX
+	0x0721 01825 (./fixture.go:105)	MOVQ	BX, CX
+	0x0724 01828 (./fixture.go:105)	CALL	runtime.convTslice(SB)
+	0x0729 01833 (./fixture.go:105)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x0731 01841 (./fixture.go:105)	LEAQ	type:map[string]interface {}(SB), AX
+	0x0738 01848 (./fixture.go:105)	MOVQ	main.out+384(SP), BX
+	0x0740 01856 (./fixture.go:105)	LEAQ	go:string."aliased_store"(SB), CX
+	0x0747 01863 (./fixture.go:105)	MOVL	$13, DI
+	0x074c 01868 (./fixture.go:105)	PCDATA	$1, $2
+	0x074c 01868 (./fixture.go:105)	CALL	runtime.mapassign_faststr(SB)
+	0x0751 01873 (./fixture.go:105)	LEAQ	type:[]int64(SB), DX
+	0x0758 01880 (./fixture.go:105)	MOVQ	DX, (AX)
+	0x075b 01883 (./fixture.go:105)	CMPL	runtime.writeBarrier(SB), $0
+	0x0762 01890 (./fixture.go:105)	PCDATA	$0, $-2
+	0x0762 01890 (./fixture.go:105)	JNE	1902
+	0x0764 01892 (./fixture.go:105)	MOVQ	main..autotmp_178+408(SP), DX
+	0x076c 01900 (./fixture.go:105)	JMP	1926
+	0x076e 01902 (./fixture.go:105)	MOVQ	8(AX), CX
+	0x0772 01906 (./fixture.go:105)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0777 01911 (./fixture.go:105)	MOVQ	main..autotmp_178+408(SP), DX
+	0x077f 01919 (./fixture.go:105)	MOVQ	DX, (R11)
+	0x0782 01922 (./fixture.go:105)	MOVQ	CX, 8(R11)
+	0x0786 01926 (./fixture.go:105)	MOVQ	DX, 8(AX)
+	0x078a 01930 (./fixture.go:106)	PCDATA	$0, $-1
+	0x078a 01930 (./fixture.go:106)	MOVL	$7, AX
+	0x078f 01935 (./fixture.go:106)	PCDATA	$1, $1
+	0x078f 01935 (./fixture.go:106)	CALL	main.Direct(SB)
+	0x0794 01940 (./fixture.go:106)	CALL	runtime.convT64(SB)
+	0x0799 01945 (./fixture.go:106)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x07a1 01953 (./fixture.go:106)	LEAQ	type:map[string]interface {}(SB), AX
+	0x07a8 01960 (./fixture.go:106)	MOVQ	main.out+384(SP), BX
+	0x07b0 01968 (./fixture.go:106)	LEAQ	go:string."direct"(SB), CX
+	0x07b7 01975 (./fixture.go:106)	MOVL	$6, DI
+	0x07bc 01980 (./fixture.go:106)	PCDATA	$1, $2
+	0x07bc 01980 (./fixture.go:106)	NOP
+	0x07c0 01984 (./fixture.go:106)	CALL	runtime.mapassign_faststr(SB)
+	0x07c5 01989 (./fixture.go:106)	LEAQ	type:int64(SB), CX
+	0x07cc 01996 (./fixture.go:106)	MOVQ	CX, (AX)
+	0x07cf 01999 (./fixture.go:106)	CMPL	runtime.writeBarrier(SB), $0
+	0x07d6 02006 (./fixture.go:106)	PCDATA	$0, $-2
+	0x07d6 02006 (./fixture.go:106)	JNE	2018
+	0x07d8 02008 (./fixture.go:106)	MOVQ	main..autotmp_178+408(SP), DX
+	0x07e0 02016 (./fixture.go:106)	JMP	2042
+	0x07e2 02018 (./fixture.go:106)	MOVQ	8(AX), CX
+	0x07e6 02022 (./fixture.go:106)	CALL	runtime.gcWriteBarrier2(SB)
+	0x07eb 02027 (./fixture.go:106)	MOVQ	main..autotmp_178+408(SP), DX
+	0x07f3 02035 (./fixture.go:106)	MOVQ	DX, (R11)
+	0x07f6 02038 (./fixture.go:106)	MOVQ	CX, 8(R11)
+	0x07fa 02042 (./fixture.go:106)	MOVQ	DX, 8(AX)
+	0x07fe 02046 (./fixture.go:107)	PCDATA	$0, $-1
+	0x07fe 02046 (./fixture.go:107)	MOVL	$17, AX
+	0x0803 02051 (./fixture.go:107)	PCDATA	$1, $1
+	0x0803 02051 (./fixture.go:107)	CALL	main.MakeClosure(SB)
+	0x0808 02056 (./fixture.go:107)	MOVL	$6, BX
+	0x080d 02061 (./fixture.go:107)	CALL	main.FuncCall(SB)
+	0x0812 02066 (./fixture.go:107)	CALL	runtime.convT64(SB)
+	0x0817 02071 (./fixture.go:107)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x081f 02079 (./fixture.go:107)	LEAQ	type:map[string]interface {}(SB), AX
+	0x0826 02086 (./fixture.go:107)	MOVQ	main.out+384(SP), BX
+	0x082e 02094 (./fixture.go:107)	LEAQ	go:string."funcval"(SB), CX
+	0x0835 02101 (./fixture.go:107)	MOVL	$7, DI
+	0x083a 02106 (./fixture.go:107)	PCDATA	$1, $2
+	0x083a 02106 (./fixture.go:107)	CALL	runtime.mapassign_faststr(SB)
+	0x083f 02111 (./fixture.go:107)	LEAQ	type:int64(SB), CX
+	0x0846 02118 (./fixture.go:107)	MOVQ	CX, (AX)
+	0x0849 02121 (./fixture.go:107)	CMPL	runtime.writeBarrier(SB), $0
+	0x0850 02128 (./fixture.go:107)	PCDATA	$0, $-2
+	0x0850 02128 (./fixture.go:107)	JNE	2140
+	0x0852 02130 (./fixture.go:107)	MOVQ	main..autotmp_178+408(SP), DX
+	0x085a 02138 (./fixture.go:107)	JMP	2164
+	0x085c 02140 (./fixture.go:107)	MOVQ	8(AX), CX
+	0x0860 02144 (./fixture.go:107)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0865 02149 (./fixture.go:107)	MOVQ	main..autotmp_178+408(SP), DX
+	0x086d 02157 (./fixture.go:107)	MOVQ	DX, (R11)
+	0x0870 02160 (./fixture.go:107)	MOVQ	CX, 8(R11)
+	0x0874 02164 (./fixture.go:107)	MOVQ	DX, 8(AX)
+	0x0878 02168 (./fixture.go:108)	PCDATA	$0, $-1
+	0x0878 02168 (./fixture.go:108)	LEAQ	type:main.Box(SB), AX
+	0x087f 02175 (./fixture.go:108)	PCDATA	$1, $1
+	0x087f 02175 (./fixture.go:108)	NOP
+	0x0880 02176 (./fixture.go:108)	CALL	runtime.newobject(SB)
+	0x0885 02181 (./fixture.go:108)	MOVQ	$19, (AX)
+	0x088c 02188 (./fixture.go:108)	MOVQ	AX, BX
+	0x088f 02191 (./fixture.go:108)	MOVL	$6, CX
+	0x0894 02196 (./fixture.go:108)	LEAQ	go:itab.*main.Box,main.Adder(SB), AX
+	0x089b 02203 (./fixture.go:108)	NOP
+	0x08a0 02208 (./fixture.go:108)	CALL	main.InterfaceCall(SB)
+	0x08a5 02213 (./fixture.go:108)	CALL	runtime.convT64(SB)
+	0x08aa 02218 (./fixture.go:108)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x08b2 02226 (./fixture.go:108)	LEAQ	type:map[string]interface {}(SB), AX
+	0x08b9 02233 (./fixture.go:108)	MOVQ	main.out+384(SP), BX
+	0x08c1 02241 (./fixture.go:108)	LEAQ	go:string."itab"(SB), CX
+	0x08c8 02248 (./fixture.go:108)	MOVL	$4, DI
+	0x08cd 02253 (./fixture.go:108)	PCDATA	$1, $2
+	0x08cd 02253 (./fixture.go:108)	CALL	runtime.mapassign_faststr(SB)
+	0x08d2 02258 (./fixture.go:108)	LEAQ	type:int64(SB), R8
+	0x08d9 02265 (./fixture.go:108)	MOVQ	R8, (AX)
+	0x08dc 02268 (./fixture.go:108)	CMPL	runtime.writeBarrier(SB), $0
+	0x08e3 02275 (./fixture.go:108)	PCDATA	$0, $-2
+	0x08e3 02275 (./fixture.go:108)	JNE	2287
+	0x08e5 02277 (./fixture.go:108)	MOVQ	main..autotmp_178+408(SP), R10
+	0x08ed 02285 (./fixture.go:108)	JMP	2311
+	0x08ef 02287 (./fixture.go:108)	MOVQ	8(AX), DX
+	0x08f3 02291 (./fixture.go:108)	CALL	runtime.gcWriteBarrier2(SB)
+	0x08f8 02296 (./fixture.go:108)	MOVQ	main..autotmp_178+408(SP), R10
+	0x0900 02304 (./fixture.go:108)	MOVQ	R10, (R11)
+	0x0903 02307 (./fixture.go:108)	MOVQ	DX, 8(R11)
+	0x0907 02311 (./fixture.go:108)	MOVQ	R10, 8(AX)
+	0x090b 02315 (./fixture.go:109)	PCDATA	$0, $-1
+	0x090b 02315 (./fixture.go:109)	LEAQ	go:string."abcd"(SB), AX
+	0x0912 02322 (./fixture.go:109)	MOVL	$4, BX
+	0x0917 02327 (./fixture.go:109)	LEAQ	go:string."wxyz"(SB), CX
+	0x091e 02334 (./fixture.go:109)	MOVQ	BX, DI
+	0x0921 02337 (./fixture.go:109)	MOVQ	BX, SI
+	0x0924 02340 (./fixture.go:109)	LEAQ	main..stmp_0(SB), R9
+	0x092b 02347 (./fixture.go:109)	PCDATA	$1, $1
+	0x092b 02347 (./fixture.go:109)	CALL	main.Aggregate(SB)
+	0x0930 02352 (./fixture.go:109)	MOVQ	AX, main.s.ptr+376(SP)
+	0x0938 02360 (./fixture.go:109)	MOVQ	BX, main.s.len+208(SP)
+	0x0940 02368 (./fixture.go:109)	MOVQ	CX, main.v.ptr+368(SP)
+	0x0948 02376 (./fixture.go:109)	MOVQ	R8, main.z.type+184(SP)
+	0x0950 02384 (./fixture.go:109)	MOVQ	DI, main.v.len+192(SP)
+	0x0958 02392 (./fixture.go:109)	MOVQ	R9, main.z.data+360(SP)
+	0x0960 02400 (./fixture.go:109)	MOVQ	SI, main.v.cap+200(SP)
+	0x0968 02408 (./fixture.go:110)	LEAQ	type:[5]interface {}(SB), AX
+	0x096f 02415 (./fixture.go:110)	PCDATA	$1, $3
+	0x096f 02415 (./fixture.go:110)	CALL	runtime.newobject(SB)
+	0x0974 02420 (./fixture.go:110)	MOVQ	AX, main..autotmp_183+400(SP)
+	0x097c 02428 (./fixture.go:110)	MOVQ	main.s.ptr+376(SP), AX
+	0x0984 02436 (./fixture.go:110)	MOVQ	main.s.len+208(SP), BX
+	0x098c 02444 (./fixture.go:110)	PCDATA	$1, $4
+	0x098c 02444 (./fixture.go:110)	CALL	runtime.convTstring(SB)
+	0x0991 02449 (./fixture.go:110)	LEAQ	type:string(SB), DX
+	0x0998 02456 (./fixture.go:110)	MOVQ	main..autotmp_183+400(SP), R10
+	0x09a0 02464 (./fixture.go:110)	MOVQ	DX, (R10)
+	0x09a3 02467 (./fixture.go:110)	CMPL	runtime.writeBarrier(SB), $0
+	0x09aa 02474 (./fixture.go:110)	PCDATA	$0, $-2
+	0x09aa 02474 (./fixture.go:110)	JEQ	2492
+	0x09ac 02476 (./fixture.go:110)	MOVQ	8(R10), DX
+	0x09b0 02480 (./fixture.go:110)	CALL	runtime.gcWriteBarrier2(SB)
+	0x09b5 02485 (./fixture.go:110)	MOVQ	AX, (R11)
+	0x09b8 02488 (./fixture.go:110)	MOVQ	DX, 8(R11)
+	0x09bc 02492 (./fixture.go:110)	MOVQ	AX, 8(R10)
+	0x09c0 02496 (./fixture.go:110)	PCDATA	$0, $-1
+	0x09c0 02496 (./fixture.go:110)	XORL	AX, AX
+	0x09c2 02498 (./fixture.go:110)	MOVQ	main.v.ptr+368(SP), BX
+	0x09ca 02506 (./fixture.go:110)	MOVQ	main.v.len+192(SP), CX
+	0x09d2 02514 (./fixture.go:110)	PCDATA	$1, $5
+	0x09d2 02514 (./fixture.go:110)	CALL	runtime.slicebytetostring(SB)
+	0x09d7 02519 (./fixture.go:110)	CALL	runtime.convTstring(SB)
+	0x09dc 02524 (./fixture.go:110)	LEAQ	type:string(SB), DX
+	0x09e3 02531 (./fixture.go:110)	MOVQ	main..autotmp_183+400(SP), SI
+	0x09eb 02539 (./fixture.go:110)	MOVQ	DX, 16(SI)
+	0x09ef 02543 (./fixture.go:110)	CMPL	runtime.writeBarrier(SB), $0
+	0x09f6 02550 (./fixture.go:110)	PCDATA	$0, $-2
+	0x09f6 02550 (./fixture.go:110)	JEQ	2572
+	0x09f8 02552 (./fixture.go:110)	MOVQ	24(SI), CX
+	0x09fc 02556 (./fixture.go:110)	NOP
+	0x0a00 02560 (./fixture.go:110)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0a05 02565 (./fixture.go:110)	MOVQ	AX, (R11)
+	0x0a08 02568 (./fixture.go:110)	MOVQ	CX, 8(R11)
+	0x0a0c 02572 (./fixture.go:110)	MOVQ	AX, 24(SI)
+	0x0a10 02576 (./fixture.go:110)	PCDATA	$0, $-1
+	0x0a10 02576 (./fixture.go:110)	MOVQ	main.v.len+192(SP), AX
+	0x0a18 02584 (./fixture.go:110)	CALL	runtime.convT64(SB)
+	0x0a1d 02589 (./fixture.go:110)	LEAQ	type:int(SB), CX
+	0x0a24 02596 (./fixture.go:110)	MOVQ	main..autotmp_183+400(SP), DX
+	0x0a2c 02604 (./fixture.go:110)	MOVQ	CX, 32(DX)
+	0x0a30 02608 (./fixture.go:110)	CMPL	runtime.writeBarrier(SB), $0
+	0x0a37 02615 (./fixture.go:110)	PCDATA	$0, $-2
+	0x0a37 02615 (./fixture.go:110)	JEQ	2636
+	0x0a39 02617 (./fixture.go:110)	MOVQ	40(DX), CX
+	0x0a3d 02621 (./fixture.go:110)	NOP
+	0x0a40 02624 (./fixture.go:110)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0a45 02629 (./fixture.go:110)	MOVQ	AX, (R11)
+	0x0a48 02632 (./fixture.go:110)	MOVQ	CX, 8(R11)
+	0x0a4c 02636 (./fixture.go:110)	MOVQ	AX, 40(DX)
+	0x0a50 02640 (./fixture.go:110)	PCDATA	$0, $-1
+	0x0a50 02640 (./fixture.go:110)	MOVQ	main.v.cap+200(SP), AX
+	0x0a58 02648 (./fixture.go:110)	CALL	runtime.convT64(SB)
+	0x0a5d 02653 (./fixture.go:110)	LEAQ	type:int(SB), CX
+	0x0a64 02660 (./fixture.go:110)	MOVQ	main..autotmp_183+400(SP), DX
+	0x0a6c 02668 (./fixture.go:110)	MOVQ	CX, 48(DX)
+	0x0a70 02672 (./fixture.go:110)	CMPL	runtime.writeBarrier(SB), $0
+	0x0a77 02679 (./fixture.go:110)	PCDATA	$0, $-2
+	0x0a77 02679 (./fixture.go:110)	JNE	2691
+	0x0a79 02681 (./fixture.go:110)	MOVQ	main.z.data+360(SP), SI
+	0x0a81 02689 (./fixture.go:110)	JMP	2727
+	0x0a83 02691 (./fixture.go:110)	MOVQ	56(DX), SI
+	0x0a87 02695 (./fixture.go:110)	MOVQ	72(DX), DI
+	0x0a8b 02699 (./fixture.go:110)	CALL	runtime.gcWriteBarrier4(SB)
+	0x0a90 02704 (./fixture.go:110)	MOVQ	AX, (R11)
+	0x0a93 02707 (./fixture.go:110)	MOVQ	SI, 8(R11)
+	0x0a97 02711 (./fixture.go:110)	MOVQ	main.z.data+360(SP), SI
+	0x0a9f 02719 (./fixture.go:110)	MOVQ	SI, 16(R11)
+	0x0aa3 02723 (./fixture.go:110)	MOVQ	DI, 24(R11)
+	0x0aa7 02727 (./fixture.go:110)	MOVQ	AX, 56(DX)
+	0x0aab 02731 (./fixture.go:110)	MOVQ	main.z.type+184(SP), DI
+	0x0ab3 02739 (./fixture.go:110)	MOVQ	DI, 64(DX)
+	0x0ab7 02743 (./fixture.go:110)	MOVQ	SI, 72(DX)
+	0x0abb 02747 (./fixture.go:110)	PCDATA	$0, $-1
+	0x0abb 02747 (./fixture.go:110)	MOVQ	DX, AX
+	0x0abe 02750 (./fixture.go:110)	MOVL	$5, BX
+	0x0ac3 02755 (./fixture.go:110)	MOVQ	BX, CX
+	0x0ac6 02758 (./fixture.go:110)	PCDATA	$1, $1
+	0x0ac6 02758 (./fixture.go:110)	CALL	runtime.convTslice(SB)
+	0x0acb 02763 (./fixture.go:110)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x0ad3 02771 (./fixture.go:110)	LEAQ	type:map[string]interface {}(SB), AX
+	0x0ada 02778 (./fixture.go:110)	MOVQ	main.out+384(SP), BX
+	0x0ae2 02786 (./fixture.go:110)	LEAQ	go:string."aggregate"(SB), CX
+	0x0ae9 02793 (./fixture.go:110)	MOVL	$9, DI
+	0x0aee 02798 (./fixture.go:110)	PCDATA	$1, $2
+	0x0aee 02798 (./fixture.go:110)	CALL	runtime.mapassign_faststr(SB)
+	0x0af3 02803 (./fixture.go:110)	LEAQ	type:[]interface {}(SB), DX
+	0x0afa 02810 (./fixture.go:110)	MOVQ	DX, (AX)
+	0x0afd 02813 (./fixture.go:110)	CMPL	runtime.writeBarrier(SB), $0
+	0x0b04 02820 (./fixture.go:110)	PCDATA	$0, $-2
+	0x0b04 02820 (./fixture.go:110)	JNE	2832
+	0x0b06 02822 (./fixture.go:110)	MOVQ	main..autotmp_178+408(SP), R12
+	0x0b0e 02830 (./fixture.go:110)	JMP	2856
+	0x0b10 02832 (./fixture.go:110)	MOVQ	8(AX), DX
+	0x0b14 02836 (./fixture.go:110)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0b19 02841 (./fixture.go:110)	MOVQ	main..autotmp_178+408(SP), R12
+	0x0b21 02849 (./fixture.go:110)	MOVQ	R12, (R11)
+	0x0b24 02852 (./fixture.go:110)	MOVQ	DX, 8(R11)
+	0x0b28 02856 (./fixture.go:110)	MOVQ	R12, 8(AX)
+	0x0b2c 02860 (./fixture.go:111)	PCDATA	$0, $-1
+	0x0b2c 02860 (./fixture.go:111)	MOVQ	$10, (SP)
+	0x0b34 02868 (./fixture.go:111)	MOVL	$1, AX
+	0x0b39 02873 (./fixture.go:111)	MOVL	$2, BX
+	0x0b3e 02878 (./fixture.go:111)	MOVL	$3, CX
+	0x0b43 02883 (./fixture.go:111)	MOVL	$4, DI
+	0x0b48 02888 (./fixture.go:111)	MOVL	$5, SI
+	0x0b4d 02893 (./fixture.go:111)	MOVL	$6, R8
+	0x0b53 02899 (./fixture.go:111)	MOVL	$7, R9
+	0x0b59 02905 (./fixture.go:111)	MOVL	$8, R10
+	0x0b5f 02911 (./fixture.go:111)	MOVL	$9, R11
+	0x0b65 02917 (./fixture.go:111)	PCDATA	$1, $1
+	0x0b65 02917 (./fixture.go:111)	CALL	main.Overflow10(SB)
+	0x0b6a 02922 (./fixture.go:111)	MOVQ	AX, main.a+312(SP)
+	0x0b72 02930 (./fixture.go:111)	MOVQ	BX, main.b+304(SP)
+	0x0b7a 02938 (./fixture.go:111)	MOVQ	CX, main.c+296(SP)
+	0x0b82 02946 (./fixture.go:111)	MOVQ	DI, main.d+288(SP)
+	0x0b8a 02954 (./fixture.go:111)	MOVQ	SI, main.e+280(SP)
+	0x0b92 02962 (./fixture.go:111)	MOVQ	R8, main.f+272(SP)
+	0x0b9a 02970 (./fixture.go:111)	MOVQ	R9, main.g+264(SP)
+	0x0ba2 02978 (./fixture.go:111)	MOVQ	R10, main.h+256(SP)
+	0x0baa 02986 (./fixture.go:111)	MOVQ	R11, main.i+248(SP)
+	0x0bb2 02994 (./fixture.go:111)	MOVQ	8(SP), DX
+	0x0bb7 02999 (./fixture.go:111)	MOVQ	DX, main.j+240(SP)
+	0x0bbf 03007 (./fixture.go:112)	LEAQ	type:[10]int64(SB), AX
+	0x0bc6 03014 (./fixture.go:112)	CALL	runtime.newobject(SB)
+	0x0bcb 03019 (./fixture.go:112)	MOVQ	main.a+312(SP), DX
+	0x0bd3 03027 (./fixture.go:112)	MOVQ	DX, (AX)
+	0x0bd6 03030 (./fixture.go:112)	MOVQ	main.b+304(SP), DX
+	0x0bde 03038 (./fixture.go:112)	MOVQ	DX, 8(AX)
+	0x0be2 03042 (./fixture.go:112)	MOVQ	main.c+296(SP), DX
+	0x0bea 03050 (./fixture.go:112)	MOVQ	DX, 16(AX)
+	0x0bee 03054 (./fixture.go:112)	MOVQ	main.d+288(SP), DX
+	0x0bf6 03062 (./fixture.go:112)	MOVQ	DX, 24(AX)
+	0x0bfa 03066 (./fixture.go:112)	MOVQ	main.e+280(SP), DX
+	0x0c02 03074 (./fixture.go:112)	MOVQ	DX, 32(AX)
+	0x0c06 03078 (./fixture.go:112)	MOVQ	main.f+272(SP), DX
+	0x0c0e 03086 (./fixture.go:112)	MOVQ	DX, 40(AX)
+	0x0c12 03090 (./fixture.go:112)	MOVQ	main.g+264(SP), DX
+	0x0c1a 03098 (./fixture.go:112)	MOVQ	DX, 48(AX)
+	0x0c1e 03102 (./fixture.go:112)	MOVQ	main.h+256(SP), DX
+	0x0c26 03110 (./fixture.go:112)	MOVQ	DX, 56(AX)
+	0x0c2a 03114 (./fixture.go:112)	MOVQ	main.i+248(SP), DX
+	0x0c32 03122 (./fixture.go:112)	MOVQ	DX, 64(AX)
+	0x0c36 03126 (./fixture.go:112)	MOVQ	main.j+240(SP), DX
+	0x0c3e 03134 (./fixture.go:112)	MOVQ	DX, 72(AX)
+	0x0c42 03138 (./fixture.go:112)	MOVL	$10, BX
+	0x0c47 03143 (./fixture.go:112)	MOVQ	BX, CX
+	0x0c4a 03146 (./fixture.go:112)	CALL	runtime.convTslice(SB)
+	0x0c4f 03151 (./fixture.go:112)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x0c57 03159 (./fixture.go:112)	LEAQ	type:map[string]interface {}(SB), AX
+	0x0c5e 03166 (./fixture.go:112)	MOVQ	main.out+384(SP), BX
+	0x0c66 03174 (./fixture.go:112)	LEAQ	go:string."overflow10"(SB), CX
+	0x0c6d 03181 (./fixture.go:112)	MOVL	$10, DI
+	0x0c72 03186 (./fixture.go:112)	PCDATA	$1, $2
+	0x0c72 03186 (./fixture.go:112)	CALL	runtime.mapassign_faststr(SB)
+	0x0c77 03191 (./fixture.go:112)	LEAQ	type:[]int64(SB), DX
+	0x0c7e 03198 (./fixture.go:112)	MOVQ	DX, (AX)
+	0x0c81 03201 (./fixture.go:112)	CMPL	runtime.writeBarrier(SB), $0
+	0x0c88 03208 (./fixture.go:112)	PCDATA	$0, $-2
+	0x0c88 03208 (./fixture.go:112)	JNE	3220
+	0x0c8a 03210 (./fixture.go:112)	MOVQ	main..autotmp_178+408(SP), DX
+	0x0c92 03218 (./fixture.go:112)	JMP	3244
+	0x0c94 03220 (./fixture.go:112)	MOVQ	8(AX), CX
+	0x0c98 03224 (./fixture.go:112)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0c9d 03229 (./fixture.go:112)	MOVQ	main..autotmp_178+408(SP), DX
+	0x0ca5 03237 (./fixture.go:112)	MOVQ	DX, (R11)
+	0x0ca8 03240 (./fixture.go:112)	MOVQ	CX, 8(R11)
+	0x0cac 03244 (./fixture.go:112)	MOVQ	DX, 8(AX)
+	0x0cb0 03248 (./fixture.go:113)	PCDATA	$0, $-1
+	0x0cb0 03248 (./fixture.go:113)	LEAQ	type:[4]uint8(SB), AX
+	0x0cb7 03255 (./fixture.go:113)	PCDATA	$1, $1
+	0x0cb7 03255 (./fixture.go:113)	CALL	runtime.newobject(SB)
+	0x0cbc 03260 (./fixture.go:113)	MOVL	$2054781047, (AX)
+	0x0cc2 03266 (./fixture.go:113)	LEAQ	go:string."abcd"(SB), CX
+	0x0cc9 03273 (./fixture.go:113)	MOVQ	CX, (SP)
+	0x0ccd 03277 (./fixture.go:113)	MOVQ	$4, 8(SP)
+	0x0cd6 03286 (./fixture.go:113)	MOVQ	AX, 16(SP)
+	0x0cdb 03291 (./fixture.go:113)	MOVQ	$4, 24(SP)
+	0x0ce4 03300 (./fixture.go:113)	MOVQ	$4, 32(SP)
+	0x0ced 03309 (./fixture.go:113)	LEAQ	type:int64(SB), CX
+	0x0cf4 03316 (./fixture.go:113)	MOVQ	CX, 40(SP)
+	0x0cf9 03321 (./fixture.go:113)	LEAQ	main..stmp_1(SB), CX
+	0x0d00 03328 (./fixture.go:113)	MOVQ	CX, 48(SP)
+	0x0d05 03333 (./fixture.go:113)	MOVL	$1, AX
+	0x0d0a 03338 (./fixture.go:113)	MOVL	$2, BX
+	0x0d0f 03343 (./fixture.go:113)	MOVL	$3, CX
+	0x0d14 03348 (./fixture.go:113)	MOVL	$4, DI
+	0x0d19 03353 (./fixture.go:113)	MOVL	$5, SI
+	0x0d1e 03358 (./fixture.go:113)	MOVL	$6, R8
+	0x0d24 03364 (./fixture.go:113)	MOVL	$7, R9
+	0x0d2a 03370 (./fixture.go:113)	MOVL	$8, R10
+	0x0d30 03376 (./fixture.go:113)	CALL	main.MixedExhaust(SB)
+	0x0d35 03381 (./fixture.go:113)	MOVQ	AX, main.a+312(SP)
+	0x0d3d 03389 (./fixture.go:113)	MOVQ	BX, main.b+304(SP)
+	0x0d45 03397 (./fixture.go:113)	MOVQ	CX, main.c+296(SP)
+	0x0d4d 03405 (./fixture.go:113)	MOVQ	DI, main.d+288(SP)
+	0x0d55 03413 (./fixture.go:113)	MOVQ	SI, main.e+280(SP)
+	0x0d5d 03421 (./fixture.go:113)	MOVQ	R8, main.f+272(SP)
+	0x0d65 03429 (./fixture.go:113)	MOVQ	R9, main.g+264(SP)
+	0x0d6d 03437 (./fixture.go:113)	MOVQ	R10, main.h+256(SP)
+	0x0d75 03445 (./fixture.go:113)	MOVQ	56(SP), CX
+	0x0d7a 03450 (./fixture.go:113)	MOVQ	CX, main.s.ptr+376(SP)
+	0x0d82 03458 (./fixture.go:113)	MOVQ	72(SP), CX
+	0x0d87 03463 (./fixture.go:113)	MOVQ	CX, main.v.ptr+368(SP)
+	0x0d8f 03471 (./fixture.go:113)	MOVQ	96(SP), CX
+	0x0d94 03476 (./fixture.go:113)	MOVQ	CX, main.z.type+184(SP)
+	0x0d9c 03484 (./fixture.go:113)	MOVQ	80(SP), CX
+	0x0da1 03489 (./fixture.go:113)	MOVQ	CX, main.v.len+192(SP)
+	0x0da9 03497 (./fixture.go:113)	MOVQ	104(SP), CX
+	0x0dae 03502 (./fixture.go:113)	MOVQ	CX, main.z.data+360(SP)
+	0x0db6 03510 (./fixture.go:113)	MOVQ	64(SP), CX
+	0x0dbb 03515 (./fixture.go:113)	MOVQ	CX, main.s.len+208(SP)
+	0x0dc3 03523 (./fixture.go:113)	MOVQ	88(SP), CX
+	0x0dc8 03528 (./fixture.go:113)	MOVQ	CX, main.v.cap+200(SP)
+	0x0dd0 03536 (./fixture.go:114)	LEAQ	type:[13]interface {}(SB), AX
+	0x0dd7 03543 (./fixture.go:114)	PCDATA	$1, $3
+	0x0dd7 03543 (./fixture.go:114)	CALL	runtime.newobject(SB)
+	0x0ddc 03548 (./fixture.go:114)	MOVQ	AX, main..autotmp_184+392(SP)
+	0x0de4 03556 (./fixture.go:114)	MOVQ	main.a+312(SP), AX
+	0x0dec 03564 (./fixture.go:114)	PCDATA	$1, $6
+	0x0dec 03564 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x0df1 03569 (./fixture.go:114)	LEAQ	type:int64(SB), CX
+	0x0df8 03576 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x0e00 03584 (./fixture.go:114)	MOVQ	CX, (DX)
+	0x0e03 03587 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x0e0a 03594 (./fixture.go:114)	PCDATA	$0, $-2
+	0x0e0a 03594 (./fixture.go:114)	JEQ	3612
+	0x0e0c 03596 (./fixture.go:114)	MOVQ	8(DX), CX
+	0x0e10 03600 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0e15 03605 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x0e18 03608 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x0e1c 03612 (./fixture.go:114)	MOVQ	AX, 8(DX)
+	0x0e20 03616 (./fixture.go:114)	PCDATA	$0, $-1
+	0x0e20 03616 (./fixture.go:114)	MOVQ	main.b+304(SP), AX
+	0x0e28 03624 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x0e2d 03629 (./fixture.go:114)	LEAQ	type:int64(SB), CX
+	0x0e34 03636 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x0e3c 03644 (./fixture.go:114)	MOVQ	CX, 16(DX)
+	0x0e40 03648 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x0e47 03655 (./fixture.go:114)	PCDATA	$0, $-2
+	0x0e47 03655 (./fixture.go:114)	JEQ	3673
+	0x0e49 03657 (./fixture.go:114)	MOVQ	24(DX), CX
+	0x0e4d 03661 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0e52 03666 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x0e55 03669 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x0e59 03673 (./fixture.go:114)	MOVQ	AX, 24(DX)
+	0x0e5d 03677 (./fixture.go:114)	PCDATA	$0, $-1
+	0x0e5d 03677 (./fixture.go:114)	MOVQ	main.c+296(SP), AX
+	0x0e65 03685 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x0e6a 03690 (./fixture.go:114)	LEAQ	type:int64(SB), CX
+	0x0e71 03697 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x0e79 03705 (./fixture.go:114)	MOVQ	CX, 32(DX)
+	0x0e7d 03709 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x0e84 03716 (./fixture.go:114)	PCDATA	$0, $-2
+	0x0e84 03716 (./fixture.go:114)	JEQ	3734
+	0x0e86 03718 (./fixture.go:114)	MOVQ	40(DX), CX
+	0x0e8a 03722 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0e8f 03727 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x0e92 03730 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x0e96 03734 (./fixture.go:114)	MOVQ	AX, 40(DX)
+	0x0e9a 03738 (./fixture.go:114)	PCDATA	$0, $-1
+	0x0e9a 03738 (./fixture.go:114)	MOVQ	main.d+288(SP), AX
+	0x0ea2 03746 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x0ea7 03751 (./fixture.go:114)	LEAQ	type:int64(SB), CX
+	0x0eae 03758 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x0eb6 03766 (./fixture.go:114)	MOVQ	CX, 48(DX)
+	0x0eba 03770 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x0ec1 03777 (./fixture.go:114)	PCDATA	$0, $-2
+	0x0ec1 03777 (./fixture.go:114)	JEQ	3795
+	0x0ec3 03779 (./fixture.go:114)	MOVQ	56(DX), CX
+	0x0ec7 03783 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0ecc 03788 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x0ecf 03791 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x0ed3 03795 (./fixture.go:114)	MOVQ	AX, 56(DX)
+	0x0ed7 03799 (./fixture.go:114)	PCDATA	$0, $-1
+	0x0ed7 03799 (./fixture.go:114)	MOVQ	main.e+280(SP), AX
+	0x0edf 03807 (./fixture.go:114)	NOP
+	0x0ee0 03808 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x0ee5 03813 (./fixture.go:114)	LEAQ	type:int64(SB), CX
+	0x0eec 03820 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x0ef4 03828 (./fixture.go:114)	MOVQ	CX, 64(DX)
+	0x0ef8 03832 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x0eff 03839 (./fixture.go:114)	PCDATA	$0, $-2
+	0x0eff 03839 (./fixture.go:114)	NOP
+	0x0f00 03840 (./fixture.go:114)	JEQ	3858
+	0x0f02 03842 (./fixture.go:114)	MOVQ	72(DX), CX
+	0x0f06 03846 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0f0b 03851 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x0f0e 03854 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x0f12 03858 (./fixture.go:114)	MOVQ	AX, 72(DX)
+	0x0f16 03862 (./fixture.go:114)	PCDATA	$0, $-1
+	0x0f16 03862 (./fixture.go:114)	MOVQ	main.f+272(SP), AX
+	0x0f1e 03870 (./fixture.go:114)	NOP
+	0x0f20 03872 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x0f25 03877 (./fixture.go:114)	LEAQ	type:int64(SB), CX
+	0x0f2c 03884 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x0f34 03892 (./fixture.go:114)	MOVQ	CX, 80(DX)
+	0x0f38 03896 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x0f3f 03903 (./fixture.go:114)	PCDATA	$0, $-2
+	0x0f3f 03903 (./fixture.go:114)	NOP
+	0x0f40 03904 (./fixture.go:114)	JEQ	3922
+	0x0f42 03906 (./fixture.go:114)	MOVQ	88(DX), CX
+	0x0f46 03910 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0f4b 03915 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x0f4e 03918 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x0f52 03922 (./fixture.go:114)	MOVQ	AX, 88(DX)
+	0x0f56 03926 (./fixture.go:114)	PCDATA	$0, $-1
+	0x0f56 03926 (./fixture.go:114)	MOVQ	main.g+264(SP), AX
+	0x0f5e 03934 (./fixture.go:114)	NOP
+	0x0f60 03936 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x0f65 03941 (./fixture.go:114)	LEAQ	type:int64(SB), CX
+	0x0f6c 03948 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x0f74 03956 (./fixture.go:114)	MOVQ	CX, 96(DX)
+	0x0f78 03960 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x0f7f 03967 (./fixture.go:114)	PCDATA	$0, $-2
+	0x0f7f 03967 (./fixture.go:114)	NOP
+	0x0f80 03968 (./fixture.go:114)	JEQ	3986
+	0x0f82 03970 (./fixture.go:114)	MOVQ	104(DX), CX
+	0x0f86 03974 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0f8b 03979 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x0f8e 03982 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x0f92 03986 (./fixture.go:114)	MOVQ	AX, 104(DX)
+	0x0f96 03990 (./fixture.go:114)	PCDATA	$0, $-1
+	0x0f96 03990 (./fixture.go:114)	MOVQ	main.h+256(SP), AX
+	0x0f9e 03998 (./fixture.go:114)	NOP
+	0x0fa0 04000 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x0fa5 04005 (./fixture.go:114)	LEAQ	type:int64(SB), CX
+	0x0fac 04012 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x0fb4 04020 (./fixture.go:114)	MOVQ	CX, 112(DX)
+	0x0fb8 04024 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x0fbf 04031 (./fixture.go:114)	PCDATA	$0, $-2
+	0x0fbf 04031 (./fixture.go:114)	NOP
+	0x0fc0 04032 (./fixture.go:114)	JEQ	4050
+	0x0fc2 04034 (./fixture.go:114)	MOVQ	120(DX), CX
+	0x0fc6 04038 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x0fcb 04043 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x0fce 04046 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x0fd2 04050 (./fixture.go:114)	MOVQ	AX, 120(DX)
+	0x0fd6 04054 (./fixture.go:114)	PCDATA	$0, $-1
+	0x0fd6 04054 (./fixture.go:114)	MOVQ	main.s.ptr+376(SP), AX
+	0x0fde 04062 (./fixture.go:114)	MOVQ	main.s.len+208(SP), BX
+	0x0fe6 04070 (./fixture.go:114)	PCDATA	$1, $7
+	0x0fe6 04070 (./fixture.go:114)	CALL	runtime.convTstring(SB)
+	0x0feb 04075 (./fixture.go:114)	LEAQ	type:string(SB), CX
+	0x0ff2 04082 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x0ffa 04090 (./fixture.go:114)	MOVQ	CX, 128(DX)
+	0x1001 04097 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x1008 04104 (./fixture.go:114)	PCDATA	$0, $-2
+	0x1008 04104 (./fixture.go:114)	JEQ	4125
+	0x100a 04106 (./fixture.go:114)	MOVQ	136(DX), SI
+	0x1011 04113 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x1016 04118 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x1019 04121 (./fixture.go:114)	MOVQ	SI, 8(R11)
+	0x101d 04125 (./fixture.go:114)	MOVQ	AX, 136(DX)
+	0x1024 04132 (./fixture.go:114)	PCDATA	$0, $-1
+	0x1024 04132 (./fixture.go:114)	XORL	AX, AX
+	0x1026 04134 (./fixture.go:114)	MOVQ	main.v.ptr+368(SP), BX
+	0x102e 04142 (./fixture.go:114)	MOVQ	main.v.len+192(SP), CX
+	0x1036 04150 (./fixture.go:114)	PCDATA	$1, $8
+	0x1036 04150 (./fixture.go:114)	CALL	runtime.slicebytetostring(SB)
+	0x103b 04155 (./fixture.go:114)	NOP
+	0x1040 04160 (./fixture.go:114)	CALL	runtime.convTstring(SB)
+	0x1045 04165 (./fixture.go:114)	LEAQ	type:string(SB), DX
+	0x104c 04172 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), SI
+	0x1054 04180 (./fixture.go:114)	MOVQ	DX, 144(SI)
+	0x105b 04187 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x1062 04194 (./fixture.go:114)	PCDATA	$0, $-2
+	0x1062 04194 (./fixture.go:114)	JEQ	4215
+	0x1064 04196 (./fixture.go:114)	MOVQ	152(SI), CX
+	0x106b 04203 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x1070 04208 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x1073 04211 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x1077 04215 (./fixture.go:114)	MOVQ	AX, 152(SI)
+	0x107e 04222 (./fixture.go:114)	PCDATA	$0, $-1
+	0x107e 04222 (./fixture.go:114)	MOVQ	main.v.len+192(SP), AX
+	0x1086 04230 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x108b 04235 (./fixture.go:114)	LEAQ	type:int(SB), CX
+	0x1092 04242 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x109a 04250 (./fixture.go:114)	MOVQ	CX, 160(DX)
+	0x10a1 04257 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x10a8 04264 (./fixture.go:114)	PCDATA	$0, $-2
+	0x10a8 04264 (./fixture.go:114)	JEQ	4285
+	0x10aa 04266 (./fixture.go:114)	MOVQ	168(DX), CX
+	0x10b1 04273 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x10b6 04278 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x10b9 04281 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x10bd 04285 (./fixture.go:114)	MOVQ	AX, 168(DX)
+	0x10c4 04292 (./fixture.go:114)	PCDATA	$0, $-1
+	0x10c4 04292 (./fixture.go:114)	MOVQ	main.v.cap+200(SP), AX
+	0x10cc 04300 (./fixture.go:114)	CALL	runtime.convT64(SB)
+	0x10d1 04305 (./fixture.go:114)	LEAQ	type:int(SB), CX
+	0x10d8 04312 (./fixture.go:114)	MOVQ	main..autotmp_184+392(SP), DX
+	0x10e0 04320 (./fixture.go:114)	MOVQ	CX, 176(DX)
+	0x10e7 04327 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x10ee 04334 (./fixture.go:114)	PCDATA	$0, $-2
+	0x10ee 04334 (./fixture.go:114)	JNE	4346
+	0x10f0 04336 (./fixture.go:114)	MOVQ	main.z.data+360(SP), SI
+	0x10f8 04344 (./fixture.go:114)	JMP	4388
+	0x10fa 04346 (./fixture.go:114)	MOVQ	184(DX), SI
+	0x1101 04353 (./fixture.go:114)	MOVQ	200(DX), DI
+	0x1108 04360 (./fixture.go:114)	CALL	runtime.gcWriteBarrier4(SB)
+	0x110d 04365 (./fixture.go:114)	MOVQ	AX, (R11)
+	0x1110 04368 (./fixture.go:114)	MOVQ	SI, 8(R11)
+	0x1114 04372 (./fixture.go:114)	MOVQ	main.z.data+360(SP), SI
+	0x111c 04380 (./fixture.go:114)	MOVQ	SI, 16(R11)
+	0x1120 04384 (./fixture.go:114)	MOVQ	DI, 24(R11)
+	0x1124 04388 (./fixture.go:114)	MOVQ	AX, 184(DX)
+	0x112b 04395 (./fixture.go:114)	MOVQ	main.z.type+184(SP), DI
+	0x1133 04403 (./fixture.go:114)	MOVQ	DI, 192(DX)
+	0x113a 04410 (./fixture.go:114)	MOVQ	SI, 200(DX)
+	0x1141 04417 (./fixture.go:114)	PCDATA	$0, $-1
+	0x1141 04417 (./fixture.go:114)	MOVQ	DX, AX
+	0x1144 04420 (./fixture.go:114)	MOVL	$13, BX
+	0x1149 04425 (./fixture.go:114)	MOVQ	BX, CX
+	0x114c 04428 (./fixture.go:114)	PCDATA	$1, $1
+	0x114c 04428 (./fixture.go:114)	CALL	runtime.convTslice(SB)
+	0x1151 04433 (./fixture.go:114)	MOVQ	AX, main..autotmp_178+408(SP)
+	0x1159 04441 (./fixture.go:114)	LEAQ	type:map[string]interface {}(SB), AX
+	0x1160 04448 (./fixture.go:114)	MOVQ	main.out+384(SP), BX
+	0x1168 04456 (./fixture.go:114)	LEAQ	go:string."mixed_exhaust"(SB), CX
+	0x116f 04463 (./fixture.go:114)	MOVL	$13, DI
+	0x1174 04468 (./fixture.go:114)	PCDATA	$1, $2
+	0x1174 04468 (./fixture.go:114)	CALL	runtime.mapassign_faststr(SB)
+	0x1179 04473 (./fixture.go:114)	LEAQ	type:[]interface {}(SB), DX
+	0x1180 04480 (./fixture.go:114)	MOVQ	DX, (AX)
+	0x1183 04483 (./fixture.go:114)	CMPL	runtime.writeBarrier(SB), $0
+	0x118a 04490 (./fixture.go:114)	PCDATA	$0, $-2
+	0x118a 04490 (./fixture.go:114)	JNE	4502
+	0x118c 04492 (./fixture.go:114)	MOVQ	main..autotmp_178+408(SP), DX
+	0x1194 04500 (./fixture.go:114)	JMP	4526
+	0x1196 04502 (./fixture.go:114)	MOVQ	8(AX), CX
+	0x119a 04506 (./fixture.go:114)	CALL	runtime.gcWriteBarrier2(SB)
+	0x119f 04511 (./fixture.go:114)	MOVQ	main..autotmp_178+408(SP), DX
+	0x11a7 04519 (./fixture.go:114)	MOVQ	DX, (R11)
+	0x11aa 04522 (./fixture.go:114)	MOVQ	CX, 8(R11)
+	0x11ae 04526 (./fixture.go:114)	MOVQ	DX, 8(AX)
+	0x11b2 04530 (./fixture.go:115)	PCDATA	$0, $-1
+	0x11b2 04530 (./fixture.go:115)	LEAQ	type:map[string]interface {}(SB), AX
+	0x11b9 04537 (./fixture.go:115)	MOVQ	main.out+384(SP), BX
+	0x11c1 04545 (./fixture.go:115)	PCDATA	$1, $0
+	0x11c1 04545 (./fixture.go:115)	CALL	encoding/json.Marshal(SB)
+	0x11c6 04550 (./fixture.go:116)	TESTQ	DI, DI
+	0x11c9 04553 (./fixture.go:116)	JNE	4654
+	0x11cb 04555 (./fixture.go:119)	MOVUPS	X15, main..autotmp_155+416(SP)
+	0x11d4 04564 (./fixture.go:119)	MOVQ	BX, CX
+	0x11d7 04567 (./fixture.go:119)	MOVQ	AX, BX
+	0x11da 04570 (./fixture.go:119)	XORL	AX, AX
+	0x11dc 04572 (./fixture.go:119)	PCDATA	$1, $9
+	0x11dc 04572 (./fixture.go:119)	NOP
+	0x11e0 04576 (./fixture.go:119)	CALL	runtime.slicebytetostring(SB)
+	0x11e5 04581 (./fixture.go:119)	CALL	runtime.convTstring(SB)
+	0x11ea 04586 (./fixture.go:119)	LEAQ	type:string(SB), DX
+	0x11f1 04593 (./fixture.go:119)	MOVQ	DX, main..autotmp_155+416(SP)
+	0x11f9 04601 (./fixture.go:119)	MOVQ	AX, main..autotmp_155+424(SP)
+	0x1201 04609 (fmt/print.go:315)	MOVQ	os.Stdout(SB), BX
+	0x1208 04616 (<unknown line number>)	NOP
+	0x1208 04616 (fmt/print.go:315)	LEAQ	go:itab.*os.File,io.Writer(SB), AX
+	0x120f 04623 (fmt/print.go:315)	LEAQ	main..autotmp_155+416(SP), CX
+	0x1217 04631 (fmt/print.go:315)	MOVL	$1, DI
+	0x121c 04636 (fmt/print.go:315)	MOVQ	DI, SI
+	0x121f 04639 (fmt/print.go:315)	PCDATA	$1, $0
+	0x121f 04639 (fmt/print.go:315)	NOP
+	0x1220 04640 (fmt/print.go:315)	CALL	fmt.Fprintln(SB)
+	0x1225 04645 (./fixture.go:120)	ADDQ	$432, SP
+	0x122c 04652 (./fixture.go:120)	POPQ	BP
+	0x122d 04653 (./fixture.go:120)	RET
+	0x122e 04654 (./fixture.go:117)	MOVQ	8(DI), AX
+	0x1232 04658 (./fixture.go:117)	MOVQ	SI, BX
+	0x1235 04661 (./fixture.go:117)	CALL	runtime.gopanic(SB)
+	0x123a 04666 (./fixture.go:117)	XCHGL	AX, AX
+	0x123b 04667 (./fixture.go:117)	NOP
+	0x123b 04667 (./fixture.go:91)	PCDATA	$1, $-1
+	0x123b 04667 (./fixture.go:91)	PCDATA	$0, $-2
+	0x123b 04667 (./fixture.go:91)	NOP
+	0x1240 04672 (./fixture.go:91)	CALL	runtime.morestack_noctxt(SB)
+	0x1245 04677 (./fixture.go:91)	PCDATA	$0, $-1
+	0x1245 04677 (./fixture.go:91)	JMP	0
+	0x0000 4c 8d a4 24 c8 fe ff ff 4d 3b 66 10 0f 86 29 12  L..$....M;f...).
+	0x0010 00 00 55 48 89 e5 48 81 ec b0 01 00 00 0f 1f 00  ..UH..H.........
+	0x0020 e8 00 00 00 00 48 89 84 24 80 01 00 00 48 b8 ff  .....H..$....H..
+	0x0030 43 65 87 98 ba dc fe e8 00 00 00 00 48 89 84 24  Ce..........H..$
+	0x0040 60 01 00 00 48 b8 ff 43 65 87 98 ba dc fe e8 00  `...H..Ce.......
+	0x0050 00 00 00 48 89 84 24 58 01 00 00 48 b8 ff 43 65  ...H..$X...H..Ce
+	0x0060 87 98 ba dc fe e8 00 00 00 00 48 89 84 24 50 01  ..........H..$P.
+	0x0070 00 00 48 8d 05 00 00 00 00 e8 00 00 00 00 48 8b  ..H...........H.
+	0x0080 8c 24 60 01 00 00 48 89 08 48 8b 8c 24 58 01 00  .$`...H..H..$X..
+	0x0090 00 48 89 48 08 48 8b 8c 24 50 01 00 00 48 89 48  .H.H.H..$P...H.H
+	0x00a0 10 bb 03 00 00 00 48 89 d9 e8 00 00 00 00 48 89  ......H.......H.
+	0x00b0 84 24 98 01 00 00 48 8d 05 00 00 00 00 48 8b 9c  .$....H......H..
+	0x00c0 24 80 01 00 00 48 8d 0d 00 00 00 00 bf 06 00 00  $....H..........
+	0x00d0 00 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 89 08  ......H......H..
+	0x00e0 83 3d 00 00 00 00 00 75 0a 48 8b 94 24 98 01 00  .=.....u.H..$...
+	0x00f0 00 eb 18 48 8b 48 08 e8 00 00 00 00 48 8b 94 24  ...H.H......H..$
+	0x0100 98 01 00 00 49 89 13 49 89 4b 08 48 89 50 08 48  ....I..I.K.H.P.H
+	0x0110 b8 ff 43 65 87 98 ba dc fe e8 00 00 00 00 48 89  ..Ce..........H.
+	0x0120 84 24 48 01 00 00 48 b8 ff 43 65 87 98 ba dc fe  .$H...H..Ce.....
+	0x0130 e8 00 00 00 00 48 89 84 24 40 01 00 00 48 8d 05  .....H..$@...H..
+	0x0140 00 00 00 00 e8 00 00 00 00 48 8b 8c 24 48 01 00  .........H..$H..
+	0x0150 00 48 89 08 48 8b 8c 24 40 01 00 00 48 89 48 08  .H..H..$@...H.H.
+	0x0160 bb 02 00 00 00 48 89 d9 e8 00 00 00 00 48 89 84  .....H.......H..
+	0x0170 24 98 01 00 00 48 8d 05 00 00 00 00 48 8b 9c 24  $....H......H..$
+	0x0180 80 01 00 00 48 8d 0d 00 00 00 00 bf 06 00 00 00  ....H...........
+	0x0190 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 89 08 83  .....H......H...
+	0x01a0 3d 00 00 00 00 00 75 0a 48 8b 94 24 98 01 00 00  =.....u.H..$....
+	0x01b0 eb 18 48 8b 48 08 e8 00 00 00 00 48 8b 94 24 98  ..H.H......H..$.
+	0x01c0 01 00 00 49 89 13 49 89 4b 08 48 89 50 08 b8 03  ...I..I.K.H.P...
+	0x01d0 00 00 00 bb 04 00 00 00 e8 00 00 00 00 48 89 84  .............H..
+	0x01e0 24 60 01 00 00 b8 03 00 00 00 bb 40 00 00 00 e8  $`.........@....
+	0x01f0 00 00 00 00 48 89 84 24 58 01 00 00 b8 03 00 00  ....H..$X.......
+	0x0200 00 bb 41 00 00 00 e8 00 00 00 00 48 89 84 24 50  ..A........H..$P
+	0x0210 01 00 00 b8 ff ff ff ff bb 04 00 00 00 0f 1f 00  ................
+	0x0220 e8 00 00 00 00 89 84 24 b4 00 00 00 b8 03 00 00  .......$........
+	0x0230 00 bb 20 00 00 00 e8 00 00 00 00 89 84 24 b0 00  .. ..........$..
+	0x0240 00 00 48 8d 05 00 00 00 00 e8 00 00 00 00 48 8b  ..H...........H.
+	0x0250 8c 24 60 01 00 00 48 89 08 48 8b 8c 24 58 01 00  .$`...H..H..$X..
+	0x0260 00 48 89 48 08 48 8b 8c 24 50 01 00 00 48 89 48  .H.H.H..$P...H.H
+	0x0270 10 8b 8c 24 b4 00 00 00 89 c9 48 89 48 18 8b 8c  ...$......H.H...
+	0x0280 24 b0 00 00 00 89 c9 48 89 48 20 bb 05 00 00 00  $......H.H .....
+	0x0290 48 89 d9 e8 00 00 00 00 48 89 84 24 98 01 00 00  H.......H..$....
+	0x02a0 48 8d 05 00 00 00 00 48 8b 9c 24 80 01 00 00 48  H......H..$....H
+	0x02b0 8d 0d 00 00 00 00 bf 06 00 00 00 0f 1f 44 00 00  .............D..
+	0x02c0 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 89 08 83  .....H......H...
+	0x02d0 3d 00 00 00 00 00 75 0a 48 8b 94 24 98 01 00 00  =.....u.H..$....
+	0x02e0 eb 18 48 8b 48 08 e8 00 00 00 00 48 8b 94 24 98  ..H.H......H..$.
+	0x02f0 01 00 00 49 89 13 49 89 4b 08 48 89 50 08 48 c7  ...I..I.K.H.P.H.
+	0x0300 c0 df ff ff ff bb 02 00 00 00 e8 00 00 00 00 48  ...............H
+	0x0310 89 84 24 48 01 00 00 48 c7 c0 df ff ff ff bb 40  ..$H...H.......@
+	0x0320 00 00 00 e8 00 00 00 00 48 89 84 24 40 01 00 00  ........H..$@...
+	0x0330 48 8d 05 00 00 00 00 e8 00 00 00 00 48 8b 8c 24  H...........H..$
+	0x0340 48 01 00 00 48 89 08 48 8b 8c 24 40 01 00 00 48  H...H..H..$@...H
+	0x0350 89 48 08 bb 02 00 00 00 48 89 d9 0f 1f 44 00 00  .H......H....D..
+	0x0360 e8 00 00 00 00 48 89 84 24 98 01 00 00 48 8d 05  .....H..$....H..
+	0x0370 00 00 00 00 48 8b 9c 24 80 01 00 00 48 8d 0d 00  ....H..$....H...
+	0x0380 00 00 00 bf 10 00 00 00 e8 00 00 00 00 48 8d 0d  .............H..
+	0x0390 00 00 00 00 48 89 08 83 3d 00 00 00 00 00 66 90  ....H...=.....f.
+	0x03a0 75 0a 48 8b 94 24 98 01 00 00 eb 18 48 8b 48 08  u.H..$......H.H.
+	0x03b0 e8 00 00 00 00 48 8b 94 24 98 01 00 00 49 89 13  .....H..$....I..
+	0x03c0 49 89 4b 08 48 89 50 08 b8 08 00 00 00 bb 09 00  I.K.H.P.........
+	0x03d0 00 00 e8 00 00 00 00 48 89 84 24 48 01 00 00 48  .......H..$H...H
+	0x03e0 b8 ff ff ff ff ff ff ff 7f bb 01 00 00 00 e8 00  ................
+	0x03f0 00 00 00 48 89 84 24 40 01 00 00 48 8d 05 00 00  ...H..$@...H....
+	0x0400 00 00 e8 00 00 00 00 48 8b 8c 24 48 01 00 00 48  .......H..$H...H
+	0x0410 89 08 48 8b 8c 24 40 01 00 00 48 89 48 08 bb 02  ..H..$@...H.H...
+	0x0420 00 00 00 48 89 d9 e8 00 00 00 00 48 89 84 24 98  ...H.......H..$.
+	0x0430 01 00 00 48 8d 05 00 00 00 00 48 8b 9c 24 80 01  ...H......H..$..
+	0x0440 00 00 48 8d 0d 00 00 00 00 bf 03 00 00 00 e8 00  ..H.............
+	0x0450 00 00 00 48 8d 0d 00 00 00 00 48 89 08 83 3d 00  ...H......H...=.
+	0x0460 00 00 00 00 75 0a 48 8b 94 24 98 01 00 00 eb 18  ....u.H..$......
+	0x0470 48 8b 48 08 e8 00 00 00 00 48 8b 94 24 98 01 00  H.H......H..$...
+	0x0480 00 49 89 13 49 89 4b 08 48 89 50 08 48 c7 c0 f7  .I..I.K.H.P.H...
+	0x0490 ff ff ff e8 00 00 00 00 48 89 84 24 48 01 00 00  ........H..$H...
+	0x04a0 b8 04 00 00 00 e8 00 00 00 00 48 89 84 24 40 01  ..........H..$@.
+	0x04b0 00 00 48 8d 05 00 00 00 00 e8 00 00 00 00 48 8b  ..H...........H.
+	0x04c0 8c 24 48 01 00 00 48 89 08 48 8b 8c 24 40 01 00  .$H...H..H..$@..
+	0x04d0 00 48 89 48 08 bb 02 00 00 00 48 89 d9 0f 1f 00  .H.H......H.....
+	0x04e0 e8 00 00 00 00 48 89 84 24 98 01 00 00 48 8d 05  .....H..$....H..
+	0x04f0 00 00 00 00 48 8b 9c 24 80 01 00 00 48 8d 0d 00  ....H..$....H...
+	0x0500 00 00 00 bf 06 00 00 00 e8 00 00 00 00 48 8d 0d  .............H..
+	0x0510 00 00 00 00 48 89 08 83 3d 00 00 00 00 00 66 90  ....H...=.....f.
+	0x0520 75 0a 48 8b 94 24 98 01 00 00 eb 18 48 8b 48 08  u.H..$......H.H.
+	0x0530 e8 00 00 00 00 48 8b 94 24 98 01 00 00 49 89 13  .....H..$....I..
+	0x0540 49 89 4b 08 48 89 50 08 31 c0 e8 00 00 00 00 48  I.K.H.P.1......H
+	0x0550 89 84 24 48 01 00 00 b8 07 00 00 00 0f 1f 40 00  ..$H..........@.
+	0x0560 e8 00 00 00 00 48 89 84 24 40 01 00 00 48 8d 05  .....H..$@...H..
+	0x0570 00 00 00 00 e8 00 00 00 00 48 8b 8c 24 48 01 00  .........H..$H..
+	0x0580 00 48 89 08 48 8b 8c 24 40 01 00 00 48 89 48 08  .H..H..$@...H.H.
+	0x0590 bb 02 00 00 00 48 89 d9 e8 00 00 00 00 48 89 84  .....H.......H..
+	0x05a0 24 98 01 00 00 48 8d 05 00 00 00 00 48 8b 9c 24  $....H......H..$
+	0x05b0 80 01 00 00 48 8d 0d 00 00 00 00 bf 04 00 00 00  ....H...........
+	0x05c0 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 89 08 83  .....H......H...
+	0x05d0 3d 00 00 00 00 00 75 0a 48 8b b4 24 98 01 00 00  =.....u.H..$....
+	0x05e0 eb 18 48 8b 50 08 e8 00 00 00 00 48 8b b4 24 98  ..H.P......H..$.
+	0x05f0 01 00 00 49 89 33 49 89 53 08 48 89 70 08 48 c7  ...I.3I.S.H.p.H.
+	0x0600 84 24 e8 00 00 00 01 00 00 00 48 c7 84 24 e0 00  .$........H..$..
+	0x0610 00 00 02 00 00 00 48 8d 84 24 e8 00 00 00 48 8d  ......H..$....H.
+	0x0620 9c 24 e0 00 00 00 b9 14 00 00 00 e8 00 00 00 00  .$..............
+	0x0630 48 89 84 24 d8 00 00 00 48 8d 05 00 00 00 00 90  H..$....H.......
+	0x0640 e8 00 00 00 00 48 8b 94 24 d8 00 00 00 48 89 10  .....H..$....H..
+	0x0650 48 8b 94 24 e8 00 00 00 48 89 50 08 48 8b 94 24  H..$....H.P.H..$
+	0x0660 e0 00 00 00 48 89 50 10 bb 03 00 00 00 48 89 d9  ....H.P......H..
+	0x0670 e8 00 00 00 00 48 89 84 24 98 01 00 00 48 8d 05  .....H..$....H..
+	0x0680 00 00 00 00 48 8b 9c 24 80 01 00 00 48 8d 0d 00  ....H..$....H...
+	0x0690 00 00 00 bf 0e 00 00 00 e8 00 00 00 00 48 8d 15  .............H..
+	0x06a0 00 00 00 00 48 89 10 83 3d 00 00 00 00 00 75 0a  ....H...=.....u.
+	0x06b0 48 8b b4 24 98 01 00 00 eb 1a 48 8b 50 08 66 90  H..$......H.P.f.
+	0x06c0 e8 00 00 00 00 48 8b b4 24 98 01 00 00 49 89 33  .....H..$....I.3
+	0x06d0 49 89 53 08 48 89 70 08 48 8d 84 24 e8 00 00 00  I.S.H.p.H..$....
+	0x06e0 48 89 c3 b9 1e 00 00 00 e8 00 00 00 00 48 89 84  H............H..
+	0x06f0 24 d8 00 00 00 48 8d 05 00 00 00 00 0f 1f 40 00  $....H........@.
+	0x0700 e8 00 00 00 00 48 8b 94 24 d8 00 00 00 48 89 10  .....H..$....H..
+	0x0710 48 8b 94 24 e8 00 00 00 48 89 50 08 bb 02 00 00  H..$....H.P.....
+	0x0720 00 48 89 d9 e8 00 00 00 00 48 89 84 24 98 01 00  .H.......H..$...
+	0x0730 00 48 8d 05 00 00 00 00 48 8b 9c 24 80 01 00 00  .H......H..$....
+	0x0740 48 8d 0d 00 00 00 00 bf 0d 00 00 00 e8 00 00 00  H...............
+	0x0750 00 48 8d 15 00 00 00 00 48 89 10 83 3d 00 00 00  .H......H...=...
+	0x0760 00 00 75 0a 48 8b 94 24 98 01 00 00 eb 18 48 8b  ..u.H..$......H.
+	0x0770 48 08 e8 00 00 00 00 48 8b 94 24 98 01 00 00 49  H......H..$....I
+	0x0780 89 13 49 89 4b 08 48 89 50 08 b8 07 00 00 00 e8  ..I.K.H.P.......
+	0x0790 00 00 00 00 e8 00 00 00 00 48 89 84 24 98 01 00  .........H..$...
+	0x07a0 00 48 8d 05 00 00 00 00 48 8b 9c 24 80 01 00 00  .H......H..$....
+	0x07b0 48 8d 0d 00 00 00 00 bf 06 00 00 00 0f 1f 40 00  H.............@.
+	0x07c0 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 89 08 83  .....H......H...
+	0x07d0 3d 00 00 00 00 00 75 0a 48 8b 94 24 98 01 00 00  =.....u.H..$....
+	0x07e0 eb 18 48 8b 48 08 e8 00 00 00 00 48 8b 94 24 98  ..H.H......H..$.
+	0x07f0 01 00 00 49 89 13 49 89 4b 08 48 89 50 08 b8 11  ...I..I.K.H.P...
+	0x0800 00 00 00 e8 00 00 00 00 bb 06 00 00 00 e8 00 00  ................
+	0x0810 00 00 e8 00 00 00 00 48 89 84 24 98 01 00 00 48  .......H..$....H
+	0x0820 8d 05 00 00 00 00 48 8b 9c 24 80 01 00 00 48 8d  ......H..$....H.
+	0x0830 0d 00 00 00 00 bf 07 00 00 00 e8 00 00 00 00 48  ...............H
+	0x0840 8d 0d 00 00 00 00 48 89 08 83 3d 00 00 00 00 00  ......H...=.....
+	0x0850 75 0a 48 8b 94 24 98 01 00 00 eb 18 48 8b 48 08  u.H..$......H.H.
+	0x0860 e8 00 00 00 00 48 8b 94 24 98 01 00 00 49 89 13  .....H..$....I..
+	0x0870 49 89 4b 08 48 89 50 08 48 8d 05 00 00 00 00 90  I.K.H.P.H.......
+	0x0880 e8 00 00 00 00 48 c7 00 13 00 00 00 48 89 c3 b9  .....H......H...
+	0x0890 06 00 00 00 48 8d 05 00 00 00 00 0f 1f 44 00 00  ....H........D..
+	0x08a0 e8 00 00 00 00 e8 00 00 00 00 48 89 84 24 98 01  ..........H..$..
+	0x08b0 00 00 48 8d 05 00 00 00 00 48 8b 9c 24 80 01 00  ..H......H..$...
+	0x08c0 00 48 8d 0d 00 00 00 00 bf 04 00 00 00 e8 00 00  .H..............
+	0x08d0 00 00 4c 8d 05 00 00 00 00 4c 89 00 83 3d 00 00  ..L......L...=..
+	0x08e0 00 00 00 75 0a 4c 8b 94 24 98 01 00 00 eb 18 48  ...u.L..$......H
+	0x08f0 8b 50 08 e8 00 00 00 00 4c 8b 94 24 98 01 00 00  .P......L..$....
+	0x0900 4d 89 13 49 89 53 08 4c 89 50 08 48 8d 05 00 00  M..I.S.L.P.H....
+	0x0910 00 00 bb 04 00 00 00 48 8d 0d 00 00 00 00 48 89  .......H......H.
+	0x0920 df 48 89 de 4c 8d 0d 00 00 00 00 e8 00 00 00 00  .H..L...........
+	0x0930 48 89 84 24 78 01 00 00 48 89 9c 24 d0 00 00 00  H..$x...H..$....
+	0x0940 48 89 8c 24 70 01 00 00 4c 89 84 24 b8 00 00 00  H..$p...L..$....
+	0x0950 48 89 bc 24 c0 00 00 00 4c 89 8c 24 68 01 00 00  H..$....L..$h...
+	0x0960 48 89 b4 24 c8 00 00 00 48 8d 05 00 00 00 00 e8  H..$....H.......
+	0x0970 00 00 00 00 48 89 84 24 90 01 00 00 48 8b 84 24  ....H..$....H..$
+	0x0980 78 01 00 00 48 8b 9c 24 d0 00 00 00 e8 00 00 00  x...H..$........
+	0x0990 00 48 8d 15 00 00 00 00 4c 8b 94 24 90 01 00 00  .H......L..$....
+	0x09a0 49 89 12 83 3d 00 00 00 00 00 74 10 49 8b 52 08  I...=.....t.I.R.
+	0x09b0 e8 00 00 00 00 49 89 03 49 89 53 08 49 89 42 08  .....I..I.S.I.B.
+	0x09c0 31 c0 48 8b 9c 24 70 01 00 00 48 8b 8c 24 c0 00  1.H..$p...H..$..
+	0x09d0 00 00 e8 00 00 00 00 e8 00 00 00 00 48 8d 15 00  ............H...
+	0x09e0 00 00 00 48 8b b4 24 90 01 00 00 48 89 56 10 83  ...H..$....H.V..
+	0x09f0 3d 00 00 00 00 00 74 14 48 8b 4e 18 0f 1f 40 00  =.....t.H.N...@.
+	0x0a00 e8 00 00 00 00 49 89 03 49 89 4b 08 48 89 46 18  .....I..I.K.H.F.
+	0x0a10 48 8b 84 24 c0 00 00 00 e8 00 00 00 00 48 8d 0d  H..$.........H..
+	0x0a20 00 00 00 00 48 8b 94 24 90 01 00 00 48 89 4a 20  ....H..$....H.J 
+	0x0a30 83 3d 00 00 00 00 00 74 13 48 8b 4a 28 0f 1f 00  .=.....t.H.J(...
+	0x0a40 e8 00 00 00 00 49 89 03 49 89 4b 08 48 89 42 28  .....I..I.K.H.B(
+	0x0a50 48 8b 84 24 c8 00 00 00 e8 00 00 00 00 48 8d 0d  H..$.........H..
+	0x0a60 00 00 00 00 48 8b 94 24 90 01 00 00 48 89 4a 30  ....H..$....H.J0
+	0x0a70 83 3d 00 00 00 00 00 75 0a 48 8b b4 24 68 01 00  .=.....u.H..$h..
+	0x0a80 00 eb 24 48 8b 72 38 48 8b 7a 48 e8 00 00 00 00  ..$H.r8H.zH.....
+	0x0a90 49 89 03 49 89 73 08 48 8b b4 24 68 01 00 00 49  I..I.s.H..$h...I
+	0x0aa0 89 73 10 49 89 7b 18 48 89 42 38 48 8b bc 24 b8  .s.I.{.H.B8H..$.
+	0x0ab0 00 00 00 48 89 7a 40 48 89 72 48 48 89 d0 bb 05  ...H.z@H.rHH....
+	0x0ac0 00 00 00 48 89 d9 e8 00 00 00 00 48 89 84 24 98  ...H.......H..$.
+	0x0ad0 01 00 00 48 8d 05 00 00 00 00 48 8b 9c 24 80 01  ...H......H..$..
+	0x0ae0 00 00 48 8d 0d 00 00 00 00 bf 09 00 00 00 e8 00  ..H.............
+	0x0af0 00 00 00 48 8d 15 00 00 00 00 48 89 10 83 3d 00  ...H......H...=.
+	0x0b00 00 00 00 00 75 0a 4c 8b a4 24 98 01 00 00 eb 18  ....u.L..$......
+	0x0b10 48 8b 50 08 e8 00 00 00 00 4c 8b a4 24 98 01 00  H.P......L..$...
+	0x0b20 00 4d 89 23 49 89 53 08 4c 89 60 08 48 c7 04 24  .M.#I.S.L.`.H..$
+	0x0b30 0a 00 00 00 b8 01 00 00 00 bb 02 00 00 00 b9 03  ................
+	0x0b40 00 00 00 bf 04 00 00 00 be 05 00 00 00 41 b8 06  .............A..
+	0x0b50 00 00 00 41 b9 07 00 00 00 41 ba 08 00 00 00 41  ...A.....A.....A
+	0x0b60 bb 09 00 00 00 e8 00 00 00 00 48 89 84 24 38 01  ..........H..$8.
+	0x0b70 00 00 48 89 9c 24 30 01 00 00 48 89 8c 24 28 01  ..H..$0...H..$(.
+	0x0b80 00 00 48 89 bc 24 20 01 00 00 48 89 b4 24 18 01  ..H..$ ...H..$..
+	0x0b90 00 00 4c 89 84 24 10 01 00 00 4c 89 8c 24 08 01  ..L..$....L..$..
+	0x0ba0 00 00 4c 89 94 24 00 01 00 00 4c 89 9c 24 f8 00  ..L..$....L..$..
+	0x0bb0 00 00 48 8b 54 24 08 48 89 94 24 f0 00 00 00 48  ..H.T$.H..$....H
+	0x0bc0 8d 05 00 00 00 00 e8 00 00 00 00 48 8b 94 24 38  ...........H..$8
+	0x0bd0 01 00 00 48 89 10 48 8b 94 24 30 01 00 00 48 89  ...H..H..$0...H.
+	0x0be0 50 08 48 8b 94 24 28 01 00 00 48 89 50 10 48 8b  P.H..$(...H.P.H.
+	0x0bf0 94 24 20 01 00 00 48 89 50 18 48 8b 94 24 18 01  .$ ...H.P.H..$..
+	0x0c00 00 00 48 89 50 20 48 8b 94 24 10 01 00 00 48 89  ..H.P H..$....H.
+	0x0c10 50 28 48 8b 94 24 08 01 00 00 48 89 50 30 48 8b  P(H..$....H.P0H.
+	0x0c20 94 24 00 01 00 00 48 89 50 38 48 8b 94 24 f8 00  .$....H.P8H..$..
+	0x0c30 00 00 48 89 50 40 48 8b 94 24 f0 00 00 00 48 89  ..H.P@H..$....H.
+	0x0c40 50 48 bb 0a 00 00 00 48 89 d9 e8 00 00 00 00 48  PH.....H.......H
+	0x0c50 89 84 24 98 01 00 00 48 8d 05 00 00 00 00 48 8b  ..$....H......H.
+	0x0c60 9c 24 80 01 00 00 48 8d 0d 00 00 00 00 bf 0a 00  .$....H.........
+	0x0c70 00 00 e8 00 00 00 00 48 8d 15 00 00 00 00 48 89  .......H......H.
+	0x0c80 10 83 3d 00 00 00 00 00 75 0a 48 8b 94 24 98 01  ..=.....u.H..$..
+	0x0c90 00 00 eb 18 48 8b 48 08 e8 00 00 00 00 48 8b 94  ....H.H......H..
+	0x0ca0 24 98 01 00 00 49 89 13 49 89 4b 08 48 89 50 08  $....I..I.K.H.P.
+	0x0cb0 48 8d 05 00 00 00 00 e8 00 00 00 00 c7 00 77 78  H.............wx
+	0x0cc0 79 7a 48 8d 0d 00 00 00 00 48 89 0c 24 48 c7 44  yzH......H..$H.D
+	0x0cd0 24 08 04 00 00 00 48 89 44 24 10 48 c7 44 24 18  $.....H.D$.H.D$.
+	0x0ce0 04 00 00 00 48 c7 44 24 20 04 00 00 00 48 8d 0d  ....H.D$ ....H..
+	0x0cf0 00 00 00 00 48 89 4c 24 28 48 8d 0d 00 00 00 00  ....H.L$(H......
+	0x0d00 48 89 4c 24 30 b8 01 00 00 00 bb 02 00 00 00 b9  H.L$0...........
+	0x0d10 03 00 00 00 bf 04 00 00 00 be 05 00 00 00 41 b8  ..............A.
+	0x0d20 06 00 00 00 41 b9 07 00 00 00 41 ba 08 00 00 00  ....A.....A.....
+	0x0d30 e8 00 00 00 00 48 89 84 24 38 01 00 00 48 89 9c  .....H..$8...H..
+	0x0d40 24 30 01 00 00 48 89 8c 24 28 01 00 00 48 89 bc  $0...H..$(...H..
+	0x0d50 24 20 01 00 00 48 89 b4 24 18 01 00 00 4c 89 84  $ ...H..$....L..
+	0x0d60 24 10 01 00 00 4c 89 8c 24 08 01 00 00 4c 89 94  $....L..$....L..
+	0x0d70 24 00 01 00 00 48 8b 4c 24 38 48 89 8c 24 78 01  $....H.L$8H..$x.
+	0x0d80 00 00 48 8b 4c 24 48 48 89 8c 24 70 01 00 00 48  ..H.L$HH..$p...H
+	0x0d90 8b 4c 24 60 48 89 8c 24 b8 00 00 00 48 8b 4c 24  .L$`H..$....H.L$
+	0x0da0 50 48 89 8c 24 c0 00 00 00 48 8b 4c 24 68 48 89  PH..$....H.L$hH.
+	0x0db0 8c 24 68 01 00 00 48 8b 4c 24 40 48 89 8c 24 d0  .$h...H.L$@H..$.
+	0x0dc0 00 00 00 48 8b 4c 24 58 48 89 8c 24 c8 00 00 00  ...H.L$XH..$....
+	0x0dd0 48 8d 05 00 00 00 00 e8 00 00 00 00 48 89 84 24  H...........H..$
+	0x0de0 88 01 00 00 48 8b 84 24 38 01 00 00 e8 00 00 00  ....H..$8.......
+	0x0df0 00 48 8d 0d 00 00 00 00 48 8b 94 24 88 01 00 00  .H......H..$....
+	0x0e00 48 89 0a 83 3d 00 00 00 00 00 74 10 48 8b 4a 08  H...=.....t.H.J.
+	0x0e10 e8 00 00 00 00 49 89 03 49 89 4b 08 48 89 42 08  .....I..I.K.H.B.
+	0x0e20 48 8b 84 24 30 01 00 00 e8 00 00 00 00 48 8d 0d  H..$0........H..
+	0x0e30 00 00 00 00 48 8b 94 24 88 01 00 00 48 89 4a 10  ....H..$....H.J.
+	0x0e40 83 3d 00 00 00 00 00 74 10 48 8b 4a 18 e8 00 00  .=.....t.H.J....
+	0x0e50 00 00 49 89 03 49 89 4b 08 48 89 42 18 48 8b 84  ..I..I.K.H.B.H..
+	0x0e60 24 28 01 00 00 e8 00 00 00 00 48 8d 0d 00 00 00  $(........H.....
+	0x0e70 00 48 8b 94 24 88 01 00 00 48 89 4a 20 83 3d 00  .H..$....H.J .=.
+	0x0e80 00 00 00 00 74 10 48 8b 4a 28 e8 00 00 00 00 49  ....t.H.J(.....I
+	0x0e90 89 03 49 89 4b 08 48 89 42 28 48 8b 84 24 20 01  ..I.K.H.B(H..$ .
+	0x0ea0 00 00 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 8b  .......H......H.
+	0x0eb0 94 24 88 01 00 00 48 89 4a 30 83 3d 00 00 00 00  .$....H.J0.=....
+	0x0ec0 00 74 10 48 8b 4a 38 e8 00 00 00 00 49 89 03 49  .t.H.J8.....I..I
+	0x0ed0 89 4b 08 48 89 42 38 48 8b 84 24 18 01 00 00 90  .K.H.B8H..$.....
+	0x0ee0 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 8b 94 24  .....H......H..$
+	0x0ef0 88 01 00 00 48 89 4a 40 83 3d 00 00 00 00 00 90  ....H.J@.=......
+	0x0f00 74 10 48 8b 4a 48 e8 00 00 00 00 49 89 03 49 89  t.H.JH.....I..I.
+	0x0f10 4b 08 48 89 42 48 48 8b 84 24 10 01 00 00 66 90  K.H.BHH..$....f.
+	0x0f20 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 8b 94 24  .....H......H..$
+	0x0f30 88 01 00 00 48 89 4a 50 83 3d 00 00 00 00 00 90  ....H.JP.=......
+	0x0f40 74 10 48 8b 4a 58 e8 00 00 00 00 49 89 03 49 89  t.H.JX.....I..I.
+	0x0f50 4b 08 48 89 42 58 48 8b 84 24 08 01 00 00 66 90  K.H.BXH..$....f.
+	0x0f60 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 8b 94 24  .....H......H..$
+	0x0f70 88 01 00 00 48 89 4a 60 83 3d 00 00 00 00 00 90  ....H.J`.=......
+	0x0f80 74 10 48 8b 4a 68 e8 00 00 00 00 49 89 03 49 89  t.H.Jh.....I..I.
+	0x0f90 4b 08 48 89 42 68 48 8b 84 24 00 01 00 00 66 90  K.H.BhH..$....f.
+	0x0fa0 e8 00 00 00 00 48 8d 0d 00 00 00 00 48 8b 94 24  .....H......H..$
+	0x0fb0 88 01 00 00 48 89 4a 70 83 3d 00 00 00 00 00 90  ....H.Jp.=......
+	0x0fc0 74 10 48 8b 4a 78 e8 00 00 00 00 49 89 03 49 89  t.H.Jx.....I..I.
+	0x0fd0 4b 08 48 89 42 78 48 8b 84 24 78 01 00 00 48 8b  K.H.BxH..$x...H.
+	0x0fe0 9c 24 d0 00 00 00 e8 00 00 00 00 48 8d 0d 00 00  .$.........H....
+	0x0ff0 00 00 48 8b 94 24 88 01 00 00 48 89 8a 80 00 00  ..H..$....H.....
+	0x1000 00 83 3d 00 00 00 00 00 74 13 48 8b b2 88 00 00  ..=.....t.H.....
+	0x1010 00 e8 00 00 00 00 49 89 03 49 89 73 08 48 89 82  ......I..I.s.H..
+	0x1020 88 00 00 00 31 c0 48 8b 9c 24 70 01 00 00 48 8b  ....1.H..$p...H.
+	0x1030 8c 24 c0 00 00 00 e8 00 00 00 00 0f 1f 44 00 00  .$...........D..
+	0x1040 e8 00 00 00 00 48 8d 15 00 00 00 00 48 8b b4 24  .....H......H..$
+	0x1050 88 01 00 00 48 89 96 90 00 00 00 83 3d 00 00 00  ....H.......=...
+	0x1060 00 00 74 13 48 8b 8e 98 00 00 00 e8 00 00 00 00  ..t.H...........
+	0x1070 49 89 03 49 89 4b 08 48 89 86 98 00 00 00 48 8b  I..I.K.H......H.
+	0x1080 84 24 c0 00 00 00 e8 00 00 00 00 48 8d 0d 00 00  .$.........H....
+	0x1090 00 00 48 8b 94 24 88 01 00 00 48 89 8a a0 00 00  ..H..$....H.....
+	0x10a0 00 83 3d 00 00 00 00 00 74 13 48 8b 8a a8 00 00  ..=.....t.H.....
+	0x10b0 00 e8 00 00 00 00 49 89 03 49 89 4b 08 48 89 82  ......I..I.K.H..
+	0x10c0 a8 00 00 00 48 8b 84 24 c8 00 00 00 e8 00 00 00  ....H..$........
+	0x10d0 00 48 8d 0d 00 00 00 00 48 8b 94 24 88 01 00 00  .H......H..$....
+	0x10e0 48 89 8a b0 00 00 00 83 3d 00 00 00 00 00 75 0a  H.......=.....u.
+	0x10f0 48 8b b4 24 68 01 00 00 eb 2a 48 8b b2 b8 00 00  H..$h....*H.....
+	0x1100 00 48 8b ba c8 00 00 00 e8 00 00 00 00 49 89 03  .H...........I..
+	0x1110 49 89 73 08 48 8b b4 24 68 01 00 00 49 89 73 10  I.s.H..$h...I.s.
+	0x1120 49 89 7b 18 48 89 82 b8 00 00 00 48 8b bc 24 b8  I.{.H......H..$.
+	0x1130 00 00 00 48 89 ba c0 00 00 00 48 89 b2 c8 00 00  ...H......H.....
+	0x1140 00 48 89 d0 bb 0d 00 00 00 48 89 d9 e8 00 00 00  .H.......H......
+	0x1150 00 48 89 84 24 98 01 00 00 48 8d 05 00 00 00 00  .H..$....H......
+	0x1160 48 8b 9c 24 80 01 00 00 48 8d 0d 00 00 00 00 bf  H..$....H.......
+	0x1170 0d 00 00 00 e8 00 00 00 00 48 8d 15 00 00 00 00  .........H......
+	0x1180 48 89 10 83 3d 00 00 00 00 00 75 0a 48 8b 94 24  H...=.....u.H..$
+	0x1190 98 01 00 00 eb 18 48 8b 48 08 e8 00 00 00 00 48  ......H.H......H
+	0x11a0 8b 94 24 98 01 00 00 49 89 13 49 89 4b 08 48 89  ..$....I..I.K.H.
+	0x11b0 50 08 48 8d 05 00 00 00 00 48 8b 9c 24 80 01 00  P.H......H..$...
+	0x11c0 00 e8 00 00 00 00 48 85 ff 75 63 44 0f 11 bc 24  ......H..ucD...$
+	0x11d0 a0 01 00 00 48 89 d9 48 89 c3 31 c0 0f 1f 40 00  ....H..H..1...@.
+	0x11e0 e8 00 00 00 00 e8 00 00 00 00 48 8d 15 00 00 00  ..........H.....
+	0x11f0 00 48 89 94 24 a0 01 00 00 48 89 84 24 a8 01 00  .H..$....H..$...
+	0x1200 00 48 8b 1d 00 00 00 00 48 8d 05 00 00 00 00 48  .H......H......H
+	0x1210 8d 8c 24 a0 01 00 00 bf 01 00 00 00 48 89 fe 90  ..$.........H...
+	0x1220 e8 00 00 00 00 48 81 c4 b0 01 00 00 5d c3 48 8b  .....H......].H.
+	0x1230 47 08 48 89 f3 e8 00 00 00 00 90 0f 1f 44 00 00  G.H..........D..
+	0x1240 e8 00 00 00 00 e9 b6 ed ff ff                    ..........
+	rel 3+0 t=R_USEIFACE type:[]uint64+0
+	rel 3+0 t=R_USEIFACE type:[]int64+0
+	rel 3+0 t=R_USEIFACE type:[]uint64+0
+	rel 3+0 t=R_USEIFACE type:[]int64+0
+	rel 3+0 t=R_USEIFACE type:[]int64+0
+	rel 3+0 t=R_USEIFACE type:[]int64+0
+	rel 3+0 t=R_USEIFACE type:[]int64+0
+	rel 3+0 t=R_USEIFACE type:[]int64+0
+	rel 3+0 t=R_USEIFACE type:[]int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:*main.Box+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:string+0
+	rel 3+0 t=R_USEIFACE type:string+0
+	rel 3+0 t=R_USEIFACE type:int+0
+	rel 3+0 t=R_USEIFACE type:int+0
+	rel 3+0 t=R_USEIFACE type:[]interface {}+0
+	rel 3+0 t=R_USEIFACE type:[]int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:int64+0
+	rel 3+0 t=R_USEIFACE type:string+0
+	rel 3+0 t=R_USEIFACE type:string+0
+	rel 3+0 t=R_USEIFACE type:int+0
+	rel 3+0 t=R_USEIFACE type:int+0
+	rel 3+0 t=R_USEIFACE type:[]interface {}+0
+	rel 3+0 t=R_USEIFACE type:map[string]interface {}+0
+	rel 3+0 t=R_USEIFACE type:string+0
+	rel 3+0 t=R_USEIFACE type:*os.File+0
+	rel 33+4 t=R_CALL runtime.makemap_small+0
+	rel 56+4 t=R_CALL main.Narrow8+0
+	rel 79+4 t=R_CALL main.Narrow16+0
+	rel 102+4 t=R_CALL main.Narrow32+0
+	rel 117+4 t=R_PCREL type:[3]uint64+0
+	rel 122+4 t=R_CALL runtime.newobject+0
+	rel 170+4 t=R_CALL runtime.convTslice+0
+	rel 185+4 t=R_PCREL type:map[string]interface {}+0
+	rel 200+4 t=R_PCREL go:string."narrow"+0
+	rel 210+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 217+4 t=R_PCREL type:[]uint64+0
+	rel 226+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 248+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 282+4 t=R_CALL main.Signed8+0
+	rel 305+4 t=R_CALL main.Signed32+0
+	rel 320+4 t=R_PCREL type:[2]int64+0
+	rel 325+4 t=R_CALL runtime.newobject+0
+	rel 361+4 t=R_CALL runtime.convTslice+0
+	rel 376+4 t=R_PCREL type:map[string]interface {}+0
+	rel 391+4 t=R_PCREL go:string."signed"+0
+	rel 401+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 408+4 t=R_PCREL type:[]int64+0
+	rel 417+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 439+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 473+4 t=R_CALL main.Shift64+0
+	rel 496+4 t=R_CALL main.Shift64+0
+	rel 519+4 t=R_CALL main.Shift64+0
+	rel 545+4 t=R_CALL main.Shift32+0
+	rel 567+4 t=R_CALL main.Shift32+0
+	rel 581+4 t=R_PCREL type:[5]uint64+0
+	rel 586+4 t=R_CALL runtime.newobject+0
+	rel 660+4 t=R_CALL runtime.convTslice+0
+	rel 675+4 t=R_PCREL type:map[string]interface {}+0
+	rel 690+4 t=R_PCREL go:string."shifts"+0
+	rel 705+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 712+4 t=R_PCREL type:[]uint64+0
+	rel 721+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 743+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 779+4 t=R_CALL main.ArithmeticShift+0
+	rel 804+4 t=R_CALL main.ArithmeticShift+0
+	rel 819+4 t=R_PCREL type:[2]int64+0
+	rel 824+4 t=R_CALL runtime.newobject+0
+	rel 865+4 t=R_CALL runtime.convTslice+0
+	rel 880+4 t=R_PCREL type:map[string]interface {}+0
+	rel 895+4 t=R_PCREL go:string."arithmetic_shift"+0
+	rel 905+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 912+4 t=R_PCREL type:[]int64+0
+	rel 921+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 945+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 979+4 t=R_CALL main.Add+0
+	rel 1007+4 t=R_CALL main.Add+0
+	rel 1022+4 t=R_PCREL type:[2]int64+0
+	rel 1027+4 t=R_CALL runtime.newobject+0
+	rel 1063+4 t=R_CALL runtime.convTslice+0
+	rel 1078+4 t=R_PCREL type:map[string]interface {}+0
+	rel 1093+4 t=R_PCREL go:string."add"+0
+	rel 1103+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 1110+4 t=R_PCREL type:[]int64+0
+	rel 1119+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 1141+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 1172+4 t=R_CALL main.Branch+0
+	rel 1190+4 t=R_CALL main.Branch+0
+	rel 1205+4 t=R_PCREL type:[2]int64+0
+	rel 1210+4 t=R_CALL runtime.newobject+0
+	rel 1249+4 t=R_CALL runtime.convTslice+0
+	rel 1264+4 t=R_PCREL type:map[string]interface {}+0
+	rel 1279+4 t=R_PCREL go:string."branch"+0
+	rel 1289+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 1296+4 t=R_PCREL type:[]int64+0
+	rel 1305+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 1329+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 1355+4 t=R_CALL main.Loop+0
+	rel 1377+4 t=R_CALL main.Loop+0
+	rel 1392+4 t=R_PCREL type:[2]int64+0
+	rel 1397+4 t=R_CALL runtime.newobject+0
+	rel 1433+4 t=R_CALL runtime.convTslice+0
+	rel 1448+4 t=R_PCREL type:map[string]interface {}+0
+	rel 1463+4 t=R_PCREL go:string."loop"+0
+	rel 1473+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 1480+4 t=R_PCREL type:[]int64+0
+	rel 1489+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 1511+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 1580+4 t=R_CALL main.StoreAlias+0
+	rel 1595+4 t=R_PCREL type:[3]int64+0
+	rel 1601+4 t=R_CALL runtime.newobject+0
+	rel 1649+4 t=R_CALL runtime.convTslice+0
+	rel 1664+4 t=R_PCREL type:map[string]interface {}+0
+	rel 1679+4 t=R_PCREL go:string."distinct_store"+0
+	rel 1689+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 1696+4 t=R_PCREL type:[]int64+0
+	rel 1705+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 1729+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 1769+4 t=R_CALL main.StoreAlias+0
+	rel 1784+4 t=R_PCREL type:[2]int64+0
+	rel 1793+4 t=R_CALL runtime.newobject+0
+	rel 1829+4 t=R_CALL runtime.convTslice+0
+	rel 1844+4 t=R_PCREL type:map[string]interface {}+0
+	rel 1859+4 t=R_PCREL go:string."aliased_store"+0
+	rel 1869+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 1876+4 t=R_PCREL type:[]int64+0
+	rel 1885+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 1907+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 1936+4 t=R_CALL main.Direct+0
+	rel 1941+4 t=R_CALL runtime.convT64+0
+	rel 1956+4 t=R_PCREL type:map[string]interface {}+0
+	rel 1971+4 t=R_PCREL go:string."direct"+0
+	rel 1985+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 1992+4 t=R_PCREL type:int64+0
+	rel 2001+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 2023+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 2052+4 t=R_CALL main.MakeClosure+0
+	rel 2062+4 t=R_CALL main.FuncCall+0
+	rel 2067+4 t=R_CALL runtime.convT64+0
+	rel 2082+4 t=R_PCREL type:map[string]interface {}+0
+	rel 2097+4 t=R_PCREL go:string."funcval"+0
+	rel 2107+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 2114+4 t=R_PCREL type:int64+0
+	rel 2123+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 2145+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 2171+4 t=R_PCREL type:main.Box+0
+	rel 2177+4 t=R_CALL runtime.newobject+0
+	rel 2199+4 t=R_PCREL go:itab.*main.Box,main.Adder+0
+	rel 2209+4 t=R_CALL main.InterfaceCall+0
+	rel 2214+4 t=R_CALL runtime.convT64+0
+	rel 2229+4 t=R_PCREL type:map[string]interface {}+0
+	rel 2244+4 t=R_PCREL go:string."itab"+0
+	rel 2254+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 2261+4 t=R_PCREL type:int64+0
+	rel 2270+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 2292+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 2318+4 t=R_PCREL go:string."abcd"+0
+	rel 2330+4 t=R_PCREL go:string."wxyz"+0
+	rel 2343+4 t=R_PCREL main..stmp_0+0
+	rel 2348+4 t=R_CALL main.Aggregate+0
+	rel 2411+4 t=R_PCREL type:[5]interface {}+0
+	rel 2416+4 t=R_CALL runtime.newobject+0
+	rel 2445+4 t=R_CALL runtime.convTstring+0
+	rel 2452+4 t=R_PCREL type:string+0
+	rel 2469+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 2481+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 2515+4 t=R_CALL runtime.slicebytetostring+0
+	rel 2520+4 t=R_CALL runtime.convTstring+0
+	rel 2527+4 t=R_PCREL type:string+0
+	rel 2545+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 2561+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 2585+4 t=R_CALL runtime.convT64+0
+	rel 2592+4 t=R_PCREL type:int+0
+	rel 2610+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 2625+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 2649+4 t=R_CALL runtime.convT64+0
+	rel 2656+4 t=R_PCREL type:int+0
+	rel 2674+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 2700+4 t=R_CALL runtime.gcWriteBarrier4+0
+	rel 2759+4 t=R_CALL runtime.convTslice+0
+	rel 2774+4 t=R_PCREL type:map[string]interface {}+0
+	rel 2789+4 t=R_PCREL go:string."aggregate"+0
+	rel 2799+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 2806+4 t=R_PCREL type:[]interface {}+0
+	rel 2815+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 2837+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 2918+4 t=R_CALL main.Overflow10+0
+	rel 3010+4 t=R_PCREL type:[10]int64+0
+	rel 3015+4 t=R_CALL runtime.newobject+0
+	rel 3147+4 t=R_CALL runtime.convTslice+0
+	rel 3162+4 t=R_PCREL type:map[string]interface {}+0
+	rel 3177+4 t=R_PCREL go:string."overflow10"+0
+	rel 3187+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 3194+4 t=R_PCREL type:[]int64+0
+	rel 3203+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 3225+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 3251+4 t=R_PCREL type:[4]uint8+0
+	rel 3256+4 t=R_CALL runtime.newobject+0
+	rel 3269+4 t=R_PCREL go:string."abcd"+0
+	rel 3312+4 t=R_PCREL type:int64+0
+	rel 3324+4 t=R_PCREL main..stmp_1+0
+	rel 3377+4 t=R_CALL main.MixedExhaust+0
+	rel 3539+4 t=R_PCREL type:[13]interface {}+0
+	rel 3544+4 t=R_CALL runtime.newobject+0
+	rel 3565+4 t=R_CALL runtime.convT64+0
+	rel 3572+4 t=R_PCREL type:int64+0
+	rel 3589+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 3601+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 3625+4 t=R_CALL runtime.convT64+0
+	rel 3632+4 t=R_PCREL type:int64+0
+	rel 3650+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 3662+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 3686+4 t=R_CALL runtime.convT64+0
+	rel 3693+4 t=R_PCREL type:int64+0
+	rel 3711+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 3723+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 3747+4 t=R_CALL runtime.convT64+0
+	rel 3754+4 t=R_PCREL type:int64+0
+	rel 3772+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 3784+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 3809+4 t=R_CALL runtime.convT64+0
+	rel 3816+4 t=R_PCREL type:int64+0
+	rel 3834+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 3847+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 3873+4 t=R_CALL runtime.convT64+0
+	rel 3880+4 t=R_PCREL type:int64+0
+	rel 3898+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 3911+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 3937+4 t=R_CALL runtime.convT64+0
+	rel 3944+4 t=R_PCREL type:int64+0
+	rel 3962+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 3975+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 4001+4 t=R_CALL runtime.convT64+0
+	rel 4008+4 t=R_PCREL type:int64+0
+	rel 4026+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 4039+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 4071+4 t=R_CALL runtime.convTstring+0
+	rel 4078+4 t=R_PCREL type:string+0
+	rel 4099+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 4114+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 4151+4 t=R_CALL runtime.slicebytetostring+0
+	rel 4161+4 t=R_CALL runtime.convTstring+0
+	rel 4168+4 t=R_PCREL type:string+0
+	rel 4189+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 4204+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 4231+4 t=R_CALL runtime.convT64+0
+	rel 4238+4 t=R_PCREL type:int+0
+	rel 4259+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 4274+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 4301+4 t=R_CALL runtime.convT64+0
+	rel 4308+4 t=R_PCREL type:int+0
+	rel 4329+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 4361+4 t=R_CALL runtime.gcWriteBarrier4+0
+	rel 4429+4 t=R_CALL runtime.convTslice+0
+	rel 4444+4 t=R_PCREL type:map[string]interface {}+0
+	rel 4459+4 t=R_PCREL go:string."mixed_exhaust"+0
+	rel 4469+4 t=R_CALL runtime.mapassign_faststr+0
+	rel 4476+4 t=R_PCREL type:[]interface {}+0
+	rel 4485+4 t=R_PCREL runtime.writeBarrier+-1
+	rel 4507+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 4533+4 t=R_PCREL type:map[string]interface {}+0
+	rel 4546+4 t=R_CALL encoding/json.Marshal+0
+	rel 4577+4 t=R_CALL runtime.slicebytetostring+0
+	rel 4582+4 t=R_CALL runtime.convTstring+0
+	rel 4589+4 t=R_PCREL type:string+0
+	rel 4612+4 t=R_PCREL os.Stdout+0
+	rel 4619+4 t=R_PCREL go:itab.*os.File,io.Writer+0
+	rel 4641+4 t=R_CALL fmt.Fprintln+0
+	rel 4662+4 t=R_CALL runtime.gopanic+0
+	rel 4673+4 t=R_CALL runtime.morestack_noctxt+0
+main.Adder.Apply STEXT dupok size=79 args=0x18 locals=0x18 funcid=0x17 align=0x0
+	0x0000 00000 (<autogenerated>:1)	TEXT	main.Adder.Apply(SB), DUPOK|WRAPPER|ABIInternal, $24-24
+	0x0000 00000 (<autogenerated>:1)	CMPQ	SP, 16(R14)
+	0x0004 00004 (<autogenerated>:1)	PCDATA	$0, $-2
+	0x0004 00004 (<autogenerated>:1)	JLS	42
+	0x0006 00006 (<autogenerated>:1)	PCDATA	$0, $-1
+	0x0006 00006 (<autogenerated>:1)	PUSHQ	BP
+	0x0007 00007 (<autogenerated>:1)	MOVQ	SP, BP
+	0x000a 00010 (<autogenerated>:1)	SUBQ	$16, SP
+	0x000e 00014 (<autogenerated>:1)	MOVQ	AX, main.~p0+32(FP)
+	0x0013 00019 (<autogenerated>:1)	MOVQ	BX, main.~p0+40(FP)
+	0x0018 00024 (<autogenerated>:1)	FUNCDATA	$0, gclocals·Ih7UaEzxol4qYE7mnpMg6w==(SB)
+	0x0018 00024 (<autogenerated>:1)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x0018 00024 (<autogenerated>:1)	FUNCDATA	$5, main.Adder.Apply.arginfo1(SB)
+	0x0018 00024 (<autogenerated>:1)	FUNCDATA	$6, main.Adder.Apply.argliveinfo(SB)
+	0x0018 00024 (<autogenerated>:1)	PCDATA	$3, $1
+	0x0018 00024 (<autogenerated>:1)	MOVQ	24(AX), DX
+	0x001c 00028 (<autogenerated>:1)	MOVQ	BX, AX
+	0x001f 00031 (<autogenerated>:1)	MOVQ	CX, BX
+	0x0022 00034 (<autogenerated>:1)	PCDATA	$1, $1
+	0x0022 00034 (<autogenerated>:1)	CALL	DX
+	0x0024 00036 (<autogenerated>:1)	ADDQ	$16, SP
+	0x0028 00040 (<autogenerated>:1)	POPQ	BP
+	0x0029 00041 (<autogenerated>:1)	RET
+	0x002a 00042 (<autogenerated>:1)	NOP
+	0x002a 00042 (<autogenerated>:1)	PCDATA	$1, $-1
+	0x002a 00042 (<autogenerated>:1)	PCDATA	$0, $-2
+	0x002a 00042 (<autogenerated>:1)	MOVQ	AX, 8(SP)
+	0x002f 00047 (<autogenerated>:1)	MOVQ	BX, 16(SP)
+	0x0034 00052 (<autogenerated>:1)	MOVQ	CX, 24(SP)
+	0x0039 00057 (<autogenerated>:1)	CALL	runtime.morestack_noctxt(SB)
+	0x003e 00062 (<autogenerated>:1)	PCDATA	$0, $-1
+	0x003e 00062 (<autogenerated>:1)	MOVQ	8(SP), AX
+	0x0043 00067 (<autogenerated>:1)	MOVQ	16(SP), BX
+	0x0048 00072 (<autogenerated>:1)	MOVQ	24(SP), CX
+	0x004d 00077 (<autogenerated>:1)	JMP	0
+	0x0000 49 3b 66 10 76 24 55 48 89 e5 48 83 ec 10 48 89  I;f.v$UH..H...H.
+	0x0010 44 24 20 48 89 5c 24 28 48 8b 50 18 48 89 d8 48  D$ H.\$(H.P.H..H
+	0x0020 89 cb ff d2 48 83 c4 10 5d c3 48 89 44 24 08 48  ....H...].H.D$.H
+	0x0030 89 5c 24 10 48 89 4c 24 18 e8 00 00 00 00 48 8b  .\$.H.L$......H.
+	0x0040 44 24 08 48 8b 5c 24 10 48 8b 4c 24 18 eb b1     D$.H.\$.H.L$...
+	rel 2+0 t=R_USEIFACEMETHOD type:main.Adder+96
+	rel 34+0 t=R_CALLIND +0
+	rel 58+4 t=R_CALL runtime.morestack_noctxt+0
+type:.eq.sync/atomic.Pointer[os.dirInfo] STEXT dupok nosplit size=10 args=0x10 locals=0x0 funcid=0x0 align=0x0
+	0x0000 00000 (<autogenerated>:1)	TEXT	type:.eq.sync/atomic.Pointer[os.dirInfo](SB), DUPOK|NOSPLIT|NOFRAME|ABIInternal, $0-16
+	0x0000 00000 (<autogenerated>:1)	FUNCDATA	$0, gclocals·TswRR9Pia9Wsluv5u1sUnA==(SB)
+	0x0000 00000 (<autogenerated>:1)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x0000 00000 (<autogenerated>:1)	FUNCDATA	$5, type:.eq.sync/atomic.Pointer[os.dirInfo].arginfo1(SB)
+	0x0000 00000 (<autogenerated>:1)	FUNCDATA	$6, type:.eq.sync/atomic.Pointer[os.dirInfo].argliveinfo(SB)
+	0x0000 00000 (<autogenerated>:1)	PCDATA	$3, $1
+	0x0000 00000 (<autogenerated>:1)	MOVQ	(AX), CX
+	0x0003 00003 (<autogenerated>:1)	CMPQ	(BX), CX
+	0x0006 00006 (<autogenerated>:1)	SETEQ	AL
+	0x0009 00009 (<autogenerated>:1)	RET
+	0x0000 48 8b 08 48 39 0b 0f 94 c0 c3                    H..H9.....
+type:.eq.[13]interface {} STEXT dupok size=159 args=0x10 locals=0x28 funcid=0x0 align=0x0
+	0x0000 00000 (<autogenerated>:1)	TEXT	type:.eq.[13]interface {}(SB), DUPOK|ABIInternal, $40-16
+	0x0000 00000 (<autogenerated>:1)	CMPQ	SP, 16(R14)
+	0x0004 00004 (<autogenerated>:1)	PCDATA	$0, $-2
+	0x0004 00004 (<autogenerated>:1)	JLS	129
+	0x0006 00006 (<autogenerated>:1)	PCDATA	$0, $-1
+	0x0006 00006 (<autogenerated>:1)	PUSHQ	BP
+	0x0007 00007 (<autogenerated>:1)	MOVQ	SP, BP
+	0x000a 00010 (<autogenerated>:1)	SUBQ	$32, SP
+	0x000e 00014 (<autogenerated>:1)	FUNCDATA	$0, gclocals·TswRR9Pia9Wsluv5u1sUnA==(SB)
+	0x000e 00014 (<autogenerated>:1)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x000e 00014 (<autogenerated>:1)	FUNCDATA	$5, type:.eq.[13]interface {}.arginfo1(SB)
+	0x000e 00014 (<autogenerated>:1)	FUNCDATA	$6, type:.eq.[13]interface {}.argliveinfo(SB)
+	0x000e 00014 (<autogenerated>:1)	PCDATA	$3, $1
+	0x000e 00014 (<autogenerated>:1)	MOVQ	AX, main.p+48(SP)
+	0x0013 00019 (<autogenerated>:1)	MOVQ	BX, main.q+56(SP)
+	0x0018 00024 (<autogenerated>:1)	PCDATA	$3, $-1
+	0x0018 00024 (<autogenerated>:1)	XORL	CX, CX
+	0x001a 00026 (<autogenerated>:1)	JMP	46
+	0x001c 00028 (<autogenerated>:1)	MOVQ	main..autotmp_6+24(SP), CX
+	0x0021 00033 (<autogenerated>:1)	INCQ	CX
+	0x0024 00036 (<autogenerated>:1)	MOVQ	main.p+48(SP), AX
+	0x0029 00041 (<autogenerated>:1)	MOVQ	main.q+56(SP), BX
+	0x002e 00046 (<autogenerated>:1)	CMPQ	CX, $13
+	0x0032 00050 (<autogenerated>:1)	JGE	120
+	0x0034 00052 (<autogenerated>:1)	MOVQ	CX, DX
+	0x0037 00055 (<autogenerated>:1)	SHLQ	$4, CX
+	0x003b 00059 (<autogenerated>:1)	MOVQ	(AX)(CX*1), SI
+	0x003f 00063 (<autogenerated>:1)	MOVQ	(BX)(CX*1), DI
+	0x0043 00067 (<autogenerated>:1)	MOVQ	8(CX)(AX*1), R8
+	0x0048 00072 (<autogenerated>:1)	MOVQ	8(CX)(BX*1), CX
+	0x004d 00077 (<autogenerated>:1)	CMPQ	DI, SI
+	0x0050 00080 (<autogenerated>:1)	JNE	116
+	0x0052 00082 (<autogenerated>:1)	MOVQ	DX, main..autotmp_6+24(SP)
+	0x0057 00087 (<autogenerated>:1)	MOVQ	SI, AX
+	0x005a 00090 (<autogenerated>:1)	MOVQ	R8, BX
+	0x005d 00093 (<autogenerated>:1)	PCDATA	$1, $0
+	0x005d 00093 (<autogenerated>:1)	NOP
+	0x0060 00096 (<autogenerated>:1)	CALL	runtime.efaceeq(SB)
+	0x0065 00101 (<autogenerated>:1)	TESTB	AL, AL
+	0x0067 00103 (<autogenerated>:1)	JNE	28
+	0x0069 00105 (<autogenerated>:1)	MOVQ	main..autotmp_6+24(SP), CX
+	0x006e 00110 (<autogenerated>:1)	CMPQ	CX, $13
+	0x0072 00114 (<autogenerated>:1)	JMP	120
+	0x0074 00116 (<autogenerated>:1)	CMPQ	DX, $13
+	0x0078 00120 (<autogenerated>:1)	SETGE	AL
+	0x007b 00123 (<autogenerated>:1)	ADDQ	$32, SP
+	0x007f 00127 (<autogenerated>:1)	POPQ	BP
+	0x0080 00128 (<autogenerated>:1)	RET
+	0x0081 00129 (<autogenerated>:1)	NOP
+	0x0081 00129 (<autogenerated>:1)	PCDATA	$1, $-1
+	0x0081 00129 (<autogenerated>:1)	PCDATA	$0, $-2
+	0x0081 00129 (<autogenerated>:1)	MOVQ	AX, 8(SP)
+	0x0086 00134 (<autogenerated>:1)	MOVQ	BX, 16(SP)
+	0x008b 00139 (<autogenerated>:1)	CALL	runtime.morestack_noctxt(SB)
+	0x0090 00144 (<autogenerated>:1)	PCDATA	$0, $-1
+	0x0090 00144 (<autogenerated>:1)	MOVQ	8(SP), AX
+	0x0095 00149 (<autogenerated>:1)	MOVQ	16(SP), BX
+	0x009a 00154 (<autogenerated>:1)	JMP	0
+	0x0000 49 3b 66 10 76 7b 55 48 89 e5 48 83 ec 20 48 89  I;f.v{UH..H.. H.
+	0x0010 44 24 30 48 89 5c 24 38 31 c9 eb 12 48 8b 4c 24  D$0H.\$81...H.L$
+	0x0020 18 48 ff c1 48 8b 44 24 30 48 8b 5c 24 38 48 83  .H..H.D$0H.\$8H.
+	0x0030 f9 0d 7d 44 48 89 ca 48 c1 e1 04 48 8b 34 08 48  ..}DH..H...H.4.H
+	0x0040 8b 3c 0b 4c 8b 44 01 08 48 8b 4c 19 08 48 39 f7  .<.L.D..H.L..H9.
+	0x0050 75 22 48 89 54 24 18 48 89 f0 4c 89 c3 0f 1f 00  u"H.T$.H..L.....
+	0x0060 e8 00 00 00 00 84 c0 75 b3 48 8b 4c 24 18 48 83  .......u.H.L$.H.
+	0x0070 f9 0d eb 04 48 83 fa 0d 0f 9d c0 48 83 c4 20 5d  ....H......H.. ]
+	0x0080 c3 48 89 44 24 08 48 89 5c 24 10 e8 00 00 00 00  .H.D$.H.\$......
+	0x0090 48 8b 44 24 08 48 8b 5c 24 10 e9 61 ff ff ff     H.D$.H.\$..a...
+	rel 97+4 t=R_CALL runtime.efaceeq+0
+	rel 140+4 t=R_CALL runtime.morestack_noctxt+0
+type:.eq.[5]interface {} STEXT dupok size=159 args=0x10 locals=0x28 funcid=0x0 align=0x0
+	0x0000 00000 (<autogenerated>:1)	TEXT	type:.eq.[5]interface {}(SB), DUPOK|ABIInternal, $40-16
+	0x0000 00000 (<autogenerated>:1)	CMPQ	SP, 16(R14)
+	0x0004 00004 (<autogenerated>:1)	PCDATA	$0, $-2
+	0x0004 00004 (<autogenerated>:1)	JLS	129
+	0x0006 00006 (<autogenerated>:1)	PCDATA	$0, $-1
+	0x0006 00006 (<autogenerated>:1)	PUSHQ	BP
+	0x0007 00007 (<autogenerated>:1)	MOVQ	SP, BP
+	0x000a 00010 (<autogenerated>:1)	SUBQ	$32, SP
+	0x000e 00014 (<autogenerated>:1)	FUNCDATA	$0, gclocals·TswRR9Pia9Wsluv5u1sUnA==(SB)
+	0x000e 00014 (<autogenerated>:1)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x000e 00014 (<autogenerated>:1)	FUNCDATA	$5, type:.eq.[5]interface {}.arginfo1(SB)
+	0x000e 00014 (<autogenerated>:1)	FUNCDATA	$6, type:.eq.[5]interface {}.argliveinfo(SB)
+	0x000e 00014 (<autogenerated>:1)	PCDATA	$3, $1
+	0x000e 00014 (<autogenerated>:1)	MOVQ	AX, main.p+48(SP)
+	0x0013 00019 (<autogenerated>:1)	MOVQ	BX, main.q+56(SP)
+	0x0018 00024 (<autogenerated>:1)	PCDATA	$3, $-1
+	0x0018 00024 (<autogenerated>:1)	XORL	CX, CX
+	0x001a 00026 (<autogenerated>:1)	JMP	46
+	0x001c 00028 (<autogenerated>:1)	MOVQ	main..autotmp_6+24(SP), CX
+	0x0021 00033 (<autogenerated>:1)	INCQ	CX
+	0x0024 00036 (<autogenerated>:1)	MOVQ	main.p+48(SP), AX
+	0x0029 00041 (<autogenerated>:1)	MOVQ	main.q+56(SP), BX
+	0x002e 00046 (<autogenerated>:1)	CMPQ	CX, $5
+	0x0032 00050 (<autogenerated>:1)	JGE	120
+	0x0034 00052 (<autogenerated>:1)	MOVQ	CX, DX
+	0x0037 00055 (<autogenerated>:1)	SHLQ	$4, CX
+	0x003b 00059 (<autogenerated>:1)	MOVQ	(AX)(CX*1), SI
+	0x003f 00063 (<autogenerated>:1)	MOVQ	(BX)(CX*1), DI
+	0x0043 00067 (<autogenerated>:1)	MOVQ	8(CX)(AX*1), R8
+	0x0048 00072 (<autogenerated>:1)	MOVQ	8(CX)(BX*1), CX
+	0x004d 00077 (<autogenerated>:1)	CMPQ	DI, SI
+	0x0050 00080 (<autogenerated>:1)	JNE	116
+	0x0052 00082 (<autogenerated>:1)	MOVQ	DX, main..autotmp_6+24(SP)
+	0x0057 00087 (<autogenerated>:1)	MOVQ	SI, AX
+	0x005a 00090 (<autogenerated>:1)	MOVQ	R8, BX
+	0x005d 00093 (<autogenerated>:1)	PCDATA	$1, $0
+	0x005d 00093 (<autogenerated>:1)	NOP
+	0x0060 00096 (<autogenerated>:1)	CALL	runtime.efaceeq(SB)
+	0x0065 00101 (<autogenerated>:1)	TESTB	AL, AL
+	0x0067 00103 (<autogenerated>:1)	JNE	28
+	0x0069 00105 (<autogenerated>:1)	MOVQ	main..autotmp_6+24(SP), CX
+	0x006e 00110 (<autogenerated>:1)	CMPQ	CX, $5
+	0x0072 00114 (<autogenerated>:1)	JMP	120
+	0x0074 00116 (<autogenerated>:1)	CMPQ	DX, $5
+	0x0078 00120 (<autogenerated>:1)	SETGE	AL
+	0x007b 00123 (<autogenerated>:1)	ADDQ	$32, SP
+	0x007f 00127 (<autogenerated>:1)	POPQ	BP
+	0x0080 00128 (<autogenerated>:1)	RET
+	0x0081 00129 (<autogenerated>:1)	NOP
+	0x0081 00129 (<autogenerated>:1)	PCDATA	$1, $-1
+	0x0081 00129 (<autogenerated>:1)	PCDATA	$0, $-2
+	0x0081 00129 (<autogenerated>:1)	MOVQ	AX, 8(SP)
+	0x0086 00134 (<autogenerated>:1)	MOVQ	BX, 16(SP)
+	0x008b 00139 (<autogenerated>:1)	CALL	runtime.morestack_noctxt(SB)
+	0x0090 00144 (<autogenerated>:1)	PCDATA	$0, $-1
+	0x0090 00144 (<autogenerated>:1)	MOVQ	8(SP), AX
+	0x0095 00149 (<autogenerated>:1)	MOVQ	16(SP), BX
+	0x009a 00154 (<autogenerated>:1)	JMP	0
+	0x0000 49 3b 66 10 76 7b 55 48 89 e5 48 83 ec 20 48 89  I;f.v{UH..H.. H.
+	0x0010 44 24 30 48 89 5c 24 38 31 c9 eb 12 48 8b 4c 24  D$0H.\$81...H.L$
+	0x0020 18 48 ff c1 48 8b 44 24 30 48 8b 5c 24 38 48 83  .H..H.D$0H.\$8H.
+	0x0030 f9 05 7d 44 48 89 ca 48 c1 e1 04 48 8b 34 08 48  ..}DH..H...H.4.H
+	0x0040 8b 3c 0b 4c 8b 44 01 08 48 8b 4c 19 08 48 39 f7  .<.L.D..H.L..H9.
+	0x0050 75 22 48 89 54 24 18 48 89 f0 4c 89 c3 0f 1f 00  u"H.T$.H..L.....
+	0x0060 e8 00 00 00 00 84 c0 75 b3 48 8b 4c 24 18 48 83  .......u.H.L$.H.
+	0x0070 f9 05 eb 04 48 83 fa 05 0f 9d c0 48 83 c4 20 5d  ....H......H.. ]
+	0x0080 c3 48 89 44 24 08 48 89 5c 24 10 e8 00 00 00 00  .H.D$.H.\$......
+	0x0090 48 8b 44 24 08 48 8b 5c 24 10 e9 61 ff ff ff     H.D$.H.\$..a...
+	rel 97+4 t=R_CALL runtime.efaceeq+0
+	rel 140+4 t=R_CALL runtime.morestack_noctxt+0
+go:cuinfo.producer.main SDWARFCUINFO dupok size=0
+	0x0000 72 65 67 61 62 69                                regabi
+runtime.interequal·f SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR runtime.interequal+0
+runtime.memequal64·f SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR runtime.memequal64+0
+runtime.gcbits.0100000000000000 SRODATA dupok size=8
+	0x0000 01 00 00 00 00 00 00 00                          ........
+type:.namedata.*main.Adder. SRODATA dupok size=13
+	0x0000 01 0b 2a 6d 61 69 6e 2e 41 64 64 65 72           ..*main.Adder
+type:*main.Adder SRODATA size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 ee 29 bc 4e 28 08 08 16 00 00 00 00 00 00 00 00  .).N(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*main.Adder.+0
+	rel 48+8 t=R_ADDR type:main.Adder+0
+runtime.gcbits.0200000000000000 SRODATA dupok size=8
+	0x0000 02 00 00 00 00 00 00 00                          ........
+type:.namedata.*func(int64) int64- SRODATA dupok size=20
+	0x0000 00 12 2a 66 75 6e 63 28 69 6e 74 36 34 29 20 69  ..*func(int64) i
+	0x0010 6e 74 36 34                                      nt64
+type:*func(int64) int64 SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 9a 1a c4 74 28 08 08 16 00 00 00 00 00 00 00 00  ...t(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(int64) int64-+0
+	rel 48+8 t=R_ADDR type:func(int64) int64+0
+type:func(int64) int64 SRODATA dupok size=72
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 69 55 0d 83 22 08 08 13 00 00 00 00 00 00 00 00  iU.."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(int64) int64-+0
+	rel 44+4 t=RelocType(-32763) type:*func(int64) int64+0
+	rel 56+8 t=R_ADDR type:int64+0
+	rel 64+8 t=R_ADDR type:int64+0
+type:.importpath.main. SRODATA dupok size=6
+	0x0000 00 04 6d 61 69 6e                                ..main
+type:.namedata.Apply. SRODATA dupok size=7
+	0x0000 01 05 41 70 70 6c 79                             ..Apply
+type:main.Adder SRODATA size=104
+	0x0000 10 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00  ................
+	0x0010 ae 2f 32 ab 07 08 08 14 00 00 00 00 00 00 00 00  ./2.............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 18 00 00 00 00 00 00 00  ................
+	0x0060 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.interequal·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0200000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*main.Adder.+0
+	rel 44+4 t=R_ADDROFF type:*main.Adder+0
+	rel 48+8 t=R_ADDR type:.importpath.main.+0
+	rel 56+8 t=R_ADDR type:main.Adder+96
+	rel 80+4 t=R_ADDROFF type:.importpath.main.+0
+	rel 96+4 t=R_ADDROFF type:.namedata.Apply.+0
+	rel 100+4 t=R_ADDROFF type:func(int64) int64+0
+type:.namedata.*main.Box. SRODATA dupok size=11
+	0x0000 01 09 2a 6d 61 69 6e 2e 42 6f 78                 ..*main.Box
+runtime.gcbits. SRODATA dupok size=0
+type:.namedata.Bias. SRODATA dupok size=6
+	0x0000 01 04 42 69 61 73                                ..Bias
+type:main.Box SRODATA size=120
+	0x0000 08 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 ea 54 c5 e6 0f 08 08 19 00 00 00 00 00 00 00 00  .T..............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00  ........(.......
+	0x0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0070 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*main.Box.+0
+	rel 44+4 t=R_ADDROFF type:*main.Box+0
+	rel 56+8 t=R_ADDR type:main.Box+96
+	rel 80+4 t=R_ADDROFF type:.importpath.main.+0
+	rel 96+8 t=R_ADDR type:.namedata.Bias.+0
+	rel 104+8 t=R_ADDR type:int64+0
+type:.namedata.*func(*main.Box, int64) int64- SRODATA dupok size=31
+	0x0000 00 1d 2a 66 75 6e 63 28 2a 6d 61 69 6e 2e 42 6f  ..*func(*main.Bo
+	0x0010 78 2c 20 69 6e 74 36 34 29 20 69 6e 74 36 34     x, int64) int64
+type:*func(*main.Box, int64) int64 SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 fd d0 8a 19 28 08 08 16 00 00 00 00 00 00 00 00  ....(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*main.Box, int64) int64-+0
+	rel 48+8 t=R_ADDR type:func(*main.Box, int64) int64+0
+type:func(*main.Box, int64) int64 SRODATA dupok size=80
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 5b 4d 5a 66 22 08 08 13 00 00 00 00 00 00 00 00  [MZf"...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 02 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*main.Box, int64) int64-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*main.Box, int64) int64+0
+	rel 56+8 t=R_ADDR type:*main.Box+0
+	rel 64+8 t=R_ADDR type:int64+0
+	rel 72+8 t=R_ADDR type:int64+0
+type:*main.Box SRODATA size=88
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 a9 26 3a 8e 29 08 08 16 00 00 00 00 00 00 00 00  .&:.)...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 01 00 01 00  ................
+	0x0040 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*main.Box.+0
+	rel 48+8 t=R_ADDR type:main.Box+0
+	rel 56+4 t=R_ADDROFF type:.importpath.main.+0
+	rel 72+4 t=R_ADDROFF type:.namedata.Apply.+0
+	rel 76+4 t=R_METHODOFF type:func(int64) int64+0
+	rel 80+4 t=R_METHODOFF main.(*Box).Apply+0
+	rel 84+4 t=R_METHODOFF main.(*Box).Apply+0
+go:itab.*main.Box,main.Adder SRODATA dupok size=32
+	0x0000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 a9 26 3a 8e 00 00 00 00 00 00 00 00 00 00 00 00  .&:.............
+	rel 0+8 t=R_ADDR type:main.Adder+0
+	rel 8+8 t=R_ADDR type:*main.Box+0
+	rel 24+8 t=RelocType(-32767) main.(*Box).Apply+0
+go:cuinfo.packagename.main SDWARFCUINFO dupok size=0
+	0x0000 6d 61 69 6e                                      main
+go:info.fmt.Println$abstract SDWARFABSFCN dupok size=44
+	0x0000 05 66 6d 74 2e 50 72 69 6e 74 6c 6e 00 01 ba 02  .fmt.Println....
+	0x0010 01 22 61 00 00 00 00 00 00 22 6e 00 01 00 00 00  ."a......"n.....
+	0x0020 00 22 65 72 72 00 01 00 00 00 00 00              ."err.......
+	rel 0+0 t=R_USETYPE type:[]interface {}+0
+	rel 0+0 t=R_USETYPE type:error+0
+	rel 0+0 t=R_USETYPE type:int+0
+	rel 21+4 t=R_DWARFSECREF go:info.[]interface {}+0
+	rel 29+4 t=R_DWARFSECREF go:info.int+0
+	rel 39+4 t=R_DWARFSECREF go:info.error+0
+go:itab.*os.File,io.Writer SRODATA dupok size=32
+	0x0000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 5a dd 11 9f 00 00 00 00 00 00 00 00 00 00 00 00  Z...............
+	rel 0+8 t=R_ADDR type:io.Writer+0
+	rel 8+8 t=R_ADDR type:*os.File+0
+	rel 24+8 t=RelocType(-32767) os.(*File).Write+0
+sync/atomic..dict.Pointer[os.dirInfo] SRODATA dupok size=128
+	0x0000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00                          ........
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:unsafe.Pointer+0
+	rel 0+0 t=R_USEIFACE type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 0+8 t=R_ADDR type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:unsafe.Pointer+0
+	rel 0+0 t=R_USEIFACE type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 0+0 t=R_USEIFACE type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 0+0 t=R_USEIFACE type:unsafe.Pointer+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 0+0 t=R_USEIFACE type:unsafe.Pointer+0
+	rel 0+0 t=R_USEIFACE type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 0+0 t=R_USEIFACE type:unsafe.Pointer+0
+	rel 0+0 t=R_USEIFACE type:*os.dirInfo+0
+	rel 8+8 t=R_ADDR type:*os.dirInfo+0
+	rel 16+8 t=R_ADDR type:*os.dirInfo+0
+	rel 24+8 t=R_ADDR type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 32+8 t=R_ADDR type:*os.dirInfo+0
+	rel 40+8 t=R_ADDR type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 48+8 t=R_ADDR type:*os.dirInfo+0
+	rel 56+8 t=R_ADDR type:*os.dirInfo+0
+	rel 64+8 t=R_ADDR type:*os.dirInfo+0
+	rel 72+8 t=R_ADDR type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 80+8 t=R_ADDR type:*os.dirInfo+0
+main..inittask SNOPTRDATA size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+0 t=R_INITORDER encoding/json..inittask+0
+	rel 0+0 t=R_INITORDER fmt..inittask+0
+type:.namedata.*atomic.Pointer[os.dirInfo]. SRODATA dupok size=29
+	0x0000 01 1b 2a 61 74 6f 6d 69 63 2e 50 6f 69 6e 74 65  ..*atomic.Pointe
+	0x0010 72 5b 6f 73 2e 64 69 72 49 6e 66 6f 5d           r[os.dirInfo]
+type:.eqfunc.sync/atomic.Pointer[os.dirInfo] SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR type:.eq.sync/atomic.Pointer[os.dirInfo]+0
+runtime.memequal0·f SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR runtime.memequal0+0
+type:.namedata.*[0]*os.dirInfo- SRODATA dupok size=17
+	0x0000 00 0f 2a 5b 30 5d 2a 6f 73 2e 64 69 72 49 6e 66  ..*[0]*os.dirInf
+	0x0010 6f                                               o
+type:*[0]*os.dirInfo SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 c6 f5 15 5e 28 08 08 16 00 00 00 00 00 00 00 00  ...^(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[0]*os.dirInfo-+0
+	rel 48+8 t=R_ADDR type:[0]*os.dirInfo+0
+type:.namedata.*[]*os.dirInfo- SRODATA dupok size=16
+	0x0000 00 0e 2a 5b 5d 2a 6f 73 2e 64 69 72 49 6e 66 6f  ..*[]*os.dirInfo
+type:*[]*os.dirInfo SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 31 20 d4 91 28 08 08 16 00 00 00 00 00 00 00 00  1 ..(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[]*os.dirInfo-+0
+	rel 48+8 t=R_ADDR type:[]*os.dirInfo+0
+type:[]*os.dirInfo SRODATA dupok size=56
+	0x0000 18 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 16 88 ec 4e 02 08 08 17 00 00 00 00 00 00 00 00  ...N............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[]*os.dirInfo-+0
+	rel 44+4 t=RelocType(-32763) type:*[]*os.dirInfo+0
+	rel 48+8 t=R_ADDR type:*os.dirInfo+0
+type:[0]*os.dirInfo SRODATA dupok size=72
+	0x0000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 e5 7f 16 86 0a 08 08 11 00 00 00 00 00 00 00 00  ................
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal0·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[0]*os.dirInfo-+0
+	rel 44+4 t=RelocType(-32763) type:*[0]*os.dirInfo+0
+	rel 48+8 t=R_ADDR type:*os.dirInfo+0
+	rel 56+8 t=R_ADDR type:[]*os.dirInfo+0
+type:.importpath.sync/atomic. SRODATA dupok size=13
+	0x0000 00 0b 73 79 6e 63 2f 61 74 6f 6d 69 63           ..sync/atomic
+type:.namedata._- SRODATA dupok size=3
+	0x0000 00 01 5f                                         .._
+type:.namedata.v- SRODATA dupok size=3
+	0x0000 00 01 76                                         ..v
+type:sync/atomic.Pointer[os.dirInfo] SRODATA dupok size=168
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 76 96 ce c2 27 08 08 19 00 00 00 00 00 00 00 00  v...'...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 03 00 00 00 00 00 00 00 03 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 58 00 00 00 00 00 00 00  ........X.......
+	0x0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0070 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0080 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0090 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x00a0 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR type:.eqfunc.sync/atomic.Pointer[os.dirInfo]+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*atomic.Pointer[os.dirInfo].+0
+	rel 44+4 t=R_ADDROFF type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 48+8 t=R_ADDR type:.importpath.sync/atomic.+0
+	rel 56+8 t=R_ADDR type:sync/atomic.Pointer[os.dirInfo]+96
+	rel 80+4 t=R_ADDROFF type:.importpath.sync/atomic.+0
+	rel 96+8 t=R_ADDR type:.namedata._-+0
+	rel 104+8 t=R_ADDR type:[0]*os.dirInfo+0
+	rel 120+8 t=R_ADDR type:.namedata._-+0
+	rel 128+8 t=R_ADDR type:sync/atomic.noCopy+0
+	rel 144+8 t=R_ADDR type:.namedata.v-+0
+	rel 152+8 t=R_ADDR type:unsafe.Pointer+0
+type:.namedata.*func(*atomic.Pointer[os.dirInfo], *os.dirInfo, *os.dirInfo) bool- SRODATA dupok size=67
+	0x0000 00 41 2a 66 75 6e 63 28 2a 61 74 6f 6d 69 63 2e  .A*func(*atomic.
+	0x0010 50 6f 69 6e 74 65 72 5b 6f 73 2e 64 69 72 49 6e  Pointer[os.dirIn
+	0x0020 66 6f 5d 2c 20 2a 6f 73 2e 64 69 72 49 6e 66 6f  fo], *os.dirInfo
+	0x0030 2c 20 2a 6f 73 2e 64 69 72 49 6e 66 6f 29 20 62  , *os.dirInfo) b
+	0x0040 6f 6f 6c                                         ool
+type:*func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo, *os.dirInfo) bool SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 63 f7 3f 53 28 08 08 16 00 00 00 00 00 00 00 00  c.?S(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*atomic.Pointer[os.dirInfo], *os.dirInfo, *os.dirInfo) bool-+0
+	rel 48+8 t=R_ADDR type:func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo, *os.dirInfo) bool+0
+type:func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo, *os.dirInfo) bool SRODATA dupok size=88
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 0d ef 9d 1e 22 08 08 13 00 00 00 00 00 00 00 00  ...."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 03 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*atomic.Pointer[os.dirInfo], *os.dirInfo, *os.dirInfo) bool-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo, *os.dirInfo) bool+0
+	rel 56+8 t=R_ADDR type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 64+8 t=R_ADDR type:*os.dirInfo+0
+	rel 72+8 t=R_ADDR type:*os.dirInfo+0
+	rel 80+8 t=R_ADDR type:bool+0
+type:.namedata.*func(*atomic.Pointer[os.dirInfo]) *os.dirInfo- SRODATA dupok size=48
+	0x0000 00 2e 2a 66 75 6e 63 28 2a 61 74 6f 6d 69 63 2e  ..*func(*atomic.
+	0x0010 50 6f 69 6e 74 65 72 5b 6f 73 2e 64 69 72 49 6e  Pointer[os.dirIn
+	0x0020 66 6f 5d 29 20 2a 6f 73 2e 64 69 72 49 6e 66 6f  fo]) *os.dirInfo
+type:*func(*sync/atomic.Pointer[os.dirInfo]) *os.dirInfo SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 8f e0 37 8d 28 08 08 16 00 00 00 00 00 00 00 00  ..7.(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*atomic.Pointer[os.dirInfo]) *os.dirInfo-+0
+	rel 48+8 t=R_ADDR type:func(*sync/atomic.Pointer[os.dirInfo]) *os.dirInfo+0
+type:func(*sync/atomic.Pointer[os.dirInfo]) *os.dirInfo SRODATA dupok size=72
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 8b 71 55 2f 22 08 08 13 00 00 00 00 00 00 00 00  .qU/"...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*atomic.Pointer[os.dirInfo]) *os.dirInfo-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*sync/atomic.Pointer[os.dirInfo]) *os.dirInfo+0
+	rel 56+8 t=R_ADDR type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 64+8 t=R_ADDR type:*os.dirInfo+0
+type:.namedata.*func(*atomic.Pointer[os.dirInfo], *os.dirInfo)- SRODATA dupok size=49
+	0x0000 00 2f 2a 66 75 6e 63 28 2a 61 74 6f 6d 69 63 2e  ./*func(*atomic.
+	0x0010 50 6f 69 6e 74 65 72 5b 6f 73 2e 64 69 72 49 6e  Pointer[os.dirIn
+	0x0020 66 6f 5d 2c 20 2a 6f 73 2e 64 69 72 49 6e 66 6f  fo], *os.dirInfo
+	0x0030 29                                               )
+type:*func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo) SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 24 d7 fc 04 28 08 08 16 00 00 00 00 00 00 00 00  $...(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*atomic.Pointer[os.dirInfo], *os.dirInfo)-+0
+	rel 48+8 t=R_ADDR type:func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo)+0
+type:func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo) SRODATA dupok size=72
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 15 40 b9 e6 22 08 08 13 00 00 00 00 00 00 00 00  .@.."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*atomic.Pointer[os.dirInfo], *os.dirInfo)-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo)+0
+	rel 56+8 t=R_ADDR type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 64+8 t=R_ADDR type:*os.dirInfo+0
+type:.namedata.*func(*atomic.Pointer[os.dirInfo], *os.dirInfo) *os.dirInfo- SRODATA dupok size=61
+	0x0000 00 3b 2a 66 75 6e 63 28 2a 61 74 6f 6d 69 63 2e  .;*func(*atomic.
+	0x0010 50 6f 69 6e 74 65 72 5b 6f 73 2e 64 69 72 49 6e  Pointer[os.dirIn
+	0x0020 66 6f 5d 2c 20 2a 6f 73 2e 64 69 72 49 6e 66 6f  fo], *os.dirInfo
+	0x0030 29 20 2a 6f 73 2e 64 69 72 49 6e 66 6f           ) *os.dirInfo
+type:*func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo) *os.dirInfo SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 85 38 9f c2 28 08 08 16 00 00 00 00 00 00 00 00  .8..(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*atomic.Pointer[os.dirInfo], *os.dirInfo) *os.dirInfo-+0
+	rel 48+8 t=R_ADDR type:func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo) *os.dirInfo+0
+type:func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo) *os.dirInfo SRODATA dupok size=80
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 bc 5a d7 8b 22 08 08 13 00 00 00 00 00 00 00 00  .Z.."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 02 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*atomic.Pointer[os.dirInfo], *os.dirInfo) *os.dirInfo-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*sync/atomic.Pointer[os.dirInfo], *os.dirInfo) *os.dirInfo+0
+	rel 56+8 t=R_ADDR type:*sync/atomic.Pointer[os.dirInfo]+0
+	rel 64+8 t=R_ADDR type:*os.dirInfo+0
+	rel 72+8 t=R_ADDR type:*os.dirInfo+0
+type:.namedata.CompareAndSwap. SRODATA dupok size=16
+	0x0000 01 0e 43 6f 6d 70 61 72 65 41 6e 64 53 77 61 70  ..CompareAndSwap
+type:.namedata.*func(*os.dirInfo, *os.dirInfo) bool- SRODATA dupok size=38
+	0x0000 00 24 2a 66 75 6e 63 28 2a 6f 73 2e 64 69 72 49  .$*func(*os.dirI
+	0x0010 6e 66 6f 2c 20 2a 6f 73 2e 64 69 72 49 6e 66 6f  nfo, *os.dirInfo
+	0x0020 29 20 62 6f 6f 6c                                ) bool
+type:*func(*os.dirInfo, *os.dirInfo) bool SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 6e e3 84 62 28 08 08 16 00 00 00 00 00 00 00 00  n..b(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*os.dirInfo, *os.dirInfo) bool-+0
+	rel 48+8 t=R_ADDR type:func(*os.dirInfo, *os.dirInfo) bool+0
+type:func(*os.dirInfo, *os.dirInfo) bool SRODATA dupok size=80
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 34 91 69 09 22 08 08 13 00 00 00 00 00 00 00 00  4.i."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 02 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*os.dirInfo, *os.dirInfo) bool-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*os.dirInfo, *os.dirInfo) bool+0
+	rel 56+8 t=R_ADDR type:*os.dirInfo+0
+	rel 64+8 t=R_ADDR type:*os.dirInfo+0
+	rel 72+8 t=R_ADDR type:bool+0
+type:.namedata.Load. SRODATA dupok size=6
+	0x0000 01 04 4c 6f 61 64                                ..Load
+type:.namedata.*func() *os.dirInfo- SRODATA dupok size=21
+	0x0000 00 13 2a 66 75 6e 63 28 29 20 2a 6f 73 2e 64 69  ..*func() *os.di
+	0x0010 72 49 6e 66 6f                                   rInfo
+type:*func() *os.dirInfo SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 15 2c f0 60 28 08 08 16 00 00 00 00 00 00 00 00  .,.`(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func() *os.dirInfo-+0
+	rel 48+8 t=R_ADDR type:func() *os.dirInfo+0
+type:func() *os.dirInfo SRODATA dupok size=64
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 77 f3 44 c5 22 08 08 13 00 00 00 00 00 00 00 00  w.D."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func() *os.dirInfo-+0
+	rel 44+4 t=RelocType(-32763) type:*func() *os.dirInfo+0
+	rel 56+8 t=R_ADDR type:*os.dirInfo+0
+type:.namedata.Store. SRODATA dupok size=7
+	0x0000 01 05 53 74 6f 72 65                             ..Store
+type:.namedata.*func(*os.dirInfo)- SRODATA dupok size=20
+	0x0000 00 12 2a 66 75 6e 63 28 2a 6f 73 2e 64 69 72 49  ..*func(*os.dirI
+	0x0010 6e 66 6f 29                                      nfo)
+type:*func(*os.dirInfo) SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 0f cf df a8 28 08 08 16 00 00 00 00 00 00 00 00  ....(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*os.dirInfo)-+0
+	rel 48+8 t=R_ADDR type:func(*os.dirInfo)+0
+type:func(*os.dirInfo) SRODATA dupok size=64
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 53 20 6a a6 22 08 08 13 00 00 00 00 00 00 00 00  S j."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*os.dirInfo)-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*os.dirInfo)+0
+	rel 56+8 t=R_ADDR type:*os.dirInfo+0
+type:.namedata.Swap. SRODATA dupok size=6
+	0x0000 01 04 53 77 61 70                                ..Swap
+type:.namedata.*func(*os.dirInfo) *os.dirInfo- SRODATA dupok size=32
+	0x0000 00 1e 2a 66 75 6e 63 28 2a 6f 73 2e 64 69 72 49  ..*func(*os.dirI
+	0x0010 6e 66 6f 29 20 2a 6f 73 2e 64 69 72 49 6e 66 6f  nfo) *os.dirInfo
+type:*func(*os.dirInfo) *os.dirInfo SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 9c b0 1f 37 28 08 08 16 00 00 00 00 00 00 00 00  ...7(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*os.dirInfo) *os.dirInfo-+0
+	rel 48+8 t=R_ADDR type:func(*os.dirInfo) *os.dirInfo+0
+type:func(*os.dirInfo) *os.dirInfo SRODATA dupok size=72
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 7a 7b f7 6a 22 08 08 13 00 00 00 00 00 00 00 00  z{.j"...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*os.dirInfo) *os.dirInfo-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*os.dirInfo) *os.dirInfo+0
+	rel 56+8 t=R_ADDR type:*os.dirInfo+0
+	rel 64+8 t=R_ADDR type:*os.dirInfo+0
+type:*sync/atomic.Pointer[os.dirInfo] SRODATA dupok size=136
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 ae ff d9 e9 29 08 08 16 00 00 00 00 00 00 00 00  ....)...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 04 00 04 00  ................
+	0x0040 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0070 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0080 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*atomic.Pointer[os.dirInfo].+0
+	rel 48+8 t=R_ADDR type:sync/atomic.Pointer[os.dirInfo]+0
+	rel 56+4 t=R_ADDROFF type:.importpath.sync/atomic.+0
+	rel 72+4 t=R_ADDROFF type:.namedata.CompareAndSwap.+0
+	rel 76+4 t=R_METHODOFF type:func(*os.dirInfo, *os.dirInfo) bool+0
+	rel 80+4 t=R_METHODOFF sync/atomic.(*Pointer[os.dirInfo]).CompareAndSwap+0
+	rel 84+4 t=R_METHODOFF sync/atomic.(*Pointer[os.dirInfo]).CompareAndSwap+0
+	rel 88+4 t=R_ADDROFF type:.namedata.Load.+0
+	rel 92+4 t=R_METHODOFF type:func() *os.dirInfo+0
+	rel 96+4 t=R_METHODOFF sync/atomic.(*Pointer[os.dirInfo]).Load+0
+	rel 100+4 t=R_METHODOFF sync/atomic.(*Pointer[os.dirInfo]).Load+0
+	rel 104+4 t=R_ADDROFF type:.namedata.Store.+0
+	rel 108+4 t=R_METHODOFF type:func(*os.dirInfo)+0
+	rel 112+4 t=R_METHODOFF sync/atomic.(*Pointer[os.dirInfo]).Store+0
+	rel 116+4 t=R_METHODOFF sync/atomic.(*Pointer[os.dirInfo]).Store+0
+	rel 120+4 t=R_ADDROFF type:.namedata.Swap.+0
+	rel 124+4 t=R_METHODOFF type:func(*os.dirInfo) *os.dirInfo+0
+	rel 128+4 t=R_METHODOFF sync/atomic.(*Pointer[os.dirInfo]).Swap+0
+	rel 132+4 t=R_METHODOFF sync/atomic.(*Pointer[os.dirInfo]).Swap+0
+type:.namedata.*map[string]interface {}- SRODATA dupok size=26
+	0x0000 00 18 2a 6d 61 70 5b 73 74 72 69 6e 67 5d 69 6e  ..*map[string]in
+	0x0010 74 65 72 66 61 63 65 20 7b 7d                    terface {}
+type:*map[string]interface {} SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 3a d4 55 ae 28 08 08 16 00 00 00 00 00 00 00 00  :.U.(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*map[string]interface {}-+0
+	rel 48+8 t=R_ADDR type:map[string]interface {}+0
+type:.namedata.*map.group[string]interface {}- SRODATA dupok size=32
+	0x0000 00 1e 2a 6d 61 70 2e 67 72 6f 75 70 5b 73 74 72  ..*map.group[str
+	0x0010 69 6e 67 5d 69 6e 74 65 72 66 61 63 65 20 7b 7d  ing]interface {}
+type:noalg.*map.group[string]interface {} SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 d6 06 55 e6 20 08 08 16 00 00 00 00 00 00 00 00  ..U. ...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*map.group[string]interface {}-+0
+	rel 48+8 t=R_ADDR type:noalg.map.group[string]interface {}+0
+runtime.gcbits.3233333301000000 SRODATA dupok size=8
+	0x0000 32 33 33 33 01 00 00 00                          2333....
+type:.namedata.*[8]struct { key string; elem interface {} }- SRODATA dupok size=46
+	0x0000 00 2c 2a 5b 38 5d 73 74 72 75 63 74 20 7b 20 6b  .,*[8]struct { k
+	0x0010 65 79 20 73 74 72 69 6e 67 3b 20 65 6c 65 6d 20  ey string; elem 
+	0x0020 69 6e 74 65 72 66 61 63 65 20 7b 7d 20 7d        interface {} }
+type:noalg.*[8]struct { key string; elem interface {} } SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 1b d3 97 da 20 08 08 16 00 00 00 00 00 00 00 00  .... ...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[8]struct { key string; elem interface {} }-+0
+	rel 48+8 t=R_ADDR type:noalg.[8]struct { key string; elem interface {} }+0
+runtime.gcbits.9999999900000000 SRODATA dupok size=8
+	0x0000 99 99 99 99 00 00 00 00                          ........
+type:.namedata.*struct { key string; elem interface {} }- SRODATA dupok size=43
+	0x0000 00 29 2a 73 74 72 75 63 74 20 7b 20 6b 65 79 20  .)*struct { key 
+	0x0010 73 74 72 69 6e 67 3b 20 65 6c 65 6d 20 69 6e 74  string; elem int
+	0x0020 65 72 66 61 63 65 20 7b 7d 20 7d                 erface {} }
+type:noalg.*struct { key string; elem interface {} } SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 35 be a5 1a 20 08 08 16 00 00 00 00 00 00 00 00  5... ...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*struct { key string; elem interface {} }-+0
+	rel 48+8 t=R_ADDR type:noalg.struct { key string; elem interface {} }+0
+runtime.gcbits.0900000000000000 SRODATA dupok size=8
+	0x0000 09 00 00 00 00 00 00 00                          ........
+type:.importpath.. SRODATA dupok size=2
+	0x0000 00 00                                            ..
+type:.namedata.key- SRODATA dupok size=5
+	0x0000 00 03 6b 65 79                                   ..key
+type:.namedata.elem- SRODATA dupok size=6
+	0x0000 00 04 65 6c 65 6d                                ..elem
+type:noalg.struct { key string; elem interface {} } SRODATA dupok size=128
+	0x0000 20 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00   ....... .......
+	0x0010 08 19 2b 2d 02 08 08 19 00 00 00 00 00 00 00 00  ..+-............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 02 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0070 00 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0900000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*struct { key string; elem interface {} }-+0
+	rel 44+4 t=RelocType(-32763) type:noalg.*struct { key string; elem interface {} }+0
+	rel 48+8 t=R_ADDR type:.importpath..+0
+	rel 56+8 t=R_ADDR type:noalg.struct { key string; elem interface {} }+80
+	rel 80+8 t=R_ADDR type:.namedata.key-+0
+	rel 88+8 t=R_ADDR type:string+0
+	rel 104+8 t=R_ADDR type:.namedata.elem-+0
+	rel 112+8 t=R_ADDR type:interface {}+0
+type:.namedata.*[]struct { key string; elem interface {} }- SRODATA dupok size=45
+	0x0000 00 2b 2a 5b 5d 73 74 72 75 63 74 20 7b 20 6b 65  .+*[]struct { ke
+	0x0010 79 20 73 74 72 69 6e 67 3b 20 65 6c 65 6d 20 69  y string; elem i
+	0x0020 6e 74 65 72 66 61 63 65 20 7b 7d 20 7d           nterface {} }
+type:*[]struct { key string; elem interface {} } SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 73 80 f5 ae 28 08 08 16 00 00 00 00 00 00 00 00  s...(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[]struct { key string; elem interface {} }-+0
+	rel 48+8 t=R_ADDR type:[]struct { key string; elem interface {} }+0
+type:[]struct { key string; elem interface {} } SRODATA dupok size=56
+	0x0000 18 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 0a ac dc d8 02 08 08 17 00 00 00 00 00 00 00 00  ................
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[]struct { key string; elem interface {} }-+0
+	rel 44+4 t=RelocType(-32763) type:*[]struct { key string; elem interface {} }+0
+	rel 48+8 t=R_ADDR type:noalg.struct { key string; elem interface {} }+0
+type:noalg.[8]struct { key string; elem interface {} } SRODATA dupok size=72
+	0x0000 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00  ................
+	0x0010 61 5d 8b 8f 02 08 08 11 00 00 00 00 00 00 00 00  a]..............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 08 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.9999999900000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[8]struct { key string; elem interface {} }-+0
+	rel 44+4 t=RelocType(-32763) type:noalg.*[8]struct { key string; elem interface {} }+0
+	rel 48+8 t=R_ADDR type:noalg.struct { key string; elem interface {} }+0
+	rel 56+8 t=R_ADDR type:[]struct { key string; elem interface {} }+0
+type:.namedata.ctrl- SRODATA dupok size=6
+	0x0000 00 04 63 74 72 6c                                ..ctrl
+type:.namedata.slots- SRODATA dupok size=7
+	0x0000 00 05 73 6c 6f 74 73                             ..slots
+type:noalg.map.group[string]interface {} SRODATA dupok size=128
+	0x0000 08 01 00 00 00 00 00 00 08 01 00 00 00 00 00 00  ................
+	0x0010 3a a9 b0 bc 02 08 08 19 00 00 00 00 00 00 00 00  :...............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 02 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0070 00 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.3233333301000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*map.group[string]interface {}-+0
+	rel 44+4 t=RelocType(-32763) type:noalg.*map.group[string]interface {}+0
+	rel 48+8 t=R_ADDR type:.importpath..+0
+	rel 56+8 t=R_ADDR type:noalg.map.group[string]interface {}+80
+	rel 80+8 t=R_ADDR type:.namedata.ctrl-+0
+	rel 88+8 t=R_ADDR type:uint64+0
+	rel 104+8 t=R_ADDR type:.namedata.slots-+0
+	rel 112+8 t=R_ADDR type:noalg.[8]struct { key string; elem interface {} }+0
+runtime.strhash·f SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR runtime.strhash+0
+type:map[string]interface {} SRODATA dupok size=112
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 a4 6a 5e c7 22 08 08 15 00 00 00 00 00 00 00 00  .j^."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0050 08 01 00 00 00 00 00 00 20 00 00 00 00 00 00 00  ........ .......
+	0x0060 10 00 00 00 00 00 00 00 01 00 00 00              ............
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*map[string]interface {}-+0
+	rel 44+4 t=RelocType(-32763) type:*map[string]interface {}+0
+	rel 48+8 t=R_ADDR type:string+0
+	rel 56+8 t=R_ADDR type:interface {}+0
+	rel 64+8 t=R_ADDR type:noalg.map.group[string]interface {}+0
+	rel 72+8 t=R_ADDR runtime.strhash·f+0
+go:string."narrow" SRODATA dupok size=6
+	0x0000 6e 61 72 72 6f 77                                narrow
+go:string."signed" SRODATA dupok size=6
+	0x0000 73 69 67 6e 65 64                                signed
+go:string."shifts" SRODATA dupok size=6
+	0x0000 73 68 69 66 74 73                                shifts
+go:string."arithmetic_shift" SRODATA dupok size=16
+	0x0000 61 72 69 74 68 6d 65 74 69 63 5f 73 68 69 66 74  arithmetic_shift
+go:string."add" SRODATA dupok size=3
+	0x0000 61 64 64                                         add
+go:string."branch" SRODATA dupok size=6
+	0x0000 62 72 61 6e 63 68                                branch
+go:string."loop" SRODATA dupok size=4
+	0x0000 6c 6f 6f 70                                      loop
+go:string."distinct_store" SRODATA dupok size=14
+	0x0000 64 69 73 74 69 6e 63 74 5f 73 74 6f 72 65        distinct_store
+go:string."aliased_store" SRODATA dupok size=13
+	0x0000 61 6c 69 61 73 65 64 5f 73 74 6f 72 65           aliased_store
+go:string."direct" SRODATA dupok size=6
+	0x0000 64 69 72 65 63 74                                direct
+go:string."funcval" SRODATA dupok size=7
+	0x0000 66 75 6e 63 76 61 6c                             funcval
+go:string."itab" SRODATA dupok size=4
+	0x0000 69 74 61 62                                      itab
+go:string."wxyz" SRODATA dupok size=4
+	0x0000 77 78 79 7a                                      wxyz
+go:string."abcd" SRODATA dupok size=4
+	0x0000 61 62 63 64                                      abcd
+go:string."aggregate" SRODATA dupok size=9
+	0x0000 61 67 67 72 65 67 61 74 65                       aggregate
+go:string."overflow10" SRODATA dupok size=10
+	0x0000 6f 76 65 72 66 6c 6f 77 31 30                    overflow10
+go:string."mixed_exhaust" SRODATA dupok size=13
+	0x0000 6d 69 78 65 64 5f 65 78 68 61 75 73 74           mixed_exhaust
+main..stmp_0 SRODATA static size=8
+	0x0000 5b 00 00 00 00 00 00 00                          [.......
+main..stmp_1 SRODATA static size=8
+	0x0000 49 00 00 00 00 00 00 00                          I.......
+type:.namedata.*[13]interface {}- SRODATA dupok size=19
+	0x0000 00 11 2a 5b 31 33 5d 69 6e 74 65 72 66 61 63 65  ..*[13]interface
+	0x0010 20 7b 7d                                          {}
+type:.eqfunc.[13]interface {} SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR type:.eq.[13]interface {}+0
+runtime.gcbits.aaaaaa0200000000 SRODATA dupok size=8
+	0x0000 aa aa aa 02 00 00 00 00                          ........
+type:[13]interface {} SRODATA dupok size=72
+	0x0000 d0 00 00 00 00 00 00 00 d0 00 00 00 00 00 00 00  ................
+	0x0010 51 01 30 af 02 08 08 11 00 00 00 00 00 00 00 00  Q.0.............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 0d 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR type:.eqfunc.[13]interface {}+0
+	rel 32+8 t=R_ADDR runtime.gcbits.aaaaaa0200000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[13]interface {}-+0
+	rel 44+4 t=RelocType(-32763) type:*[13]interface {}+0
+	rel 48+8 t=R_ADDR type:interface {}+0
+	rel 56+8 t=R_ADDR type:[]interface {}+0
+type:*[13]interface {} SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 f5 59 b0 41 28 08 08 16 00 00 00 00 00 00 00 00  .Y.A(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[13]interface {}-+0
+	rel 48+8 t=R_ADDR type:[13]interface {}+0
+type:.namedata.*[5]interface {}- SRODATA dupok size=18
+	0x0000 00 10 2a 5b 35 5d 69 6e 74 65 72 66 61 63 65 20  ..*[5]interface 
+	0x0010 7b 7d                                            {}
+type:.eqfunc.[5]interface {} SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR type:.eq.[5]interface {}+0
+runtime.gcbits.aa02000000000000 SRODATA dupok size=8
+	0x0000 aa 02 00 00 00 00 00 00                          ........
+type:[5]interface {} SRODATA dupok size=72
+	0x0000 50 00 00 00 00 00 00 00 50 00 00 00 00 00 00 00  P.......P.......
+	0x0010 9d ea da 7d 02 08 08 11 00 00 00 00 00 00 00 00  ...}............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 05 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR type:.eqfunc.[5]interface {}+0
+	rel 32+8 t=R_ADDR runtime.gcbits.aa02000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[5]interface {}-+0
+	rel 44+4 t=RelocType(-32763) type:*[5]interface {}+0
+	rel 48+8 t=R_ADDR type:interface {}+0
+	rel 56+8 t=R_ADDR type:[]interface {}+0
+type:*[5]interface {} SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 63 87 ab 63 28 08 08 16 00 00 00 00 00 00 00 00  c..c(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[5]interface {}-+0
+	rel 48+8 t=R_ADDR type:[5]interface {}+0
+type:.eqfunc80 SRODATA dupok size=16
+	0x0000 00 00 00 00 00 00 00 00 50 00 00 00 00 00 00 00  ........P.......
+	rel 0+8 t=R_ADDR runtime.memequal_varlen+0
+type:.namedata.*[10]int64- SRODATA dupok size=12
+	0x0000 00 0a 2a 5b 31 30 5d 69 6e 74 36 34              ..*[10]int64
+type:*[10]int64 SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 18 a3 1d bc 28 08 08 16 00 00 00 00 00 00 00 00  ....(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[10]int64-+0
+	rel 48+8 t=R_ADDR type:[10]int64+0
+type:[10]int64 SRODATA dupok size=72
+	0x0000 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  P...............
+	0x0010 68 fd f3 ea 0a 08 08 11 00 00 00 00 00 00 00 00  h...............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 0a 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR type:.eqfunc80+0
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[10]int64-+0
+	rel 44+4 t=RelocType(-32763) type:*[10]int64+0
+	rel 48+8 t=R_ADDR type:int64+0
+	rel 56+8 t=R_ADDR type:[]int64+0
+runtime.nilinterequal·f SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR runtime.nilinterequal+0
+type:.namedata.*[1]interface {}- SRODATA dupok size=18
+	0x0000 00 10 2a 5b 31 5d 69 6e 74 65 72 66 61 63 65 20  ..*[1]interface 
+	0x0010 7b 7d                                            {}
+type:*[1]interface {} SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 a8 f1 a8 c9 28 08 08 16 00 00 00 00 00 00 00 00  ....(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[1]interface {}-+0
+	rel 48+8 t=R_ADDR type:[1]interface {}+0
+type:[1]interface {} SRODATA dupok size=72
+	0x0000 10 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00  ................
+	0x0010 6e df 95 c2 02 08 08 11 00 00 00 00 00 00 00 00  n...............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 01 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.nilinterequal·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0200000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[1]interface {}-+0
+	rel 44+4 t=RelocType(-32763) type:*[1]interface {}+0
+	rel 48+8 t=R_ADDR type:interface {}+0
+	rel 56+8 t=R_ADDR type:[]interface {}+0
+runtime.memequal128·f SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR runtime.memequal128+0
+type:.namedata.*[2]int64- SRODATA dupok size=11
+	0x0000 00 09 2a 5b 32 5d 69 6e 74 36 34                 ..*[2]int64
+type:*[2]int64 SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 84 25 45 33 28 08 08 16 00 00 00 00 00 00 00 00  .%E3(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[2]int64-+0
+	rel 48+8 t=R_ADDR type:[2]int64+0
+type:[2]int64 SRODATA dupok size=72
+	0x0000 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 20 cf 52 0c 0a 08 08 11 00 00 00 00 00 00 00 00   .R.............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 02 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal128·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[2]int64-+0
+	rel 44+4 t=RelocType(-32763) type:*[2]int64+0
+	rel 48+8 t=R_ADDR type:int64+0
+	rel 56+8 t=R_ADDR type:[]int64+0
+type:.eqfunc24 SRODATA dupok size=16
+	0x0000 00 00 00 00 00 00 00 00 18 00 00 00 00 00 00 00  ................
+	rel 0+8 t=R_ADDR runtime.memequal_varlen+0
+type:.namedata.*[3]int64- SRODATA dupok size=11
+	0x0000 00 09 2a 5b 33 5d 69 6e 74 36 34                 ..*[3]int64
+type:*[3]int64 SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 1d 6d 9b aa 28 08 08 16 00 00 00 00 00 00 00 00  .m..(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[3]int64-+0
+	rel 48+8 t=R_ADDR type:[3]int64+0
+type:[3]int64 SRODATA dupok size=72
+	0x0000 18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 e6 44 90 0b 0a 08 08 11 00 00 00 00 00 00 00 00  .D..............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 03 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR type:.eqfunc24+0
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[3]int64-+0
+	rel 44+4 t=RelocType(-32763) type:*[3]int64+0
+	rel 48+8 t=R_ADDR type:int64+0
+	rel 56+8 t=R_ADDR type:[]int64+0
+type:.namedata.*[3]uint64- SRODATA dupok size=12
+	0x0000 00 0a 2a 5b 33 5d 75 69 6e 74 36 34              ..*[3]uint64
+type:*[3]uint64 SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 d9 eb 9c 23 28 08 08 16 00 00 00 00 00 00 00 00  ...#(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[3]uint64-+0
+	rel 48+8 t=R_ADDR type:[3]uint64+0
+type:[3]uint64 SRODATA dupok size=72
+	0x0000 18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 56 d4 15 4a 0a 08 08 11 00 00 00 00 00 00 00 00  V..J............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 03 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR type:.eqfunc24+0
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[3]uint64-+0
+	rel 44+4 t=RelocType(-32763) type:*[3]uint64+0
+	rel 48+8 t=R_ADDR type:uint64+0
+	rel 56+8 t=R_ADDR type:[]uint64+0
+runtime.memequal32·f SRODATA dupok size=8
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR runtime.memequal32+0
+type:.namedata.*[4]uint8- SRODATA dupok size=11
+	0x0000 00 09 2a 5b 34 5d 75 69 6e 74 38                 ..*[4]uint8
+type:*[4]uint8 SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 c4 7f b4 8a 28 08 08 16 00 00 00 00 00 00 00 00  ....(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[4]uint8-+0
+	rel 48+8 t=R_ADDR type:[4]uint8+0
+type:[4]uint8 SRODATA dupok size=72
+	0x0000 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 14 9a da ae 0a 01 01 11 00 00 00 00 00 00 00 00  ................
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 04 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal32·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[4]uint8-+0
+	rel 44+4 t=RelocType(-32763) type:*[4]uint8+0
+	rel 48+8 t=R_ADDR type:uint8+0
+	rel 56+8 t=R_ADDR type:[]uint8+0
+type:.eqfunc40 SRODATA dupok size=16
+	0x0000 00 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00  ........(.......
+	rel 0+8 t=R_ADDR runtime.memequal_varlen+0
+type:.namedata.*[5]uint64- SRODATA dupok size=12
+	0x0000 00 0a 2a 5b 35 5d 75 69 6e 74 36 34              ..*[5]uint64
+type:*[5]uint64 SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 be da c4 38 28 08 08 16 00 00 00 00 00 00 00 00  ...8(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[5]uint64-+0
+	rel 48+8 t=R_ADDR type:[5]uint64+0
+type:[5]uint64 SRODATA dupok size=72
+	0x0000 28 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  (...............
+	0x0010 30 d1 6c da 0a 08 08 11 00 00 00 00 00 00 00 00  0.l.............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 05 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR type:.eqfunc40+0
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*[5]uint64-+0
+	rel 44+4 t=RelocType(-32763) type:*[5]uint64+0
+	rel 48+8 t=R_ADDR type:uint64+0
+	rel 56+8 t=R_ADDR type:[]uint64+0
+type:.namedata.*struct { F uintptr; X0 int64 }- SRODATA dupok size=33
+	0x0000 00 1f 2a 73 74 72 75 63 74 20 7b 20 46 20 75 69  ..*struct { F ui
+	0x0010 6e 74 70 74 72 3b 20 58 30 20 69 6e 74 36 34 20  ntptr; X0 int64 
+	0x0020 7d                                               }
+type:noalg.*struct { F uintptr; X0 int64 } SRODATA dupok size=56
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 b4 5b 7f 01 20 08 08 16 00 00 00 00 00 00 00 00  .[.. ...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*struct { F uintptr; X0 int64 }-+0
+	rel 48+8 t=R_ADDR type:noalg.struct { F uintptr; X0 int64 }+0
+type:.namedata.F. SRODATA dupok size=3
+	0x0000 01 01 46                                         ..F
+type:.namedata.X0. SRODATA dupok size=4
+	0x0000 01 02 58 30                                      ..X0
+type:noalg.struct { F uintptr; X0 int64 } SRODATA dupok size=128
+	0x0000 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 3a 31 e7 4a 02 08 08 19 00 00 00 00 00 00 00 00  :1.J............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 02 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0070 00 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*struct { F uintptr; X0 int64 }-+0
+	rel 44+4 t=RelocType(-32763) type:noalg.*struct { F uintptr; X0 int64 }+0
+	rel 56+8 t=R_ADDR type:noalg.struct { F uintptr; X0 int64 }+80
+	rel 80+8 t=R_ADDR type:.namedata.F.+0
+	rel 88+8 t=R_ADDR type:uintptr+0
+	rel 104+8 t=R_ADDR type:.namedata.X0.+0
+	rel 112+8 t=R_ADDR type:int64+0
+gclocals·g5+hNtRBP6YXNjfog7aZjQ== SRODATA dupok size=8
+	0x0000 01 00 00 00 00 00 00 00                          ........
+main.Narrow8.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.Narrow8.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Narrow16.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.Narrow16.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Narrow32.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.Narrow32.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Signed8.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.Signed8.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Signed32.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.Signed32.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Shift64.arginfo1 SRODATA static dupok size=5
+	0x0000 00 08 08 08 ff                                   .....
+main.Shift64.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Shift32.arginfo1 SRODATA static dupok size=5
+	0x0000 00 04 08 08 ff                                   .....
+main.Shift32.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.ArithmeticShift.arginfo1 SRODATA static dupok size=5
+	0x0000 00 08 08 08 ff                                   .....
+main.ArithmeticShift.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Add.arginfo1 SRODATA static dupok size=5
+	0x0000 00 08 08 08 ff                                   .....
+main.Add.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Branch.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.Branch.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Loop.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.Loop.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+gclocals·TswRR9Pia9Wsluv5u1sUnA== SRODATA dupok size=10
+	0x0000 02 00 00 00 02 00 00 00 03 00                    ..........
+gclocals·J26BEvPExEQhJvjp9E8Whg== SRODATA dupok size=8
+	0x0000 02 00 00 00 00 00 00 00                          ........
+main.StoreAlias.arginfo1 SRODATA static dupok size=7
+	0x0000 00 08 08 08 10 08 ff                             .......
+main.StoreAlias.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Direct.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.Direct.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+gclocals·wvjpxkknJ4nY1JtrArJJaw== SRODATA dupok size=10
+	0x0000 02 00 00 00 01 00 00 00 01 00                    ..........
+main.FuncCall.arginfo1 SRODATA static dupok size=5
+	0x0000 00 08 08 08 ff                                   .....
+main.FuncCall.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.MakeClosure.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.MakeClosure.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.MakeClosure.func1.arginfo1 SRODATA static dupok size=3
+	0x0000 00 08 ff                                         ...
+main.MakeClosure.func1.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.(*Box).Apply.arginfo1 SRODATA static dupok size=5
+	0x0000 00 08 08 08 ff                                   .....
+main.(*Box).Apply.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+gclocals·Ih7UaEzxol4qYE7mnpMg6w== SRODATA dupok size=10
+	0x0000 02 00 00 00 02 00 00 00 02 00                    ..........
+main.InterfaceCall.arginfo1 SRODATA static dupok size=9
+	0x0000 fe 00 08 08 08 fd 10 08 ff                       .........
+main.InterfaceCall.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+gclocals·f3/tO93DZfBMnNl0vzE1pw== SRODATA dupok size=10
+	0x0000 02 00 00 00 07 00 00 00 45 00                    ........E.
+main.Aggregate.arginfo1 SRODATA static dupok size=21
+	0x0000 fe 00 08 08 08 fd fe 10 08 18 08 20 08 fd fe 28  ........... ...(
+	0x0010 08 30 08 fd ff                                   .0...
+main.Aggregate.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+main.Overflow10.arginfo1 SRODATA static dupok size=21
+	0x0000 10 08 18 08 20 08 28 08 30 08 38 08 40 08 48 08  .... .(.0.8.@.H.
+	0x0010 50 08 00 08 ff                                   P....
+main.Overflow10.argliveinfo SRODATA static dupok size=3
+	0x0000 10 00 00                                         ...
+gclocals·I/hls/eDPC5p/Sb7tTk8bg== SRODATA dupok size=12
+	0x0000 02 00 00 00 0e 00 00 00 45 00 00 00              ........E...
+main.MixedExhaust.arginfo1 SRODATA static dupok size=24
+	0x0000 70 08 78 08 80 08 88 08 90 08 98 08 a0 08 a8 08  p.x.............
+	0x0010 fe 00 08 08 08 fd fc ff                          ........
+main.MixedExhaust.argliveinfo SRODATA static dupok size=2
+	0x0000 70 00                                            p.
+gclocals·XhHydcwudYgAAAHTAKMedg== SRODATA dupok size=8
+	0x0000 0a 00 00 00 00 00 00 00                          ........
+gclocals·L52uej+2WcSy00w87Ms8iw== SRODATA dupok size=28
+	0x0000 0a 00 00 00 09 00 00 00 00 00 08 00 48 00 0f 00  ............H...
+	0x0010 2b 00 29 00 1f 00 1b 00 19 00 00 01              +.).........
+main.main.stkobj SRODATA static size=24
+	0x0000 01 00 00 00 00 00 00 00 f0 ff ff ff 10 00 00 00  ................
+	0x0010 10 00 00 00 00 00 00 00                          ........
+	rel 20+4 t=R_ADDROFF runtime.gcbits.0200000000000000+0
+main.Adder.Apply.arginfo1 SRODATA static dupok size=9
+	0x0000 fe 00 08 08 08 fd 10 08 ff                       .........
+main.Adder.Apply.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+type:.eq.sync/atomic.Pointer[os.dirInfo].arginfo1 SRODATA static dupok size=3
+	0x0000 08 08 ff                                         ...
+type:.eq.sync/atomic.Pointer[os.dirInfo].argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+type:.eq.[13]interface {}.arginfo1 SRODATA static dupok size=3
+	0x0000 08 08 ff                                         ...
+type:.eq.[13]interface {}.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..
+type:.eq.[5]interface {}.arginfo1 SRODATA static dupok size=3
+	0x0000 08 08 ff                                         ...
+type:.eq.[5]interface {}.argliveinfo SRODATA static dupok size=2
+	0x0000 00 00                                            ..

@@ -13,3 +13,5 @@
 .gitignore text eol=lf
 .gitattributes text eol=lf
 MANIFEST.in text eol=lf
+# Preserve compiler oracle output, including printable byte-column spaces.
+tests/go_runtime/oracles/**/compiler-S.stderr -whitespace

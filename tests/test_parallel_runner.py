@@ -18,9 +18,9 @@ from memory_analyzer.sdk.util import now
 
 def registered(runtime, peer="CorePeer"):
     registry = AnalyzerRegistry()
-    registry.register_process("runtime", "worker_fixtures:" + runtime)
+    registry.register_process("runtime", "tests.worker_fixtures:" + runtime)
     if peer:
-        registry.register_process("peer", "worker_fixtures:" + peer)
+        registry.register_process("peer", "tests.worker_fixtures:" + peer)
     return registry
 
 
@@ -226,7 +226,7 @@ def test_installed_runtime_entry_point_uses_isolated_worker(monkeypatch):
     from memory_analyzer.sdk.runner.registry import default_registry
 
     monkeypatch.setattr("importlib.metadata.entry_points", lambda **kwargs: [
-        SimpleNamespace(value="worker_fixtures:CoreRuntime"),
+        SimpleNamespace(value="tests.worker_fixtures:CoreRuntime"),
     ])
     assert isinstance(default_registry().get("runtime"), ProcessAdapter)
 
@@ -238,7 +238,7 @@ def test_duplicate_installed_runtime_is_rejected(monkeypatch):
     from memory_analyzer.sdk.util import SDKError
 
     monkeypatch.setattr("importlib.metadata.entry_points", lambda **kwargs: [
-        SimpleNamespace(value="worker_fixtures:CoreRuntime"), SimpleNamespace(value="other:Runtime"),
+        SimpleNamespace(value="tests.worker_fixtures:CoreRuntime"), SimpleNamespace(value="other:Runtime"),
     ])
     with pytest.raises(SDKError, match="Multiple installed"):
         default_registry()
