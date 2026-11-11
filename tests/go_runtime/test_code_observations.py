@@ -370,4 +370,3 @@ class ObservationTests(unittest.TestCase):
         self.assertFalse(self.candidates(codes[0],'snapshot_register'))
         self.assertTrue(ctx.observations.status.processing);self.assertFalse(ctx.observations.status.coverage)
         self.assertFalse(ctx.observations.status.complete);self.assertEqual(before,self.digest(codes))
-

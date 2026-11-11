@@ -50,4 +50,3 @@ class InputCLITests(unittest.TestCase):
         with patch('go_runtime_analyzer.memory_input.discover_images',fail),self.assertRaises(OSError):
             with prepare_input(self.core,self.manifest):pass
         with self.assertRaises(ValueError):seen[0].read_va(0x400000,1)
-
