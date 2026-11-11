@@ -31,7 +31,8 @@ def _save_report(report, path):
 
 
 def analyze(core, manifest, output, *, input_limits=None, runtime_limits=None,
-            code_limits=None, artifact_limits=None, hash_core=False, progress=None) -> AnalysisReport:
+            code_limits=None, artifact_limits=None, hash_core=False, progress=None,
+            reports_ready=None) -> AnalysisReport:
     """Run each analysis once; return a small summary without printing.
 
     Output must be a new directory. A failed input, input mutation or failed
@@ -40,6 +41,8 @@ def analyze(core, manifest, output, *, input_limits=None, runtime_limits=None,
     itself returns normally. Native reports never pass through JSON between layers.
     Optional progress(stage, status, details) observes real stage boundaries;
     observer exceptions propagate and trigger the same output cleanup.
+    Optional reports_ready(prepared, runtime, code, artifacts) consumes the same
+    live models once, after saving and before the final input check and close.
     """
     output = Path(output)
     # Standard-library wrappers can put socket endpoints beyond eight graph hops.
@@ -113,6 +116,8 @@ def analyze(core, manifest, output, *, input_limits=None, runtime_limits=None,
                     for function in code.functions:
                         for failure in function.failures:
                             issues.append(f'code_reconstruction {function.key}: {failure["stage"]}: {failure["reason"]}')
+            if reports_ready is not None:
+                reports_ready(prepared, runtime, code, artifacts)
             prepared.memory.verify_unchanged()
             statuses = {layer['status'] for layer in layers.values()}
             status = 'failed' if 'failed' in statuses else 'complete' if statuses == {'complete'} else 'partial'
