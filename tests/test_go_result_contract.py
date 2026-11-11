@@ -224,3 +224,20 @@ def test_single_large_representation_element_is_split_with_its_pointer():
     parts = list(components({'line_map': [{'origins': ['한글' * 500]}]}, limit=128))
     assert {pointer for pointer, _, _ in parts} == {'/line_map/0/origins/0'}
     assert ''.join(value for _, _, value in parts) == '한글' * 500
+
+
+def test_retained_types_do_not_cite_unrelated_metadata_json(native_reports, tmp_path):
+    from go_runtime_analyzer.runtime_state.models import TypeCatalog, TypeRecord
+    from memory_analyzer.sdk.integrations.go_runtime.projection import iter_target_batches
+
+    prepared, runtime, code, artifacts = native_reports
+    value = TypeRecord(module_address=0x2100, address=0x2200, name='main.Counter')
+    runtime = replace(runtime, types=TypeCatalog(records={value.id: value}))
+    folder = tmp_path / 'details/runtime/p42_s100'
+    folder.mkdir(parents=True)
+    records = [record for batch in iter_target_batches(process_target(prepared), prepared, runtime, code,
+               artifacts, detail_dir=folder) for record in batch.records if record.kind == 'types']
+    assert records[0].payload['name'] == 'main.Counter'
+    assert records[0].payload['address'] == '0x2200'
+    assert records[0].input_id == 'core:42:100'
+    assert records[0].source_file is None and records[0].source_pointer is None

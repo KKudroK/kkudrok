@@ -15,7 +15,7 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
 
     def record(identity, kind, payload, filename, pointer):
         return EvidenceRecord(identity, kind, payload, target.target_id, target.core_input_id,
-                              f"{relative}/{filename}", pointer)
+                              f"{relative}/{filename}" if filename is not None else None, pointer)
 
     def observation(identity, section, payload, filename, pointer, status="available"):
         item = record(identity, section, payload, filename, pointer)
@@ -166,8 +166,9 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
                 "status": view.status, "record_id": identity,
             }]})
         for index, value in enumerate(runtime.types.records.values()):
+            # TypeCatalog is retained in memory, not serialized in metadata.json.
             yield observation(f"{prefix}:type:{index}", "types", _summary(value, addresses=True),
-                              "metadata.json", "")
+                              None, None)
         for name, values in (("artifacts", artifacts.artifacts), ("relations", artifacts.relations)):
             for index, value in enumerate(values):
                 identity = f"{prefix}:{name}:{index}"

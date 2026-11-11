@@ -4,7 +4,7 @@
   "host": "macOS arm64",
   "python": "3.12.13",
   "capstone": "5.0.9",
-  "method": "one run each, native analyze versus native analyze plus SDK projection/spooling, identical limits",
+  "method": "one run each, native analyze versus native analyze plus SDK projection/spooling, identical limits; non-isolated host timing, not a performance guarantee",
   "runtime_limits": {
     "max_views": 1000,
     "max_depth": 24
@@ -44,11 +44,11 @@
         }
       },
       "source_seconds": 10.593948374968022,
-      "port_with_export_seconds": 12.736841458943672,
+      "port_with_export_seconds": 13.818110499996692,
       "source_rss_bytes": 325140480,
-      "port_with_export_rss_bytes": 369590272,
-      "max_batch_bytes": 5674484,
-      "sdk_transfer_bytes": 25616942,
+      "port_with_export_rss_bytes": 361611264,
+      "max_batch_bytes": 5700692,
+      "sdk_transfer_bytes": 25940716,
       "counts": {
         "metadata_modules": 1,
         "identified_functions": 7020,
@@ -89,11 +89,11 @@
         }
       },
       "source_seconds": 10.880881665972993,
-      "port_with_export_seconds": 13.66948575002607,
+      "port_with_export_seconds": 13.824255999992602,
       "source_rss_bytes": 344375296,
-      "port_with_export_rss_bytes": 362889216,
-      "max_batch_bytes": 6641176,
-      "sdk_transfer_bytes": 26841085,
+      "port_with_export_rss_bytes": 363773952,
+      "max_batch_bytes": 6673384,
+      "sdk_transfer_bytes": 27179461,
       "counts": {
         "metadata_modules": 1,
         "identified_functions": 7331,
@@ -107,5 +107,6 @@
         "omitted_summary_issues": 46
       }
     }
-  }
+  },
+  "measurement_commit": "9b61c38"
 }

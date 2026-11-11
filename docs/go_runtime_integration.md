@@ -46,10 +46,10 @@ kkudrok show capabilities --engine runtime --out output
 
 | 실제 대상 | 원본 시간 | SDK 변환 포함 시간 | 원본 최대 RSS | 변환 포함 최대 RSS | 최대 전달 배치 |
 |---|---:|---:|---:|---:|---:|
-| Go 1.26.10 | 10.59초 | 12.74초 | 310.1 MiB | 352.5 MiB | 5.41 MiB |
-| Go 1.27.3 | 10.88초 | 13.67초 | 328.4 MiB | 346.1 MiB | 6.33 MiB |
+| Go 1.26.10 | 10.59초 | 13.82초 | 310.1 MiB | 344.9 MiB | 5.44 MiB |
+| Go 1.27.3 | 10.88초 | 13.82초 | 328.4 MiB | 346.9 MiB | 6.36 MiB |
 
-조건은 RuntimeLimits `max_views=1000, max_depth=24`, CodeLimits `max_functions=8, max_instructions=256, max_ir_nodes=1024, max_worklist_steps=2048, max_expression_nodes=2048`입니다. 나머지는 원본 기본값입니다. 각 한 번 측정한 값이며 전체 kkudrok 실행이나 기본 예산의 성능 보증이 아닙니다. 확인한 코드 항목 수 7,020/7,331은 예산으로 복원이 중단된 함수도 포함하는 원본 보고서 항목 수입니다. 별도 SDK 전송 파일은 각각 24.43/25.60 MiB 추가됩니다.
+조건은 RuntimeLimits `max_views=1000, max_depth=24`, CodeLimits `max_functions=8, max_instructions=256, max_ir_nodes=1024, max_worklist_steps=2048, max_expression_nodes=2048`입니다. 나머지는 원본 기본값입니다. 이식본 측정 커밋은 `9b61c38`입니다. 별도로 부하를 격리하지 않은 호스트에서 각 한 번 측정한 값이며 전체 kkudrok 실행이나 기본 예산의 성능 보증이 아닙니다. 확인한 코드 항목 수 7,020/7,331은 예산으로 복원이 중단된 함수도 포함하는 원본 보고서 항목 수입니다. 별도 SDK 전송 파일은 각각 24.74/25.92 MiB 추가됩니다.
 
 합성 complete/partial 캡처 4건의 원본 20개 보고서 의미 해시도 고정해 회귀 검사합니다. 이 검사는 호스트 입력 경로 2개만 정규화합니다. 원본 회귀 테스트, 저장 및 조회, 대상 ID 격리, 입력 변경, worker 실패와 timeout/취소를 함께 검사합니다. 실제 수집 자료와 합성 캡처의 검증 범위를 혼동하지 않습니다.
 
@@ -58,3 +58,5 @@ Windows에서는 `stat(path)`와 `fstat(fd)`의 ctime 의미가 다른 [CPython 
 깨끗한 macOS 가상환경에 wheel을 설치해 소스 경로 없이 기본 `analyze`와 `show process 42 identity`를 실행했습니다. 이 설치 검사의 KernelDump는 합성 자료여서 커널 주소 변환은 실패하며, Go 결과가 별도로 저장되는 것을 확인했습니다. 실제 커널 분석 기능은 기존 회귀 테스트로 검증합니다. Go 객체를 커널 자원에 자동으로 연결하는 새로운 추론은 추가하지 않았습니다.
 
 해시와 측정 원자료는 [검증 JSON](validation/go_runtime_equivalence.json)에 있습니다. Windows 보완 커밋 `116f351`은 [CI 6개 조합](https://github.com/KKudroK/kkudrok/actions/runs/43059700438)을 모두 통과했습니다. 실제 덤프의 SDK 저장과 조회에서도 코드 항목 7,020개, 객체 1,000개, 고루틴 19개 및 원본 바이트 조회를 확인했으며 최종 입력 해시는 일치했습니다.
+
+최종 코드 검수에서 타입 관측의 JSON 근거 경로 오류 1건을 수정했습니다. 런타임 내부 모델에서만 유지되는 TypeCatalog는 원본 metadata.json에 포함되지 않으므로, 해당 파일을 근거로 표시하지 않고 입력 ID와 복원 주소를 유지합니다. 원본 알고리즘의 추가 감사는 수행하지 않았으며 원본 회귀와 결과 동등성으로 이식 범위를 확인했습니다.
