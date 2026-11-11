@@ -62,17 +62,21 @@ class ManifestData:
 
 
 def load_manifest(path, core):
+    path_before = Path(path).stat()
     with Path(path).open('rb') as stream:
         before = os.fstat(stream.fileno())
         data = stream.read(core.limits.max_manifest_bytes + 1)
         after = os.fstat(stream.fileno())
+    path_after = Path(path).stat()
     require(len(data) <= core.limits.max_manifest_bytes, 'manifest exceeds metadata limit')
     try:
         root = json.loads(data, object_pairs_hook=unique_object, parse_constant=reject_constant)
         result = _validate(obj(root, 'manifest'), core)
         capture = replace(result.capture, manifest_sha256=hashlib.sha256(data).hexdigest(),
-                          input_changed=stat_identity(before) != stat_identity(after))
-        return replace(result, capture=capture, file_stat=before)
+                          input_changed=(stat_identity(before) != stat_identity(after)
+                            or stat_identity(path_before) != stat_identity(path_after)
+                            or stat_identity(before)[:4] != stat_identity(path_before)[:4]))
+        return replace(result, capture=capture, file_stat=path_before)
     except (KeyError, TypeError, UnicodeError, json.JSONDecodeError, RecursionError) as exc:
         raise InputFormatError(f'invalid/incomplete manifest: {exc}') from exc
 

@@ -41,6 +41,7 @@ def main(argv: list[str] | None = None) -> int:
         artifact_limits = ArtifactLimits(max_records=args.artifact_records, max_bytes=args.artifact_bytes_mib << 20)
     except ValueError as exc:
         parser.error(str(exc))
+    writing_summary = False
     try:
         started = time.monotonic()
         presentation = (TerminalProgress(sys.stderr, args.core, args.manifest, args.out)
@@ -52,13 +53,14 @@ def main(argv: list[str] | None = None) -> int:
             if progress is not None:
                 options['progress'] = progress
             report = analyze(args.core, args.manifest, args.out, **options)
+        writing_summary = True
         if args.format == 'json':
             sys.stdout.write(json.dumps(report.to_dict(), ensure_ascii=True, allow_nan=False) + '\n')
         else:
             render_summary(report, time.monotonic() - started, sys.stdout)
         sys.stdout.flush()
     except (OSError, InputFormatError, MemoryReadError, ValueError) as exc:
-        if isinstance(exc, BrokenPipeError):
+        if writing_summary and isinstance(exc, OSError):
             # Discard the buffered summary so interpreter shutdown cannot flush
             # the closed pipe again and replace our explicit failure exit code.
             with open(os.devnull, 'wb') as sink:

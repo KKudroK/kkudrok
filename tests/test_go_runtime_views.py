@@ -17,8 +17,8 @@ from tests.test_go_result_contract import native_reports  # noqa: F401 -- shared
 
 
 @pytest.fixture
-def saved_go(inputs, native_reports):
-    prepared, runtime, code, artifacts = native_reports
+def saved_go(inputs, native_reports):  # noqa: F811 -- imported pytest fixture
+    prepared = native_reports[0]
     manifest = prepared.memory._manifest_path
     value = json.loads(manifest.read_text())
     value.update(node='test-node', boot_id='test-boot')
