@@ -133,6 +133,12 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
                 "stack_lo": stack("lo"), "stack_hi": stack("hi"), "frame_count": len(goroutine.frames),
                 "detail_file": f"{relative}/{filename}", "json_pointer": f"/records/{index % 100}",
             }]})
+            if goroutine.frames:
+                yield observation(f"{prefix}:frames:{index}", "frames", {
+                    "goid": goroutine.goid, "g_address": payload["address"],
+                    "status": goroutine.status, "frames": payload["frames"],
+                    "issues": list(goroutine.issues), "execution_history": False,
+                }, "runtime-state.json", f"/goroutines/{index}")
 
         for index, view in enumerate(runtime.objects):
             identity = f"{prefix}:object:{view.id}"

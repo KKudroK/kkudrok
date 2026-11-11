@@ -362,9 +362,11 @@ class Browser:
             payload={
                 "process": process,
                 "observations": [
-                    {"engine": r["engine"], "evidence": r, "data": self.section_payload(r, process)} for r in selected
+                    {"engine": r["engine"], "evidence": r, "data": self.section_payload(r, process)}
+                    for r in selected[self.f.offset:self.f.offset + self.f.limit]
                 ],
             },
+            total=len(selected),
         )
 
     def resource_rows(self):
@@ -525,6 +527,7 @@ class Browser:
         if not selected:
             raise SDKError("unknown_code_unit", "Select an ID from show code")
         unit = selected[0]
+        total = 0
         if self.r.version == 2:
             reps = self.rows(
                 "SELECT * FROM code_representations WHERE unit_id=? ORDER BY representation_id", (unit["unit_id"],)
@@ -539,6 +542,11 @@ class Browser:
             }
             if self.f.section not in (None, "evidence", "bytes"):
                 reps = [r for r in reps if r["kind"] == kinds.get(self.f.section, self.f.section)]
+            if self.f.section == "bytes":
+                captured = [r for r in reps if r["kind"] in ("machine_code", "bytecode")]
+                reps = captured or reps  # Older adapters attached blob IDs to other representations.
+            total = len(reps)
+            reps = reps[self.f.offset:self.f.offset + self.f.limit]
             observations = []
             for rep in reps:
                 data = self.r.record(rep["record_id"])
@@ -584,6 +592,7 @@ class Browser:
             "Code " + unit["unit_id"],
             payload={"unit": unit, "observations": observations, "links": links, "ranges": ranges},
             state="AVAILABLE" if observations else "NOT SAVED",
+            total=total if self.r.version == 2 else len(observations),
         )
 
     def object_list(self, process=None):

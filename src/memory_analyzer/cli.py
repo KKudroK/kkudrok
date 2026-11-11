@@ -48,7 +48,7 @@ def parser():
     a.add_argument("--pod-manifest", type=Path, action="append", required=True)
     a.add_argument("--pod-core-dir", type=Path, action="append", default=[])
     a.add_argument("--out", type=Path, required=True)
-    a.add_argument("--timeout", type=float, help="Kernel worker timeout in seconds")
+    a.add_argument("--timeout", type=float, help="Per-analyzer worker timeout in seconds")
     a.add_argument("--json", action="store_true")
     a.add_argument("--quiet", action="store_true", help="Suppress progress output")
     s = sub.add_parser("show", help="Explore saved evidence; explicitly save file contents with --save-to")
@@ -109,6 +109,8 @@ def parser():
                     "code",
                     "objects",
                     "goroutines",
+                    "frames",
+                    "types",
                 ),
             )
             command.add_argument("selected_fd", nargs="?", type=str, metavar="FD", help="FD number for the fd section")
