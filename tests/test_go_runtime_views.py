@@ -90,7 +90,7 @@ def test_code_view_respects_existing_pagination_before_loading_records(saved_go,
     unit = query(QueryFilter(saved_go.output_dir, 'code', engine='runtime')).records[0]['unit_id']
     monkeypatch.setattr(ResultReader, 'record', checked)
     result = query(QueryFilter(saved_go.output_dir, 'code', selector=unit, limit=1, offset=1))
-    assert result.total == 4
+    assert result.total == 5
     assert len(result.detail_payload['observations']) == 1
     assert len(reads) == 1
 
@@ -98,3 +98,17 @@ def test_code_view_respects_existing_pagination_before_loading_records(saved_go,
 def test_process_frames_are_saved_observations(saved_go):
     result = query(QueryFilter(saved_go.output_dir, 'process', selector='42', section='frames', engine='runtime'))
     assert result.detail_payload['observations'][0]['data']['frames'][0]['raw_pc'] == '0x4000'
+
+
+def test_code_with_only_missing_bytes_explains_the_gap(inputs, native_reports):  # noqa: F811
+    from go_runtime_analyzer.memory_input.models import MemoryGap
+
+    function = native_reports[2].functions[0]
+    function.fragments = []
+    function.gaps = [MemoryGap(0x4000, 0x4006, 'not_captured')]
+    result = saved_go.__wrapped__(inputs, native_reports)
+    unit = query(QueryFilter(result.output_dir, 'code', engine='runtime')).records[0]['unit_id']
+    view = query(QueryFilter(result.output_dir, 'code', selector=unit, section='bytes'))
+    data = view.detail_payload['observations'][0]['data']
+    assert data['saved_blobs'] == []
+    assert data['gaps'][0]['start'] == '0x4000' and data['gaps'][0]['reason'] == 'not_captured'

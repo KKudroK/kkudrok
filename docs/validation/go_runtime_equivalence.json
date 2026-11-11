@@ -1,0 +1,111 @@
+{
+  "source_revision": "c188341",
+  "target_base": "1790c26",
+  "host": "macOS arm64",
+  "python": "3.12.13",
+  "capstone": "5.0.9",
+  "method": "one run each, native analyze versus native analyze plus SDK projection/spooling, identical limits",
+  "runtime_limits": {
+    "max_views": 1000,
+    "max_depth": 24
+  },
+  "code_limits": {
+    "max_functions": 8,
+    "max_instructions": 256,
+    "max_ir_nodes": 1024,
+    "max_worklist_steps": 2048,
+    "max_expression_nodes": 2048
+  },
+  "cases": {
+    "go1.26.10": {
+      "capture_status": "complete",
+      "analysis_status": "partial",
+      "reports_identical": true,
+      "reports": {
+        "memory-input.json": {
+          "sha256": "b51b8e2bd4ee389dcc91cb53d4cfc40453c92480787cfcf3afff85a3401220d2",
+          "bytes": 60362
+        },
+        "metadata.json": {
+          "sha256": "fc699ffc023fc4b25af644356e3a5adaeb2b39a27b6b4b56939ea577bd2ac74d",
+          "bytes": 2061476
+        },
+        "runtime-state.json": {
+          "sha256": "d22cda0e93ed34fc6e9870382a191c2e1ec76e5ee69aa159da09f8186adfd4c4",
+          "bytes": 11658275
+        },
+        "code-reconstruction.json": {
+          "sha256": "5b29e18e884dc3b376069a1a9c08d6e4ad055495c494c497479fba5e38871fcb",
+          "bytes": 13227585
+        },
+        "artifacts.json": {
+          "sha256": "8f64a01790d5231881e4906130c6d65b27ac93ee171fb849abdab8c6664eeaea",
+          "bytes": 10748
+        }
+      },
+      "source_seconds": 10.593948374968022,
+      "port_with_export_seconds": 12.736841458943672,
+      "source_rss_bytes": 325140480,
+      "port_with_export_rss_bytes": 369590272,
+      "max_batch_bytes": 5674484,
+      "sdk_transfer_bytes": 25616942,
+      "counts": {
+        "metadata_modules": 1,
+        "identified_functions": 7020,
+        "goroutines": 19,
+        "objects": 1000,
+        "code_functions": 7020,
+        "artifacts": 1,
+        "relations": 0,
+        "artifact_evidence": 0,
+        "issues": 70,
+        "omitted_summary_issues": 38
+      }
+    },
+    "go1.27.3": {
+      "capture_status": "complete",
+      "analysis_status": "partial",
+      "reports_identical": true,
+      "reports": {
+        "memory-input.json": {
+          "sha256": "7c1599adcd946f8b5637590b49e3672bf8ebb3bb5e3be8a1e8ae6350ab404289",
+          "bytes": 60375
+        },
+        "metadata.json": {
+          "sha256": "12662956b3be991425269796045cf43b75e67c18994d8c4c63fc4945958a4d2c",
+          "bytes": 2159715
+        },
+        "runtime-state.json": {
+          "sha256": "da3e181ef99951ce0b8618add73b12ee9333d72f10671ba704038a82a0507a0b",
+          "bytes": 11996445
+        },
+        "code-reconstruction.json": {
+          "sha256": "342a00a2044b00caab5b129079ec3b49ffe06790308d5eba53d1c01cf9f1bddd",
+          "bytes": 13774824
+        },
+        "artifacts.json": {
+          "sha256": "2ad0090950fc6882ea17e3a9c9bc9b3dcb51fe309da20ce6c89388e9ed269061",
+          "bytes": 10751
+        }
+      },
+      "source_seconds": 10.880881665972993,
+      "port_with_export_seconds": 13.66948575002607,
+      "source_rss_bytes": 344375296,
+      "port_with_export_rss_bytes": 362889216,
+      "max_batch_bytes": 6641176,
+      "sdk_transfer_bytes": 26841085,
+      "counts": {
+        "metadata_modules": 1,
+        "identified_functions": 7331,
+        "goroutines": 20,
+        "objects": 1000,
+        "code_functions": 7331,
+        "artifacts": 1,
+        "relations": 0,
+        "artifact_evidence": 0,
+        "issues": 78,
+        "omitted_summary_issues": 46
+      }
+    }
+  }
+}

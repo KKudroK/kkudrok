@@ -198,3 +198,29 @@ def test_many_goroutines_keep_worker_batches_bounded():
     batches = list(pack_batches(ResultBatch(tables={'goroutines': [{'goid': str(i)}]})
                                 for i in range(20001)))
     assert [len(b.tables['goroutines']) for b in batches] == [10000, 10000, 1]
+
+
+def test_missing_native_addresses_remain_unknown(native_reports, tmp_path):
+    from memory_analyzer.sdk.integrations.go_runtime.projection import iter_target_batches
+
+    prepared, runtime, code, artifacts = native_reports
+    runtime = replace(runtime, objects=(replace(runtime.objects[0], address=None),),
+                      goroutines=GoroutineReport((GoroutineRecord(),), status='partial'))
+    code.functions[0].module_address = None
+    folder = tmp_path / 'details/runtime/p42_s100'
+    folder.mkdir(parents=True)
+    batches = list(iter_target_batches(process_target(prepared), prepared, runtime, code, artifacts,
+                                       detail_dir=folder))
+    assert not [row for b in batches for row in b.tables.get('runtime_objects', ())]
+    objects = [r.payload for b in batches for r in b.records if r.kind == 'go_object']
+    assert objects[0]['address'] is None
+    goroutines = [row for b in batches for row in b.tables.get('goroutines', ())]
+    assert goroutines[0]['g_address'] is None and goroutines[0]['goid'] == ''
+
+
+def test_single_large_representation_element_is_split_with_its_pointer():
+    from memory_analyzer.sdk.integrations.go_runtime.delivery import components
+
+    parts = list(components({'line_map': [{'origins': ['한글' * 500]}]}, limit=128))
+    assert {pointer for pointer, _, _ in parts} == {'/line_map/0/origins/0'}
+    assert ''.join(value for _, _, value in parts) == '한글' * 500

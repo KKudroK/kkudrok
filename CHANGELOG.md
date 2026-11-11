@@ -1,5 +1,12 @@
 # 변경 사항
 
+## 미배포
+
+- 기본 runtime을 내장 Go 분석기로 교체하고 Capstone 의존성을 함께 설치합니다.
+- 원본 5개 계층 JSON을 보존하며 기존 code, objects, goroutines와 프로세스 스택 조회에 연결합니다.
+- Windows 파일 변경 검사의 ctime 차이와 닫힌 출력 파이프 처리를 수정합니다.
+- Linux, Windows, macOS의 Python 3.11/3.14 CI와 원본 대비 동등성 검증을 추가합니다.
+
 ## 0.1.0
 
 PodDump·KernelDump 입력 검사부터 커널 분석, 결과 저장과 조회까지 제공하는 첫 릴리스입니다. Go 런타임 분석기는 아직 포함하지 않았습니다.

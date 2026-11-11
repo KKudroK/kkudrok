@@ -29,15 +29,15 @@ CLI의 `analyze`는 입력과 결과 경로를 받으면 런타임과 커널 작
 
 ## 런타임 분석기 연결
 
-`AnalyzerRegistry`에 이름과 실행 방법을 등록합니다. `run(context, memory, request)`는 `EngineResult`를 반환합니다. 기본 `RuntimeAdapter`는 현재 `unconnected`만 반환합니다.
+`AnalyzerRegistry`에 이름과 실행 방법을 등록합니다. `run(context, memory, request)`는 `EngineResult`를 반환합니다. 기본 `RuntimeAdapter`는 내장 Go worker를 실행합니다.
 
 1. `context.processes`에서 검증한 Core 입력 ID를 받습니다. PID와 시작 시각을 포함합니다.
 2. `memory.read()`와 `query_ranges()`로 바이트와 확보 범위를 읽습니다. 런타임·버전 판별은 런타임 분석기가 담당합니다.
 3. 별도 프로세스의 Go 연결 모듈은 전달받은 `request.output_dir` 안에 파일을 저장하고 `detail_files`에 등록합니다. 이 위치는 전체 결과의 `details/runtime/`입니다.
 4. 검색용 행은 `summary_records`에 넣습니다. 지원 표는 `sdk/storage/writer.py`의 `TABLES`에 있습니다. 각 행에는 실제 상세 파일과 JSON Pointer를 둡니다.
-5. 실패·미지원·일부 누락은 `status`, `errors`, `warnings`에 구분합니다. `goroutines` 표는 연결 후 실제 엔진 결과로 검증해야 합니다.
+5. 실패·미지원·일부 누락은 `status`, `errors`, `warnings`에 구분합니다. `goroutines` 배치는 등록된 상세 파일과 검증된 대상을 참조합니다.
 
-새 코드·객체·대상별 관측은 `EngineResult.batches`와 `capabilities`로 제출합니다. `ResultBatch`, `EvidenceRecord`, `CapturedBlob`, `Capability`는 SDK에서 공개합니다. 배치 크기, 검색용 표, 코드 형태·줄별 근거와 검증 범위는 [런타임 전달 규약](runtime_contract.md)에 있습니다. 런타임 분석 로직은 아직 연결하지 않았습니다.
+새 코드·객체·대상별 관측은 `EngineResult.batches`와 `capabilities`로 제출합니다. `ResultBatch`, `EvidenceRecord`, `CapturedBlob`, `Capability`는 SDK에서 공개합니다. 배치 크기, 검색용 표, 코드 형태·줄별 근거와 검증 범위는 [런타임 전달 규약](runtime_contract.md)에 있습니다. 기본 Go 분석기는 자체 native 판독기로 한 세션을 분석하고 동일 모델에서 배치를 만듭니다.
 
 기존 주소·큰 ID 열은 문자열을 유지합니다. 새 코드 범위·객체·바이트 주소 열은 부호 없는 64비트 값을 8바이트로 저장합니다. SDK 입력은 정확한 정수이고 새 주소 조회는 16진수 문자열입니다. 원래 상세 JSON의 표현은 보존하므로 큰 정수를 포함하는 전용 자료의 소비자는 정밀도를 지키는 파서를 사용해야 합니다.
 

@@ -85,18 +85,9 @@ core_path       = .../pod/19902_58056.core
 
 `pipeline.analyze()`는 `EngineScheduler.run()`으로 커널과 런타임 작업을 함께 시작합니다. 아래 5~8절은 각 작업의 역할을 나눠 설명한 것이며, 런타임이 끝나야 커널이 시작한다는 순서가 아닙니다. 각 작업은 독립된 메모리 읽기를 사용합니다. 현재 실행 코드는 `sdk/runner/runtime_adapter.py`의 `RuntimeAdapter.run()`입니다.
 
-이 함수가 돌려주는 결과는 다음과 같습니다.
+기본 RuntimeAdapter는 내장 GoAdapter를 worker에서 실행합니다. 각 대상에서 입력, 메타데이터, 런타임 상태, 코드, 아티팩트를 한 번 분석하고 원본 5개 JSON을 저장합니다. reader가 열린 동안 같은 모델을 SDK 배치로 바꿉니다. 결과는 실제 complete/partial/unsupported/failed와 대상별 사유를 포함합니다.
 
-```text
-EngineResult
-  engine_name = runtime
-  status      = unconnected
-  warnings    = runtime_pending_integration
-```
-
-화면의 `Runtime analysis`에는 `NOT CONNECTED`가 표시됩니다. 런타임·버전·객체·고루틴 분석 결과는 만들지 않습니다.
-
-등록한 분석기의 `run(context, memory, request)`가 같은 `EngineResult` 형식으로 결과를 반환하면 이후 저장·조회 흐름을 사용할 수 있습니다. Go 연결 모듈은 설치 패키지의 `kkudrok.analyzers` 등록 항목으로 연결합니다. SDK 시험에서는 `register_process()`를 사용합니다. 임의 폴더에 파일을 복사한 것만으로 자동 검색하는 기능은 없습니다.
+함수와 객체는 기존 검색 테이블에, 고루틴 실행 상태는 goroutines 표에, 부분 복원 상태와 프레임은 상세 근거에 남깁니다. 기본 registry는 내장 엔진을 직접 선택하며 사용자 정의 SDK registry만 명시적 교체를 허용합니다. [통합 동작과 검증](go_runtime_integration.md)을 참고하십시오.
 
 ## 6. 커널 주소 변환을 준비합니다
 

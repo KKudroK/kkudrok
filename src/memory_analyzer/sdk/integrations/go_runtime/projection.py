@@ -33,7 +33,8 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
             "issues": list(runtime.issues), "execution_history": False,
         }, "memory-input.json", "")
         for index, function in enumerate(code.functions):
-            unit = f"{prefix}:function:{function.module_address:x}:{function.key[1]}"
+            module = "?" if function.module_address is None else hex(function.module_address)
+            unit = f"{prefix}:function:{module}:{function.key[1]}"
             source = f"/functions/{index}"
             status = "complete" if function.structured_complete else "partial"
             payload = _plain({"function": function.function, "anchor_status": function.anchor_status,
@@ -46,7 +47,7 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
             yield ResultBatch(records=(record(unit, "go_function", payload, "code-reconstruction.json", source),),
                               tables={"code_units": [{
                                   "unit_id": unit, "target_id": target.target_id, "input_id": target.core_input_id,
-                                  "module_id": hex(function.module_address), "name": function.function["name"],
+                                  "module_id": module, "name": function.function.get("name") or "(unknown)",
                                   "kind": "function", "record_id": unit,
                               }]})
             for ordinal, (start, end) in enumerate(function.function.get("code_ranges", ())):
@@ -104,6 +105,12 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
                         "producer": "go_runtime_analyzer", "producer_version": "c188341",
                         "status": "captured", "record_id": identity,
                     }]})
+            if function.gaps or function.unexplored_instructions or function.unexplored_targets:
+                yield from representation("machine_code", _plain({
+                    "blob_ids": [], "gaps": [vars(gap) for gap in function.gaps],
+                    "unprocessed": {"instructions": function.unexplored_instructions,
+                                    "targets": function.unexplored_targets},
+                }))
 
         goroutine_details = []
         for index, goroutine in enumerate(runtime.goroutines.records):
@@ -142,11 +149,18 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
 
         for index, view in enumerate(runtime.objects):
             identity = f"{prefix}:object:{view.id}"
-            payload = {"id": view.id, "address": hex(view.address), "type_name": view.type_name,
+            payload = {"id": view.id, "address": None if view.address is None else hex(view.address),
+                       "type_name": view.type_name,
                        "status": view.status, "allocation_status": view.allocation_status,
                        "fields": _summary(view.fields), "issues": list(view.issues)}
-            yield ResultBatch(records=(record(identity, "go_object", payload, "runtime-state.json",
-                                              f"/objects/{index}"),), tables={"runtime_objects": [{
+            item = record(identity, "go_object", payload, "runtime-state.json", f"/objects/{index}")
+            if view.address is None:
+                yield ResultBatch(records=(item,), tables={"target_observations": [{
+                    "target_id": target.target_id, "section": "memory", "record_id": identity,
+                    "status": "available",
+                }]})
+                continue
+            yield ResultBatch(records=(item,), tables={"runtime_objects": [{
                 "object_id": identity, "target_id": target.target_id, "input_id": target.core_input_id,
                 "address": view.address, "type_name": view.type_name, "object_kind": "go_value",
                 "status": view.status, "record_id": identity,

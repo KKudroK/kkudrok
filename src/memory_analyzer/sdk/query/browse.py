@@ -551,7 +551,7 @@ class Browser:
             for rep in reps:
                 data = self.r.record(rep["record_id"])
                 if self.f.section == "bytes":
-                    if not isinstance(data, dict) or not data.get("blob_ids"):
+                    if not isinstance(data, dict) or "blob_ids" not in data:
                         continue
                     data = {
                         "saved_blobs": [self.r.blob(b) for b in data["blob_ids"]],

@@ -17,7 +17,7 @@ SDK는 다른 Python 코드에서 호출할 수 있는 공통 기능 묶음입�
 | 필수 입력 | KernelDump schema 2의 LiME·범위 원장·manifest·해당 ISF와 PodDump schema 2의 manifest·Core |
 | 입력 대상 | Linux x86-64. PID·시작 시각·노드·부팅 정보를 보관. 커널 대상 연결은 Pod·컨테이너 일치도 확인 |
 | 커널 | 관계, 네트워크, 파일 목록·복구 계획, 터미널, printk, 비런타임 프로세스 검사 연결 |
-| 런타임 | 공통 입력 규약만 참고. 기본 분석기는 `unconnected`. 런타임 종류·버전·객체·고루틴의 실제 판별과 해석 없음 |
+| 런타임 | 내장 Go 분석기로 Linux x86-64 PodDump를 해석. 정확한 지원 프로필과 검증은 go_runtime_integration.md 참고 |
 | 공통 읽기 | Core 가상주소, LiME 물리주소, 커널 가상주소, 명시한 사용자 페이지 표를 이용한 읽기 |
 | 저장 | 한 실행당 SQLite DB 한 개와 원문·복구 파일. 입력 해시와 엔진별 상태 포함 |
 | 조회 | 필터·페이지 나누기·원문 위치·FD 내용·스레드·로그·기존 커널 트리. 원본 재분석 없음 |
@@ -202,7 +202,7 @@ CLI 안내는 영어로 표시하며 색은 `auto/always/never`와 `NO_COLOR`로
 | `sdk/runner/process_control.py` | 시간 제한·취소·비정상 종료를 확인하고 분석 작업과 하위 작업을 정리합니다. |
 | `sdk/runner/windows_job.py` | Windows Job Object로 분석 작업과 자식 프로세스의 수명을 함께 관리합니다. |
 | `sdk/runner/registry.py` | 분석기 이름과 실행 방법을 등록·조회합니다. 중복·미등록 이름을 거부합니다. |
-| `sdk/runner/runtime_adapter.py` | 통합 대기 상태만 반환합니다. 런타임 식별·Go/CPython/Native 의미 분석을 실행하지 않습니다. |
+| `sdk/runner/runtime_adapter.py` | 기존 ProcessAdapter로 내장 GoAdapter를 실행합니다. 대상별 원본 계층 JSON과 SDK 배치를 저장합니다. |
 | `sdk/storage/__init__.py` | 저장 기능과 SQL 자원의 묶음을 정의합니다. |
 | `sdk/storage/indexer.py` | 실제 schema 7 FD 참조와 관측값을 검색 행으로 변환합니다. Core CPU 기록, 네트워크, 파일 JSONL, printk 색인을 구성합니다. |
 | `sdk/storage/schema.sql` | 검색·실행·입력·오류·원문·추가 읽기를 위한 13개 표와 검색 색인을 정의합니다. |

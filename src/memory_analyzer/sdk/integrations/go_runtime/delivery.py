@@ -25,7 +25,7 @@ def components(value, pointer="", limit=RECORD_TARGET):
         for key, child in value.items():
             escaped = str(key).replace("~", "~0").replace("/", "~1")
             yield from components(child, pointer + "/" + escaped, limit)
-    elif isinstance(value, (str, list, tuple)) and len(value) > 1:
+    elif isinstance(value, (str, list, tuple)) and value:
         pending = [(0, value)]
         while pending:
             offset, part = pending.pop()
@@ -34,8 +34,10 @@ def components(value, pointer="", limit=RECORD_TARGET):
             elif len(part) > 1:
                 middle = len(part) // 2
                 pending.extend(((offset + middle, part[middle:]), (offset, part[:middle])))
-            else:
+            elif isinstance(part, (list, tuple)):
                 yield from components(part[0], pointer + "/" + str(offset), limit)
+            else:
+                raise SDKError("record_size_limit", "A character exceeds the result record limit")
     else:
         raise SDKError("record_size_limit", "A Go observation cannot fit the result record limit")
 

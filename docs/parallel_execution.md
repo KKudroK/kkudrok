@@ -1,12 +1,12 @@
 # 커널·Go 런타임의 병렬 실행
 
-입력을 검사한 뒤 커널과 런타임 작업을 함께 시작합니다. 현재 Go 분석 코드는 병합하지 않았습니다. 등록된 런타임 모듈이 없으면 `NOT CONNECTED`를 표시하고 커널 분석을 계속합니다. 기존 analyze 명령과 저장 결과 조회 방법은 같습니다.
+입력을 검사한 뒤 커널과 런타임 작업을 함께 시작합니다. 기본 runtime은 제품에 포함된 Go 분석기입니다. 기존 analyze 명령과 저장 결과 조회 방법은 같습니다.
 
 ## 실행 순서
 
 1. CLI가 입력 경로를 `AnalysisRequest`로 묶습니다.
 2. `build_target_context()`가 Core·LiME·수집 기록·ISF를 검사하고 대상 ID를 확정합니다. Core 구간과 CPU 기록을 저장합니다.
-3. `EngineScheduler.run()`이 두 작업을 함께 시작합니다. 커널은 주소 변환을 준비한 뒤 기존 `kernel_worker`를 실행합니다. 설치된 Go 연결 모듈은 `engine_worker`에서 실행합니다.
+3. `EngineScheduler.run()`이 두 작업을 함께 시작합니다. 커널은 주소 변환을 준비한 뒤 기존 `kernel_worker`를 실행합니다. 내장 Go 분석기는 `engine_worker`에서 실행합니다.
 4. Go 모듈은 Core만 필요한 분석을 바로 진행할 수 있습니다. LiME 가상주소 읽기를 요청하면 커널 주소 변환 준비가 끝날 때까지 해당 요청만 기다립니다. 커널의 파일·소켓·터미널 분석 전체를 기다리지 않습니다.
 5. 작업이 끝나면 실행 관리부가 결과를 검사해 DB에 저장합니다. 다른 분석기는 그동안 계속 실행합니다.
 6. 양쪽 결과를 저장한 뒤, 등록한 모듈에 `link_results()`가 있으면 결과 연결을 수행합니다. 연결 기능이 없으면 건너뜁니다.
@@ -20,18 +20,13 @@
 
 공유하는 준비 결과는 주소 변환 설정입니다. `prepare_kernel()`이 모든 프로세스의 동일성이나 사용자 페이지 표를 대신 확인하는 것은 아닙니다. `user_virtual_via_kernel` 읽기는 확인한 페이지 표 시작 주소가 필요합니다. PID만으로 Core와 LiME의 자료를 섞지 않습니다. 수집 시각과 입력 ID는 그대로 남깁니다.
 
-동시에 실행할 분석 작업은 최대 두 개입니다. 작업 감시에는 Python 스레드를 사용하며, 실제 커널·설치된 Go 분석은 각각 별도 프로세스에서 수행합니다. 모듈 내부에서 추가 작업을 만드는 경우에는 모듈 자체의 CPU·메모리 사용량도 별도로 조절해야 합니다.
+동시에 실행할 분석 작업은 최대 두 개입니다. 작업 감시에는 Python 스레드를 사용하며, 실제 커널과 Go 분석은 각각 별도 프로세스에서 수행합니다. 모듈 내부에서 추가 작업을 만드는 경우에는 모듈 자체의 CPU·메모리 사용량도 별도로 조절해야 합니다.
 
 ## Go 모듈 연결
 
 Go 모듈은 런타임·버전을 판별하고 고루틴, 힙, 객체, 코드, 호출 등의 해석을 담당합니다. 제품의 SDK는 입력 검사·메모리 읽기·실행·저장·조회를 담당합니다. Go 저장소의 `memory_input`에는 확보한 바이트 조각과 빠진 범위를 나누는 형식이 있습니다. 연결 모듈에서도 이 구분을 유지해야 합니다.
 
-연결 모듈 패키지에 다음 항목을 등록합니다. 이름은 예시이며 현재 설치된 분석기를 뜻하지 않습니다.
-
-```toml
-[project.entry-points."kkudrok.analyzers"]
-runtime = "kkudrok_go_bridge:GoAdapter"
-```
+기본 factory는 `memory_analyzer.sdk.integrations.go_runtime.adapter:GoAdapter`입니다. 외부 entry point를 자동 탐색하지 않습니다.
 
 `GoAdapter()`는 인자 없이 생성할 수 있어야 하며 아래 형태를 제공합니다.
 
@@ -52,7 +47,7 @@ class GoAdapter:
         ...
 ```
 
-모듈을 설치하면 다음 기본 `analyze`부터 런타임 작업에 연결됩니다. 런타임 모듈이 두 개 등록되면 임의로 하나를 고르지 않고 오류를 반환합니다. 개발 중에는 `registry.register_process("runtime", "패키지:GoAdapter")`로 같은 실행 경로를 시험할 수 있습니다. 기존 `register(adapter)`는 SDK 내 직접 호출과 시험용 연결로 유지하며, 별도 프로세스 격리가 필요한 실제 모듈에는 `register_process`를 사용합니다.
+SDK에서 별도 registry를 명시하면 `registry.register_process("runtime", "패키지:GoAdapter")`로 사용자 정의 분석기를 연결할 수 있습니다. 기본 설치에는 별도 등록 과정이 없습니다.
 
 런타임 작업에 전달하는 `request.output_dir`는 전체 결과 폴더의 `details/runtime/`입니다. 자체 파일은 이 폴더 안에 저장하고 완성된 파일만 `detail_files`로 반환합니다. 커널 파일이나 공통 DB를 직접 수정하지 않습니다. `context`의 대상 ID는 공통 실행과 같습니다.
 
