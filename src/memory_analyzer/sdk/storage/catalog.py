@@ -210,4 +210,7 @@ def build_catalog(writer):
             "INSERT OR IGNORE INTO capabilities(engine,feature,target_id,status) VALUES(?,?,?,?)",
             (row[1], row[0], "", "available"),
         )
+    from .cri import build_cri_catalog
+
+    build_cri_catalog(writer)
     conn.execute("INSERT INTO storage_state VALUES('catalog_complete','1')")

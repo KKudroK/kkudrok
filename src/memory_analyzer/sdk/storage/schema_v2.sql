@@ -30,6 +30,24 @@ CREATE TABLE target_observations (
  PRIMARY KEY(target_id,section,engine,record_id)
 );
 CREATE TABLE storage_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+-- Optional CRI index v1; absence in older v2 bundles means unavailable, not zero.
+CREATE TABLE cri_observations (
+ observation_id TEXT PRIMARY KEY, method TEXT NOT NULL, message_type TEXT NOT NULL,
+ decode_status TEXT NOT NULL, mapping_status TEXT NOT NULL,
+ record_id TEXT NOT NULL REFERENCES record_refs(record_id),
+ detail_file TEXT NOT NULL, json_pointer TEXT NOT NULL
+);
+CREATE TABLE cri_pod_links (
+ observation_id TEXT NOT NULL REFERENCES cri_observations(observation_id),
+ pod_uid TEXT NOT NULL, status TEXT NOT NULL,
+ PRIMARY KEY(observation_id,pod_uid)
+);
+CREATE INDEX idx_cri_pod ON cri_pod_links(pod_uid,status,observation_id);
+CREATE TABLE cri_pod_metadata (
+ observation_id TEXT NOT NULL REFERENCES cri_observations(observation_id),
+ pod_uid TEXT NOT NULL, pod_name TEXT, pod_namespace TEXT
+);
+CREATE INDEX idx_cri_metadata_pod ON cri_pod_metadata(pod_uid);
 CREATE TABLE resources (
  resource_id TEXT PRIMARY KEY, engine TEXT NOT NULL, kind TEXT, label TEXT,
  file_address TEXT, inode_address TEXT, sock_address TEXT,
