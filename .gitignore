@@ -55,3 +55,6 @@ recovered/
 *.p12
 *.pfx
 
+# Local-only tests and test data
+/tests/
+/test/

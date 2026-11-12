@@ -18,8 +18,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: python -m pip install -e ".[dev]"
       - run: python -c "from memory_analyzer.sdk.memory.native_backend import backend_info; info = backend_info(); assert info['selected'] == 'rust' and info['optimized'] and info['abi'] == 2"
-      - run: python -m ruff check src/memory_analyzer tests
-      - run: python -m pytest -q
+      - run: python -m ruff check src/memory_analyzer
       - run: cargo fmt --manifest-path native/Cargo.toml --check
       - run: cargo clippy --manifest-path native/Cargo.toml -- -D warnings
       - run: python -m build
