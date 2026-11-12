@@ -86,7 +86,7 @@ def verified_model(ctx, code, decision):
     # Known body length must fit one admitted range. ftab upperbound includes
     # padding and is deliberately not used as symbol-body length.
     if not any(start<=entry and end<=stop for start,stop in code.function['code_ranges']):return reject('complete_body_outside_admitted_range')
-    ctx.engine_budget.take('model_bytes',record['length'])
+    ctx.engine_for(code).take('model_bytes',record['length'])
     chunks=[];cursor=entry
     for fragment in code.fragments:
         if fragment.address+len(fragment.data)<=cursor:continue
@@ -106,14 +106,24 @@ def call_models(ctx, functions, decision):
     from .ir import _call_targets
     verified={};proofs={}
     for code in functions:
-        proof=verified_model(ctx,code,decision)
+        try:
+            proof=verified_model(ctx,code,decision)
+        except AdvancedLimit as exc:
+            code.issues.append(str(exc))
+            if ctx.budget.global_exhausted:raise
+            continue
         if proof is not None:verified[code.key]=proof
     models={}
     for code in functions:
         for pc,target in _call_targets(code).items():
             proof=verified.get(target['identity'])
             if proof is not None:
-                ctx.engine_budget.take('summary_nodes')
+                try:
+                    ctx.engine_for(code).take('summary_nodes')
+                except AdvancedLimit as exc:
+                    code.issues.append(str(exc))
+                    if ctx.budget.global_exhausted:raise
+                    break
                 models.setdefault(code.key,{})[pc]=MemoryModel(proof['kind'],proof,ctx._session_token)
                 proofs[(code.key,pc)]=proof
     return models,proofs

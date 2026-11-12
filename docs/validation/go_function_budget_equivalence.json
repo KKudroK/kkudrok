@@ -1,0 +1,335 @@
+{
+  "source_revision": "f0e12638a0f973f18b1484ddc105c4bef4085e20",
+  "scope": "Function-budget port; exact five-report parity at bounded budgets, not default-budget performance or Windows execution.",
+  "limits": {
+    "runtime": {
+      "max_views": 1000,
+      "max_depth": 24
+    },
+    "code": {
+      "max_functions": 8,
+      "max_instructions": 256,
+      "max_ir_nodes": 1024,
+      "max_worklist_steps": 2048,
+      "max_expression_nodes": 2048
+    }
+  },
+  "captures": "Runtime-Analyzer-Integrate/tests/integration/network-poddump-20261112-113812/recollected",
+  "upstream": {
+    "go1.26.10": {
+      "status": "partial",
+      "seconds": 13.36594070799947,
+      "reports": {
+        "code-reconstruction.json": "e6a6e8e932c6864fa82bb6d1cc8448c0d4fc49267cd57f000c6e8707e91196d3",
+        "metadata.json": "8b33d9c703813bd0429da56041518ada1ae52a9a992718d07d686919a5860496",
+        "memory-input.json": "6a6124648143cdc4b79773c50d88dd7d8814227e1b6fbb580d528a34309f8d69",
+        "runtime-state.json": "7e211cf66bbe1d5c2d8500f7c175c0fcc70d03c3db3ade64886cea6c64ccec28",
+        "artifacts.json": "ddd99a6bee35d5da1807587a030acda813afa4ce0200d8b2057ccde338939b3b"
+      },
+      "inputs": {
+        "480836_71306186.core": "57bf56005ab62ad4e7e7bb008b52b6d0cac7aafb094ff143a0e80098ad0cf525",
+        "manifest.json": "4383d03889db46dbbb78796d26700301b6b2d150c70c4e47d730c3faee1e69fa"
+      },
+      "functions": 6379,
+      "decoded": 8,
+      "pseudocode": 8,
+      "budget": {
+        "scope": "aggregate",
+        "limits": {
+          "max_read_bytes": 268435456,
+          "max_functions": 8,
+          "max_instructions": 256,
+          "max_blocks": 200000,
+          "max_edges": 400000,
+          "max_calls": 200000,
+          "max_ir_nodes": 1024,
+          "max_worklist_steps": 2048,
+          "max_block_updates": 64,
+          "max_value_candidates": 8,
+          "max_summary_updates": 4,
+          "max_type_depth": 32,
+          "max_type_nodes": 4096,
+          "max_model_bytes": 4096,
+          "max_summary_expr_nodes": 4096,
+          "max_expression_nodes": 2048,
+          "max_total_work": 20000000
+        },
+        "read_bytes": 7456,
+        "functions": 8,
+        "instructions": 659,
+        "blocks": 171,
+        "edges": 288,
+        "calls": 72,
+        "ir_nodes": 28329,
+        "worklist_steps": 17,
+        "expression_nodes": 18430,
+        "total_work": 47966,
+        "issues": [
+          "instructions budget exhausted",
+          "functions budget exhausted",
+          "ir_nodes budget exhausted",
+          "expression_nodes budget exhausted"
+        ],
+        "shared": {
+          "read_bytes": 7456,
+          "functions": 8,
+          "instructions": 0,
+          "blocks": 0,
+          "edges": 0,
+          "calls": 0,
+          "ir_nodes": 1024,
+          "worklist_steps": 0,
+          "expression_nodes": 2048
+        },
+        "shared_issues": [
+          "functions budget exhausted",
+          "ir_nodes budget exhausted",
+          "expression_nodes budget exhausted"
+        ],
+        "global_limits": [
+          "max_read_bytes",
+          "max_functions",
+          "max_total_work"
+        ]
+      }
+    },
+    "go1.27.3": {
+      "status": "partial",
+      "seconds": 14.411797042001126,
+      "reports": {
+        "code-reconstruction.json": "163874032df2e88d40f176399d26b03bbe1b79f2a3259b38d8f82afce8fe5ea0",
+        "metadata.json": "0eab05e9747a33fcf6cda546f73fb51c619d738df9e488959317022fb3e80c3a",
+        "memory-input.json": "5701620b810f72e8f5f2bac11a2d5046eedffe2adca87ca4cc838cfd9960ee6d",
+        "runtime-state.json": "e173e1f6c51a961e0d9ba58f9b8ac477119e69ed8414b57b12a5340f06b9ad63",
+        "artifacts.json": "8e3cf062e61de194829e291ebb16b164e8fb3a764d3c500285091705c0154ccd"
+      },
+      "inputs": {
+        "481307_71310549.core": "f10415579469e4eb3094102a989d635ff23beabe54a4a92cb58340613a307a8b",
+        "manifest.json": "4aaadd070cabf83a7a8426f04814868e39cac71fab3d342f02fae44b5608005b"
+      },
+      "functions": 6660,
+      "decoded": 8,
+      "pseudocode": 8,
+      "budget": {
+        "scope": "aggregate",
+        "limits": {
+          "max_read_bytes": 268435456,
+          "max_functions": 8,
+          "max_instructions": 256,
+          "max_blocks": 200000,
+          "max_edges": 400000,
+          "max_calls": 200000,
+          "max_ir_nodes": 1024,
+          "max_worklist_steps": 2048,
+          "max_block_updates": 64,
+          "max_value_candidates": 8,
+          "max_summary_updates": 4,
+          "max_type_depth": 32,
+          "max_type_nodes": 4096,
+          "max_model_bytes": 4096,
+          "max_summary_expr_nodes": 4096,
+          "max_expression_nodes": 2048,
+          "max_total_work": 20000000
+        },
+        "read_bytes": 7456,
+        "functions": 8,
+        "instructions": 658,
+        "blocks": 171,
+        "edges": 288,
+        "calls": 72,
+        "ir_nodes": 29172,
+        "worklist_steps": 17,
+        "expression_nodes": 18430,
+        "total_work": 48808,
+        "issues": [
+          "instructions budget exhausted",
+          "functions budget exhausted",
+          "ir_nodes budget exhausted",
+          "expression_nodes budget exhausted"
+        ],
+        "shared": {
+          "read_bytes": 7456,
+          "functions": 8,
+          "instructions": 0,
+          "blocks": 0,
+          "edges": 0,
+          "calls": 0,
+          "ir_nodes": 1024,
+          "worklist_steps": 0,
+          "expression_nodes": 2048
+        },
+        "shared_issues": [
+          "functions budget exhausted",
+          "ir_nodes budget exhausted",
+          "expression_nodes budget exhausted"
+        ],
+        "global_limits": [
+          "max_read_bytes",
+          "max_functions",
+          "max_total_work"
+        ]
+      }
+    }
+  },
+  "bundled": {
+    "go1.26.10": {
+      "status": "partial",
+      "seconds": 13.606395750000956,
+      "reports": {
+        "code-reconstruction.json": "e6a6e8e932c6864fa82bb6d1cc8448c0d4fc49267cd57f000c6e8707e91196d3",
+        "metadata.json": "8b33d9c703813bd0429da56041518ada1ae52a9a992718d07d686919a5860496",
+        "memory-input.json": "6a6124648143cdc4b79773c50d88dd7d8814227e1b6fbb580d528a34309f8d69",
+        "runtime-state.json": "7e211cf66bbe1d5c2d8500f7c175c0fcc70d03c3db3ade64886cea6c64ccec28",
+        "artifacts.json": "ddd99a6bee35d5da1807587a030acda813afa4ce0200d8b2057ccde338939b3b"
+      },
+      "inputs": {
+        "480836_71306186.core": "57bf56005ab62ad4e7e7bb008b52b6d0cac7aafb094ff143a0e80098ad0cf525",
+        "manifest.json": "4383d03889db46dbbb78796d26700301b6b2d150c70c4e47d730c3faee1e69fa"
+      },
+      "functions": 6379,
+      "decoded": 8,
+      "pseudocode": 8,
+      "budget": {
+        "scope": "aggregate",
+        "limits": {
+          "max_read_bytes": 268435456,
+          "max_functions": 8,
+          "max_instructions": 256,
+          "max_blocks": 200000,
+          "max_edges": 400000,
+          "max_calls": 200000,
+          "max_ir_nodes": 1024,
+          "max_worklist_steps": 2048,
+          "max_block_updates": 64,
+          "max_value_candidates": 8,
+          "max_summary_updates": 4,
+          "max_type_depth": 32,
+          "max_type_nodes": 4096,
+          "max_model_bytes": 4096,
+          "max_summary_expr_nodes": 4096,
+          "max_expression_nodes": 2048,
+          "max_total_work": 20000000
+        },
+        "read_bytes": 7456,
+        "functions": 8,
+        "instructions": 659,
+        "blocks": 171,
+        "edges": 288,
+        "calls": 72,
+        "ir_nodes": 28329,
+        "worklist_steps": 17,
+        "expression_nodes": 18430,
+        "total_work": 47966,
+        "issues": [
+          "instructions budget exhausted",
+          "functions budget exhausted",
+          "ir_nodes budget exhausted",
+          "expression_nodes budget exhausted"
+        ],
+        "shared": {
+          "read_bytes": 7456,
+          "functions": 8,
+          "instructions": 0,
+          "blocks": 0,
+          "edges": 0,
+          "calls": 0,
+          "ir_nodes": 1024,
+          "worklist_steps": 0,
+          "expression_nodes": 2048
+        },
+        "shared_issues": [
+          "functions budget exhausted",
+          "ir_nodes budget exhausted",
+          "expression_nodes budget exhausted"
+        ],
+        "global_limits": [
+          "max_read_bytes",
+          "max_functions",
+          "max_total_work"
+        ]
+      }
+    },
+    "go1.27.3": {
+      "status": "partial",
+      "seconds": 15.05991937500039,
+      "reports": {
+        "code-reconstruction.json": "163874032df2e88d40f176399d26b03bbe1b79f2a3259b38d8f82afce8fe5ea0",
+        "metadata.json": "0eab05e9747a33fcf6cda546f73fb51c619d738df9e488959317022fb3e80c3a",
+        "memory-input.json": "5701620b810f72e8f5f2bac11a2d5046eedffe2adca87ca4cc838cfd9960ee6d",
+        "runtime-state.json": "e173e1f6c51a961e0d9ba58f9b8ac477119e69ed8414b57b12a5340f06b9ad63",
+        "artifacts.json": "8e3cf062e61de194829e291ebb16b164e8fb3a764d3c500285091705c0154ccd"
+      },
+      "inputs": {
+        "481307_71310549.core": "f10415579469e4eb3094102a989d635ff23beabe54a4a92cb58340613a307a8b",
+        "manifest.json": "4aaadd070cabf83a7a8426f04814868e39cac71fab3d342f02fae44b5608005b"
+      },
+      "functions": 6660,
+      "decoded": 8,
+      "pseudocode": 8,
+      "budget": {
+        "scope": "aggregate",
+        "limits": {
+          "max_read_bytes": 268435456,
+          "max_functions": 8,
+          "max_instructions": 256,
+          "max_blocks": 200000,
+          "max_edges": 400000,
+          "max_calls": 200000,
+          "max_ir_nodes": 1024,
+          "max_worklist_steps": 2048,
+          "max_block_updates": 64,
+          "max_value_candidates": 8,
+          "max_summary_updates": 4,
+          "max_type_depth": 32,
+          "max_type_nodes": 4096,
+          "max_model_bytes": 4096,
+          "max_summary_expr_nodes": 4096,
+          "max_expression_nodes": 2048,
+          "max_total_work": 20000000
+        },
+        "read_bytes": 7456,
+        "functions": 8,
+        "instructions": 658,
+        "blocks": 171,
+        "edges": 288,
+        "calls": 72,
+        "ir_nodes": 29172,
+        "worklist_steps": 17,
+        "expression_nodes": 18430,
+        "total_work": 48808,
+        "issues": [
+          "instructions budget exhausted",
+          "functions budget exhausted",
+          "ir_nodes budget exhausted",
+          "expression_nodes budget exhausted"
+        ],
+        "shared": {
+          "read_bytes": 7456,
+          "functions": 8,
+          "instructions": 0,
+          "blocks": 0,
+          "edges": 0,
+          "calls": 0,
+          "ir_nodes": 1024,
+          "worklist_steps": 0,
+          "expression_nodes": 2048
+        },
+        "shared_issues": [
+          "functions budget exhausted",
+          "ir_nodes budget exhausted",
+          "expression_nodes budget exhausted"
+        ],
+        "global_limits": [
+          "max_read_bytes",
+          "max_functions",
+          "max_total_work"
+        ]
+      }
+    }
+  },
+  "report_hashes_equal": true,
+  "input_hashes_unchanged": true,
+  "synthetic_oracle": "tests/go_runtime/oracles/integration/digests.json",
+  "synthetic_cases": 4,
+  "synthetic_reports": 20
+}

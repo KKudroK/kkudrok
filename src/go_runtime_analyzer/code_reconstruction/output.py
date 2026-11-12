@@ -110,13 +110,13 @@ def _ir(ir, expressions):
         source_status=ir.source_status,call_targets=ir.call_targets)
 
 
-def _function(code, expressions):
+def _function(code, expressions, budget):
     # Explicit boundary: metadata, context ownership and private caches never escape.
     row={name:getattr(code,name) for name in ('module_address','function','code_evidence',
         'anchor_status','structured_complete','processing_complete','issues','unexplored_instructions',
         'unexplored_targets','unreachable_instructions','cfg_closed','budget_events',
         'runtime_observations','indirect_targets','source_map','failures')}
-    row.update(id=function_id(code.key),identity=code.key,
+    row.update(id=function_id(code.key),identity=code.key,budget=budget.function_report(code.key),
         instructions=[dict(i.to_dict(),id=f'ins_{i.address:x}') for i in code.instructions],
         blocks=[dict(b.to_dict(),id=f'block_{b.start:x}') for b in code.blocks],
         edges=[dict(e.to_dict(),index=j) for j,e in enumerate(code.edges)],
@@ -137,7 +137,7 @@ def _function(code, expressions):
 
 def code_report_dict(report):
     expressions = _Expressions()
-    functions = [_function(code,expressions) for code in report.functions]
+    functions = [_function(code,expressions,report.budget) for code in report.functions]
     calls = report.call_analysis
     call_analysis = None if calls is None else dict(
         identities=[dict(identity=key,function_id=function_id(key)) for key in calls.identities],
@@ -156,7 +156,7 @@ def code_report_dict(report):
                 call_pc=call.address,callee_id=function_id(target) if target in known else None,
                 target=call.target,status=call.status,reason=call.reason,kind=call.kind))
     return _plain(dict(go_version=report.go_version,status=report.status,input_status=report.input_status,
-        functions=functions,budget=asdict(report.budget),evidence=report.evidence,
+        functions=functions,budget=report.budget.to_dict(),evidence=report.evidence,
         call_analysis=call_analysis,call_graph=graph,
         observations=None if report.observations is None else report.observations.to_dict(),
         expressions=expressions.nodes,stages=report.stages,issues=report.issues,failures=report.failures,

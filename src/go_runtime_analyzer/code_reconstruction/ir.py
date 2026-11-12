@@ -11,7 +11,7 @@ def _owned(ctx, code):
 def lift_function(ctx, code):
     _owned(ctx, code)
     if code.ir is None:
-        code.ir = _lift(code, evidence=ctx.evidence, budget=ctx.engine_budget)
+        code.ir = _lift(code, evidence=ctx.evidence, budget=ctx.engine_for(code))
     return code
 
 

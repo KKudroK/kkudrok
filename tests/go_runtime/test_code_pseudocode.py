@@ -281,7 +281,8 @@ class RevisionAndTerminalTests(PresentationFixture):
         cr,ctx,codes=self.fixture()
         for code in codes:cr.lift_function(ctx,code);cr.solve_function(ctx,code)
         retained=codes[0].dataflow
-        ctx.budget.consume('worklist_steps',ctx.budget.remaining('worklist_steps'))
+        local=ctx.budget.for_function(codes[0].key)
+        local.consume('worklist_steps',local.remaining('worklist_steps'))
         cr.analyze_calls(ctx,codes)
         self.assertGreater(ctx.call_analysis.revision,retained.revision)
         self.assertFalse(ctx.call_analysis.converged)

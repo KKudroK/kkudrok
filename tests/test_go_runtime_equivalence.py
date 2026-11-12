@@ -1,4 +1,4 @@
-"""Five-layer semantic digests captured from upstream c188341 before porting."""
+"""Five-layer semantic digests independently captured from upstream f0e1263."""
 
 import hashlib
 import json
@@ -38,5 +38,5 @@ def test_five_reports_match_upstream_complete_and_partial_capture(tmp_path, vers
     output = tmp_path / 'result'
     analyze(core, manifest, output, hash_core=True)
     oracle = json.loads((Path(__file__).parent / 'go_runtime/oracles/integration/digests.json').read_text())
-    assert oracle['source_revision'] == 'c188341'
+    assert oracle['source_revision'] == 'f0e1263'
     assert report_digests(output) == oracle['cases'][f'{version}:{partial}']

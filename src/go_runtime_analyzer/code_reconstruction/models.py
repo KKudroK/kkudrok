@@ -1,4 +1,4 @@
-"""Input-local code evidence and one cumulative code reconstruction budget."""
+"""Input-local evidence, function budgets and aggregate resource accounting."""
 from dataclasses import asdict, dataclass, field, fields
 
 from go_runtime_analyzer.memory_input.models import PreparedInput
@@ -23,6 +23,7 @@ class CodeLimits:
     max_model_bytes: int = 4096
     max_summary_expr_nodes: int = 4096
     max_expression_nodes: int = 1_000_000
+    max_total_work: int = 20_000_000
 
     def __post_init__(self):
         for item in fields(self):
@@ -33,14 +34,15 @@ class CodeLimits:
 
 _BUDGET_KINDS = ('read_bytes', 'functions', 'instructions', 'blocks', 'edges', 'calls',
                  'ir_nodes', 'worklist_steps', 'expression_nodes')
+_GLOBAL_KINDS = ('read_bytes', 'functions')
 
 
 @dataclass
 class CodeBudget:
-    """Charge before work; a refused charge preserves every usage counter.
+    """Function-local limits, separate shared indexes, and one total-work cap.
 
-    Updates per block/summary and candidates per value are local bounds on
-    limits, rather than cumulative counters. All other work shares this budget.
+    Public counters are totals. Function views persist across analysis revisions;
+    read bytes and admitted function count always use the global limits.
     """
     limits: CodeLimits = field(default_factory=CodeLimits)
     read_bytes: int = field(default=0, init=False)
@@ -53,26 +55,103 @@ class CodeBudget:
     worklist_steps: int = field(default=0, init=False)
     expression_nodes: int = field(default=0, init=False)
     issues: list[str] = field(default_factory=list, init=False)
+    total_work: int = field(default=0, init=False)
+    _shared: dict = field(default_factory=dict, init=False, repr=False)
+    _functions: dict = field(default_factory=dict, init=False, repr=False)
 
     @property
     def exhausted(self):
         return bool(self.issues)
 
+    @property
+    def global_exhausted(self):
+        return 'total_work budget exhausted' in self.issues
+
+    @property
+    def last_failure(self):
+        return dict(self._shared['last_failure'])
+
+    def for_function(self, key):
+        return FunctionBudget(self, tuple(key))
+
     def remaining(self, kind):
+        return self._remaining(kind, self._shared)
+
+    def _remaining(self, kind, usage):
         if kind not in _BUDGET_KINDS:
             raise ValueError(f'unknown code budget: {kind}')
-        return getattr(self.limits, 'max_'+kind) - getattr(self, kind)
+        if kind in _GLOBAL_KINDS:
+            return max(0, getattr(self.limits, 'max_'+kind) - getattr(self, kind))
+        return max(0, min(getattr(self.limits, 'max_'+kind) - usage.get(kind, 0),
+                          self.limits.max_total_work - self.total_work))
 
     def consume(self, kind, amount):
+        return self._consume(kind, amount, self._shared)
+
+    def _consume(self, kind, amount, usage):
         if type(amount) is not int or not 0 <= amount < 1 << 64:
             raise ValueError('budget charge must be a non-negative 64-bit integer')
-        if amount > self.remaining(kind):
-            reason = f'{kind} budget exhausted'
+        remaining = self._remaining(kind, usage)
+        if amount > remaining:
+            global_stop = kind not in _GLOBAL_KINDS and amount > self.limits.max_total_work - self.total_work
+            reason = 'total_work budget exhausted' if global_stop else f'{kind} budget exhausted'
+            scope = 'global' if global_stop or kind in _GLOBAL_KINDS else 'shared' if usage is self._shared else 'function'
+            usage['last_failure'] = dict(reason=reason, scope=scope,
+                used=self.total_work if global_stop else getattr(self, kind) if kind in _GLOBAL_KINDS else usage.get(kind, 0),
+                limit=self.limits.max_total_work if global_stop else getattr(self.limits, 'max_'+kind))
+            local_issues = usage.setdefault('issues', [])
+            if reason not in local_issues:
+                local_issues.append(reason)
             if reason not in self.issues:
                 self.issues.append(reason)
             return False
         setattr(self, kind, getattr(self, kind)+amount)
+        usage[kind] = usage.get(kind, 0)+amount
+        if kind not in _GLOBAL_KINDS:
+            self.total_work += amount
         return True
+
+    def function_report(self, key):
+        usage = self._functions.get(tuple(key), {})
+        return dict(scope='function',
+                    used={kind: usage.get(kind, 0) for kind in _BUDGET_KINDS if kind not in _GLOBAL_KINDS},
+                    issues=list(usage.get('issues', ())))
+
+    def to_dict(self):
+        return dict(scope='aggregate', limits=asdict(self.limits),
+                    **{kind: getattr(self, kind) for kind in _BUDGET_KINDS},
+                    total_work=self.total_work, issues=list(self.issues),
+                    shared={kind: self._shared.get(kind, 0) for kind in _BUDGET_KINDS},
+                    shared_issues=list(self._shared.get('issues', ())),
+                    global_limits=['max_read_bytes', 'max_functions', 'max_total_work'])
+
+
+class FunctionBudget:
+    """An identity-bound view; creating another view never resets its counters."""
+    def __init__(self, parent, key):
+        self.parent, self.key = parent, key
+        self.usage = parent._functions.setdefault(key, {})
+
+    @property
+    def limits(self):
+        return self.parent.limits
+
+    @property
+    def global_exhausted(self):
+        return self.parent.global_exhausted
+
+    def remaining(self, kind):
+        return self.parent._remaining(kind, self.usage)
+
+    def consume(self, kind, amount):
+        return self.parent._consume(kind, amount, self.usage)
+
+    def used(self, kind):
+        return self.usage.get(kind, 0)
+
+    @property
+    def last_failure(self):
+        return dict(self.usage['last_failure'])
 
 
 @dataclass
@@ -222,6 +301,10 @@ class CodeContext:
                 for function in result.functions:
                     self.functions.setdefault((result.module.address, function.index), []).append(
                         (result.module, function))
+
+    def engine_for(self, code):
+        from .analysis import EngineBudget
+        return EngineBudget(self.budget.for_function(code.key))
 
 # The original constant/address lattice and byte-memory state are canonical.
 from .data_flow.models import Value as AbstractValue, State

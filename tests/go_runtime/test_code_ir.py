@@ -191,7 +191,7 @@ class IntegrationTests(unittest.TestCase):
         second=cr.build_cfg(ctx,cr.decode_function(ctx,(MODULE,1)));cr.lift_function(ctx,second)
         self.assertEqual(len(first.ir.instructions),1)
         self.assertEqual(len(second.ir.instructions),0)
-        self.assertEqual(budget.ir_nodes,1)
+        self.assertEqual(budget.ir_nodes,2)
         self.assertFalse(first.ir.status.processing);self.assertFalse(second.ir.status.processing)
         self.assertTrue(second.ir.status.issues)
 

@@ -100,6 +100,33 @@ def test_runtime_only_completion_has_no_kernel_counts(saved_go):
     assert 'Kernel' not in text and 'FDs' not in text and 'kernel messages' not in text
 
 
+def test_saved_code_keeps_function_budget_usage_and_source_revision(saved_go):
+    units = query(QueryFilter(saved_go.output_dir, 'code', engine='runtime'))
+    used = []
+    for unit in units.records:
+        view = query(QueryFilter(saved_go.output_dir, 'code', selector=unit['unit_id'], section='control_flow'))
+        row = view.detail_payload['observations'][0]
+        assert row['representation']['producer_version'] == 'f0e1263'
+        assert row['data']['budget']['scope'] == 'function'
+        used.append(row['data']['budget']['used']['instructions'])
+    assert used == [2, 1]
+
+
+def test_saved_code_keeps_global_stop_scope_and_usage(inputs, native_reports):  # noqa: F811
+    from go_runtime_analyzer.code_reconstruction import CodeLimits, recover_code
+
+    prepared, runtime, _, artifacts = native_reports
+    code = recover_code(prepared, runtime, limits=CodeLimits(max_total_work=1))
+    result = saved_go.__wrapped__(inputs, (prepared, runtime, code, artifacts))
+    unit = query(QueryFilter(result.output_dir, 'code', engine='runtime')).records[0]['unit_id']
+    view = query(QueryFilter(result.output_dir, 'code', selector=unit, section='control_flow'))
+    data = view.detail_payload['observations'][0]['data']
+    assert data['budget']['used']['instructions'] == 1
+    event = data['budget_events'][0]
+    assert (event['reason'], event['scope'], event['used'], event['limit']) == (
+        'total_work budget exhausted', 'global', 1, 1)
+
+
 @pytest.fixture
 def saved_go(inputs, native_reports):  # noqa: F811 -- imported pytest fixture
     prepared = native_reports[0]

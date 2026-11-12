@@ -20,7 +20,9 @@ class PresentationBudget:
         self.limits=SimpleNamespace(max_go_expression_depth=64)
 
     def take(self,kind,count=1):
-        if not self.shared.consume('expression_nodes',count):raise AdvancedLimit('expression_nodes_limit')
+        if not self.shared.consume('expression_nodes',count):
+            raise AdvancedLimit('total_work_limit' if self.shared.last_failure['reason']=='total_work budget exhausted'
+                                else 'expression_nodes_limit')
 
     def text(self,text):
         # Charge before appending/copying output; one unit per 64 characters.

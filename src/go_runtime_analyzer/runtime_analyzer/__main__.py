@@ -29,6 +29,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--runtime-depth', type=int, default=24)
     parser.add_argument('--code-read-mib', type=int, default=256)
     parser.add_argument('--code-functions', type=int, default=200_000)
+    parser.add_argument('--code-ir-nodes', type=int, default=2_000_000,
+                        help='cumulative semantic work units per function, including reanalysis')
+    parser.add_argument('--code-expression-nodes', type=int, default=1_000_000,
+                        help='pseudocode presentation work units per function')
+    parser.add_argument('--code-total-work', type=int, default=20_000_000,
+                        help='total code work units across functions and shared indexes')
     parser.add_argument('--artifact-records', type=int, default=10_000)
     parser.add_argument('--artifact-bytes-mib', type=int, default=16)
     args = parser.parse_args(argv)
@@ -37,7 +43,10 @@ def main(argv: list[str] | None = None) -> int:
         runtime_limits = RuntimeLimits(max_scan_bytes=args.runtime_scan_mib << 20,
                                        max_decode_bytes=args.runtime_decode_mib << 20,
                                        max_depth=args.runtime_depth)
-        code_limits = CodeLimits(max_read_bytes=args.code_read_mib << 20, max_functions=args.code_functions)
+        code_limits = CodeLimits(max_read_bytes=args.code_read_mib << 20, max_functions=args.code_functions,
+                                 max_ir_nodes=args.code_ir_nodes,
+                                 max_expression_nodes=args.code_expression_nodes,
+                                 max_total_work=args.code_total_work)
         artifact_limits = ArtifactLimits(max_records=args.artifact_records, max_bytes=args.artifact_bytes_mib << 20)
     except ValueError as exc:
         parser.error(str(exc))

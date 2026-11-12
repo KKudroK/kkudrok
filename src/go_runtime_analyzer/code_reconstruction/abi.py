@@ -166,7 +166,7 @@ def _read(view, address, size, expected):
 
 def resolve_signatures(ctx, functions, *, decision=None):
     result = SignatureIndex(ctx._session_token)
-    resolver = TypeResolver(ctx.runtime.types,ctx.engine_budget)
+    resolvers = {}
     owners = {}
     try:
         for code in functions:
@@ -185,8 +185,14 @@ def resolve_signatures(ctx, functions, *, decision=None):
         if len(found) != 1 or _exact_owner(ctx,pc) != found[0].key:
             result.issues.append(dict(reason='binding_code_owner_not_unique_entry',entry_pc=pc));return
         code=found[0]; row=result.records[code.key]
+        if code.key not in resolvers:
+            resolvers[code.key]=TypeResolver(ctx.runtime.types,ctx.engine_for(code))
         try:
-            signature=resolver.signature(type_id,receiver=receiver)
+            signature=resolvers[code.key].signature(type_id,receiver=receiver)
+        except AdvancedLimit as exc:
+            row.issues.append(str(exc))
+            if ctx.budget.global_exhausted:raise
+            return
         except ValueError as exc:
             row.issues.append(str(exc));return
         proof=dict(kind=source,context=context,identity=list(code.key),entry_pc=pc,type_id=type_id)
@@ -232,7 +238,11 @@ def resolve_signatures(ctx, functions, *, decision=None):
             row.signature=choices[0];row.status='associated'
             if normal_abi(ctx,code,decision=decision):row.abi='go_internal'
             else:row.issues.append('unproven_calling_convention_or_hidden_arguments')
-            row.layout=lower_signature(row.signature,budget=ctx.engine_budget,abi=row.abi)
+            try:
+                row.layout=lower_signature(row.signature,budget=ctx.engine_for(code),abi=row.abi)
+            except AdvancedLimit as exc:
+                row.issues.append(str(exc))
+                if ctx.budget.global_exhausted:raise
     except AdvancedLimit as exc:
         result.issues.append(dict(reason=str(exc)))
     return result
