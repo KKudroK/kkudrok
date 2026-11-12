@@ -126,6 +126,11 @@ def parser():
     p_pods = show_sub.add_parser("pods", parents=[pagination], help="List saved Pods, container IDs, processes and CRI observations")
     p_pods.add_argument("--pod-uid", help="Filter by exact Pod UID")
 
+    p_pod = show_sub.add_parser("pod", parents=[pagination], help="Inspect saved CRI messages targeting one Pod")
+    p_pod.add_argument("selector", nargs="?", metavar="NAMESPACE/NAME", help="Exact saved namespace/name")
+    p_pod.add_argument("section", choices=("cri",), help="Saved CRI messages")
+    p_pod.add_argument("--pod-uid", help="Select by exact Pod UID; disambiguates a supplied namespace/name")
+
     p_proc = show_sub.add_parser(
         "processes", parents=[pagination], help="Query process tree and inspect task descriptors"
     )
