@@ -123,6 +123,9 @@ def parser():
         "summary", parents=[common], help="Show overall run status, engine results, and resource statistics"
     )
 
+    p_pods = show_sub.add_parser("pods", parents=[pagination], help="List saved Pods, container IDs, processes and CRI observations")
+    p_pods.add_argument("--pod-uid", help="Filter by exact Pod UID")
+
     p_proc = show_sub.add_parser(
         "processes", parents=[pagination], help="Query process tree and inspect task descriptors"
     )

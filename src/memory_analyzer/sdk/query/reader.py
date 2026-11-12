@@ -128,7 +128,7 @@ class ResultReader:
         permitted = {
             "host_pid": {"processes", "fds", "threads", "sockets", "goroutines", "address"},
             "target_id": {"processes", "fds", "threads", "goroutines", "address"},
-            "pod_uid": {"processes", "fds", "threads"},
+            "pod_uid": {"pods", "processes", "fds", "threads"},
             "container_id": {"processes", "fds", "threads"},
             "fd_number": {"fds"},
             "thread_id": {"threads"},
@@ -165,6 +165,10 @@ class ResultReader:
         if f.category == "summary":
             return self.summary()
         run_status = self.conn.execute("SELECT overall_status FROM analysis_runs").fetchone()[0]
+        if f.category == "pods":
+            from .pods import query_pods
+
+            return query_pods(self, f, run_status)
         if f.category == "raw_pointer":
             if f.detail_file is None or f.json_pointer is None:
                 raise SDKError("missing_pointer", "--detail-file과 --pointer가 필요합니다.")

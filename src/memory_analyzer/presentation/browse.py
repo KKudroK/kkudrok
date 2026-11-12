@@ -83,8 +83,11 @@ def render_browse(data, color=False):
                     "uid:" + r["pod_uid"] if r.get("pod_uid") else "UNKNOWN"
                 )} for r in rows]
             labels = {"pod_name": "POD", "comm": "PROCESS", "match_status": "IDENTITY"}
+            if payload["title"] == "Pods":
+                labels.update(pod_namespace="NAMESPACE", container_count="CONTAINER IDS", process_count="PROCESSES", cri_count="CRI")
             lines.append(table(rows, [(key, labels.get(key, key.replace("_", " ").upper())) for key in fields], color=color))
         lines.append(paint(f"\nShowing {len(data['records']):,} of {data['total']:,}", "muted", color))
+    lines.extend(safe_text(note) for note in payload.get("notes", []))
     if "run" in payload:
         counts = payload.get("counts", {})
         metric_items = []
