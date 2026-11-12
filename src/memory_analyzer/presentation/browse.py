@@ -57,6 +57,14 @@ def render_browse(data, color=False):
         paint(payload["state"], state_tone, color),
         "",
     ]
+    pod = payload.get("pod")
+    if pod:
+        namespace, name = pod.get("pod_namespace"), pod.get("pod_name")
+        label = f"{namespace}/{name}" if namespace and name else "-"
+        lines += [f"Pod       {safe_text(label)}", f"UID       {safe_text(pod['pod_uid'])}"]
+        if payload.get("observation_count") is not None:
+            lines.append(f"CRI       {payload['observation_count']:,} observations")
+        lines.append("")
     process = payload.get("process")
     if process:
         ident_color = "bright_green" if process.get("match_status") == "matched" else "bright_yellow"
@@ -82,7 +90,14 @@ def render_browse(data, color=False):
                 rows = [{**r, "pod_name": r.get("pod_name") or (
                     "uid:" + r["pod_uid"] if r.get("pod_uid") else "UNKNOWN"
                 )} for r in rows]
+            if pod:
+                rows = [{**r,
+                         "message_type": "Request" if r["message_type"].endswith("Request") else "Response",
+                         "container": r.get("container_name") or (r["container_id"][:12] if r.get("container_id") else None),
+                         } for r in rows]
             labels = {"pod_name": "POD", "comm": "PROCESS", "match_status": "IDENTITY"}
+            if pod:
+                labels.update(display_id="ID", message_type="TYPE")
             if payload["title"] == "Pods":
                 labels.update(pod_namespace="NAMESPACE", container_count="CONTAINER IDS", process_count="PROCESSES", cri_count="CRI")
             lines.append(table(rows, [(key, labels.get(key, key.replace("_", " ").upper())) for key in fields], color=color))

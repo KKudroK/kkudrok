@@ -122,13 +122,13 @@ class ResultReader:
             from .browse import Browser
 
             return Browser(self).query(f)
-        if (f.engine is not None or (f.selector is not None and f.category != "files")
-                or f.section is not None or f.search_text is not None):
+        if (f.engine is not None or (f.selector is not None and f.category not in ("files", "pod"))
+                or (f.section is not None and f.category != "pod") or f.search_text is not None):
             raise SDKError("unsupported_filter", "Use source/selection filters with the target views")
         permitted = {
             "host_pid": {"processes", "fds", "threads", "sockets", "goroutines", "address"},
             "target_id": {"processes", "fds", "threads", "goroutines", "address"},
-            "pod_uid": {"pods", "processes", "fds", "threads"},
+            "pod_uid": {"pod", "pods", "processes", "fds", "threads"},
             "container_id": {"processes", "fds", "threads"},
             "fd_number": {"fds"},
             "thread_id": {"threads"},
@@ -165,6 +165,10 @@ class ResultReader:
         if f.category == "summary":
             return self.summary()
         run_status = self.conn.execute("SELECT overall_status FROM analysis_runs").fetchone()[0]
+        if f.category == "pod":
+            from .cri import query_pod_cri
+
+            return query_pod_cri(self, f, run_status)
         if f.category == "pods":
             from .pods import query_pods
 
