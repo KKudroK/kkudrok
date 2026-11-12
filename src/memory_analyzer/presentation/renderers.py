@@ -119,6 +119,44 @@ def engine_rows(payload):
     return rows
 
 
+def runtime_summary_lines(runtime, color=False):
+    def metric(count, label):
+        return paint(f"{count:,}", "cyan", color) + " " + label
+
+    versions = runtime["versions"]
+    version_labels = [
+        "Go " + safe_text(version.removeprefix("go")) + (f" ({count})" if len(versions) > 1 else "")
+        for version, count in versions.items()
+    ]
+    targets = (metric(runtime["analyzed_processes"], "analyzed") + " / "
+               + metric(runtime["input_processes"], "input processes"))
+    lines = ["", "    " + paint("Go Runtime", "bright_cyan", color),
+             "      " + " · ".join([targets, *version_labels])]
+    if runtime["analyzed_processes"] or any(runtime[key] for key in (
+        "goroutines", "frames", "objects", "types", "functions", "disassembled", "pseudocode",
+    )):
+        candidates = runtime["object_candidates"]
+        other_objects = runtime["objects"] - candidates
+        objects = []
+        if other_objects or not candidates:
+            objects.append(metric(other_objects, "object records"))
+        if candidates:
+            objects.append(metric(candidates, "object candidates"))
+        lines.extend([
+            "      " + metric(runtime["goroutines"], "goroutines") + " · "
+            + metric(runtime["frames"], "stack frames"),
+            "      " + " · ".join([*objects, metric(runtime["types"], "type records")]),
+            "      " + metric(runtime["functions"], "functions identified") + " · "
+            + metric(runtime["disassembled"], "disassembled"),
+            "      " + metric(runtime["pseudocode"], "functions with pseudocode"),
+        ])
+    lines.extend(
+        f"      Not analyzed: PID {safe_text(row['host_pid'])} — {safe_text(row['reason'])}"
+        for row in runtime["not_analyzed"]
+    )
+    return lines
+
+
 def render_analysis(data, color=False, summary=None, elapsed=None):
     payload = (summary or {}).get("detail_payload", {})
     errors = sum(e.get("error_count", 0) for e in payload.get("engines", []))
@@ -133,13 +171,18 @@ def render_analysis(data, color=False, summary=None, elapsed=None):
         + (paint("  " + duration(elapsed), "muted", color) if elapsed is not None else ""),
     ]
     counts = payload.get("counts", {})
-    for metrics in (
-        (("processes", "processes"), ("fds", "FDs"), ("sockets", "socket records")),
-        (("files", "files"), ("printk", "kernel messages")),
-    ):
-        cells = [paint(f"{counts[key]:,}", "cyan", color) + " " + label for key, label in metrics if key in counts]
-        if cells:
-            lines.append("    " + " · ".join(cells))
+    if (any(e["engine_name"] == "kernel" for e in data["engines"])
+            and any(key in counts for key in ("processes", "fds", "sockets", "files", "printk"))):
+        lines += ["", "    " + paint("Kernel", "bright_cyan", color)]
+        for metrics in (
+            (("processes", "processes"), ("fds", "FDs"), ("sockets", "socket records")),
+            (("files", "files"), ("printk", "kernel messages")),
+        ):
+            cells = [paint(f"{counts[key]:,}", "cyan", color) + " " + label for key, label in metrics if key in counts]
+            if cells:
+                lines.append("      " + " · ".join(cells))
+    if payload.get("runtime") is not None:
+        lines.extend(runtime_summary_lines(payload["runtime"], color))
     for row in engine_rows(payload or data):
         if row["status"] != "FINISHED":
             lines.append("    " + safe_text(row["engine_name"]) + "  " + badge(row["status"], color))

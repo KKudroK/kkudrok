@@ -95,6 +95,11 @@ class ResultReader:
                 for name, (table, _) in CATEGORIES.items()
             },
         }
+        from .runtime_summary import runtime_summary
+
+        runtime = runtime_summary(self)
+        if runtime is not None:
+            payload["runtime"] = runtime
         if (self.output_dir / "progress.json").is_file():
             payload["progress"] = load_json(self.output_dir / "progress.json", 1024 * 1024)
         row = self.conn.execute("SELECT path FROM artifacts WHERE path LIKE '%kernel_worker_result.json'").fetchone()

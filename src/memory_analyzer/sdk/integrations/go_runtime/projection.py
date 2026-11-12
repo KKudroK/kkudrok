@@ -38,6 +38,7 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
             source = f"/functions/{index}"
             status = "complete" if function.structured_complete else "partial"
             payload = _plain({"function": function.function, "anchor_status": function.anchor_status,
+                              "instruction_count": len(function.instructions),
                               "processing_complete": function.processing_complete,
                               "structured_complete": function.structured_complete,
                               "cfg_closed": function.cfg_closed, "issues": function.issues,

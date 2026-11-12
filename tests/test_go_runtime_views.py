@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from memory_analyzer.cli import main
-from memory_analyzer.sdk import analyze, query
+from memory_analyzer.sdk import analyze, get_run_status, query
 from memory_analyzer.sdk.contracts import EngineResult, QueryFilter
 from memory_analyzer.sdk.engine_contracts import Capability
 from memory_analyzer.sdk.integrations.go_runtime.projection import iter_target_batches
@@ -14,6 +14,90 @@ from memory_analyzer.sdk.query.reader import ResultReader
 from memory_analyzer.sdk.runner.registry import AnalyzerRegistry
 from memory_analyzer.sdk.util import now
 from tests.test_go_result_contract import native_reports  # noqa: F401 -- shared native model fixture
+
+
+@pytest.mark.parametrize('legacy', [False, True])
+def test_runtime_summary_counts_real_content_without_loading_native_reports(inputs, native_reports, monkeypatch, legacy):  # noqa: F811
+    import sys
+    from functools import partial
+
+    from memory_analyzer.sdk.integrations.go_runtime import projection
+
+    prepared, runtime, code, artifacts = native_reports
+    # One partial but nonempty disassembly, one unprocessed function. Both
+    # still have disassembly representation rows, including split components.
+    code.functions[0].processing_complete = code.functions[0].structured_complete = False
+    code.functions[1].instructions = []
+    code.functions[1].processing_complete = code.functions[1].structured_complete = False
+    code.functions[1].pseudocode = None
+    runtime.types.records.clear()
+    runtime.types.records.update({(1, 1): {'name': 'A'}, (1, 2): {'name': 'B'}})
+    g = runtime.goroutines.records[0]
+    runtime = replace(runtime,
+        objects=(replace(runtime.objects[0], status='candidate'),),
+        goroutines=replace(runtime.goroutines, records=(replace(g, frames=g.frames * 3),)))
+    monkeypatch.setattr(projection, 'components', partial(projection.components, limit=140))
+    original = iter_target_batches
+    if legacy:
+        def old_records(*args, **kwargs):
+            for batch in original(*args, **kwargs):
+                for record in batch.records:
+                    if record.kind == 'go_function':
+                        record.payload.pop('instruction_count', None)
+                yield batch
+        monkeypatch.setattr(sys.modules[__name__], 'iter_target_batches', old_records)
+    result = saved_go.__wrapped__(inputs, (prepared, runtime, code, artifacts))
+    # Summary may read bounded indexed records, never native reports or cores.
+    for path in result.output_dir.glob('details/runtime/*/*.json'):
+        path.unlink()
+    summary = get_run_status(result.output_dir).detail_payload['runtime']
+    assert summary['input_processes'] == summary['analyzed_processes'] == 1
+    assert summary['versions'] == {'go1.26.4': 1}
+    assert (summary['goroutines'], summary['frames']) == (1, 3)
+    assert (summary['objects'], summary['object_candidates'], summary['types']) == (1, 1, 2)
+    assert (summary['functions'], summary['disassembled'], summary['pseudocode']) == (2, 1, 1)
+    assert summary['not_analyzed'] == []
+
+
+def test_summary_without_go_records_and_legacy_schema_stays_readable(bundle):
+    import sqlite3
+    assert 'runtime' not in get_run_status(bundle.output_dir).detail_payload
+    with sqlite3.connect(bundle.output_dir / 'analysis.db') as db:
+        db.execute('PRAGMA user_version=1')
+    assert 'runtime' not in get_run_status(bundle.output_dir).detail_payload
+
+
+@pytest.mark.parametrize('status,profile_status,reason', [
+    ('partial', 'conflict', 'Conflicting Go runtime profile'),
+    ('unsupported', 'unsupported', 'Unsupported Go runtime profile'),
+    ('not_run', 'not_run', 'Go runtime profile not selected'),
+    ('not_found', 'selected', 'Runtime structures not found'),
+    ('failed', 'selected', 'Runtime analysis failed'),
+])
+def test_summary_keeps_recovery_decisions_and_retained_code(inputs, native_reports, status, profile_status, reason):  # noqa: F811
+    from go_runtime_analyzer.runtime_state.models import RuntimeProfileDecision
+    from memory_analyzer.presentation.renderers import render
+
+    prepared, runtime, code, artifacts = native_reports
+    runtime = replace(runtime, status=status, profile_decision=RuntimeProfileDecision(profile_status))
+    result = saved_go.__wrapped__(inputs, (prepared, runtime, code, artifacts))
+    summary = get_run_status(result.output_dir)
+    observed = summary.detail_payload['runtime']
+    assert observed['analyzed_processes'] == 0
+    assert observed['versions'] == {}
+    assert observed['not_analyzed'] == [{'host_pid': 42, 'reason': reason}]
+    assert observed['functions'] == observed['disassembled'] == 2
+    text = render(result, summary=summary)
+    assert '2 functions identified' in text and '2 disassembled' in text
+    assert 'Not analyzed: PID 42' in text and reason in text
+
+
+def test_runtime_only_completion_has_no_kernel_counts(saved_go):
+    from memory_analyzer.presentation.renderers import render
+
+    text = render(saved_go, summary=get_run_status(saved_go.output_dir))
+    assert 'Go Runtime' in text and 'functions identified' in text
+    assert 'Kernel' not in text and 'FDs' not in text and 'kernel messages' not in text
 
 
 @pytest.fixture

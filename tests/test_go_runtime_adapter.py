@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from memory_analyzer.sdk import analyze
+from memory_analyzer.sdk import analyze, get_run_status
 from memory_analyzer.sdk.runner.registry import default_registry
 from tests.go_runtime.fixtures import build_blob, make_capture, resident_image
 from tests.go_runtime.test_runtime_contract import SETTINGS
@@ -48,6 +48,16 @@ def test_installed_plugin_does_not_replace_default_runtime(monkeypatch):
     assert adapter.factory == 'memory_analyzer.sdk.integrations.go_runtime.adapter:GoAdapter'
 
 
+def test_summary_preserves_unknown_go_target_without_claiming_analysis(go_inputs):
+    core = next(go_inputs.poddump_core_dirs[0].glob('*.core'))
+    core.write_bytes(core.read_bytes().replace(b'\xff Go buildinf:', b'x' * 14))
+    result = analyze(go_inputs)
+    summary = get_run_status(result.output_dir).detail_payload['runtime']
+    assert summary['analyzed_processes'] == 0 and summary['input_processes'] == 1
+    assert summary['versions'] == {}
+    assert summary['not_analyzed'] == [{'host_pid': 42, 'reason': 'Go version not identified'}]
+
+
 def test_unsupported_release_keeps_native_reports(go_inputs):
     core = next(go_inputs.poddump_core_dirs[0].glob('*.core'))
     core.write_bytes(core.read_bytes().replace(b'go1.26.10', b'go1.25.10'))
@@ -61,6 +71,10 @@ def test_unsupported_release_keeps_native_reports(go_inputs):
         assert db.execute("SELECT status FROM engine_runs WHERE engine_name='runtime'").fetchone()[0] == 'unsupported'
         assert db.execute("SELECT status FROM capabilities WHERE feature='goroutines'").fetchone()[0] == 'unsupported'
     assert (result.output_dir / 'details/runtime/p42_s100/memory-input.json').is_file()
+    summary = get_run_status(result.output_dir).detail_payload['runtime']
+    assert summary['input_processes'] == 1 and summary['analyzed_processes'] == 0
+    assert summary['versions'] == {}
+    assert summary['not_analyzed'] == [{'host_pid': 42, 'reason': 'Unsupported Go version or architecture'}]
 
 
 def test_one_failed_target_does_not_discard_another(go_inputs):
