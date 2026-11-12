@@ -108,6 +108,7 @@ def test_projection_keeps_identity_bytes_ranges_and_goroutine_state(native_repor
             tables.setdefault(name, []).extend(rows)
     assert len(tables['code_units']) == 2
     assert tables['code_units'][0]['target_id'] == '42:100'
+    assert records[tables['code_units'][0]['record_id']].payload['instruction_count'] == 2
     assert tables['code_ranges'][0]['start_addr'] == 0x4000
     assert tables['code_ranges'][0]['end_addr'] == code.functions[0].function['code_ranges'][0][1] - 1
     assert blobs[0].data == bytes.fromhex('b801000000c3')

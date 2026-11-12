@@ -137,6 +137,46 @@ def test_actual_failures_remain_visible(tmp_path):
     assert "FINISHED WITH ERRORS" in text and "FAILED" in text
 
 
+def test_completion_summary_includes_runtime_counts_without_partial_badges(tmp_path):
+    data = AnalysisResult('run', 'partial', tmp_path,
+        ({'engine_name': 'kernel', 'status': 'partial'}, {'engine_name': 'runtime', 'status': 'partial'}), True)
+    runtime = {"input_processes": 2, "analyzed_processes": 1, "versions": {'go1.26.10': 1},
+        "goroutines": 7, "frames": 27, "objects": 30853, "object_candidates": 30853, "types": 1998,
+        "functions": 4085, "disassembled": 4085, "pseudocode": 258,
+        "not_analyzed": [{'host_pid': 2870, 'reason': 'Go version not identified'}]}
+    summary = {'detail_payload': {'runtime': runtime, 'counts': {
+        'processes': 2, 'fds': 9, 'sockets': 0, 'files': 10864, 'printk': 598}}}
+    text = render(data, summary=summary)
+    assert text.index('Kernel') < text.index('Go Runtime')
+    assert '2 processes' in text and '10,864 files' in text
+    assert '1 analyzed / 2 input processes' in text and 'Go 1.26.10' in text
+    assert '7 goroutines' in text and '27 stack frames' in text
+    assert '30,853 object candidates' in text and '1,998 type records' in text
+    assert '4,085 functions identified' in text and '4,085 disassembled' in text
+    assert '258 functions with pseudocode' in text
+    assert 'Not analyzed: PID 2870 — Go version not identified' in text
+    assert 'PARTIAL' not in text and 'ANALYSIS  FINISHED' in text
+    assert 'Results' in text
+
+
+def test_runtime_summary_versions_zero_counts_and_evidence_text_are_preserved(tmp_path):
+    data = AnalysisResult('run', 'partial', tmp_path, ({'engine_name': 'runtime', 'status': 'partial'},), True)
+    runtime = {"input_processes": 3, "analyzed_processes": 2,
+        "versions": {'go1.26.10': 1, 'go1.27.3': 1}, "goroutines": 0, "frames": 0, "objects": 3,
+        "object_candidates": 1, "types": 0, "functions": 0, "disassembled": 0, "pseudocode": 0,
+        "not_analyzed": [{'host_pid': 99, 'reason': 'Unavailable\x1b[31m\nnext'}]}
+    text = render(data, summary={'detail_payload': {'runtime': runtime}})
+    assert '2 analyzed / 3 input processes' in text
+    assert 'Go 1.26.10 (1)' in text and 'Go 1.27.3 (1)' in text
+    assert '0 goroutines' in text and '0 stack frames' in text
+    assert '2 object records' in text and '1 object candidates' in text
+    assert '\x1b' not in text and '\nnext' not in text
+    runtime.update(analyzed_processes=0, versions={}, objects=0, object_candidates=0)
+    text = render(data, summary={'detail_payload': {'runtime': runtime}})
+    assert '0 analyzed / 3 input processes' in text and 'Not analyzed: PID 99' in text
+    assert 'goroutines' not in text
+
+
 @pytest.mark.parametrize(
     "reason,label",
     [
