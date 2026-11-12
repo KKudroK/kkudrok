@@ -29,7 +29,8 @@ class EngineBudget:
 
     def take(self, kind, count=1):
         if not self.shared.consume(self._kinds[kind], count):
-            reason = kind + '_limit'
+            reason = ('total_work_limit' if self.shared.last_failure['reason']=='total_work budget exhausted'
+                      else kind + '_limit')
             if reason not in self.stops:
                 self.stops.append(reason)
             raise AdvancedLimit(reason)

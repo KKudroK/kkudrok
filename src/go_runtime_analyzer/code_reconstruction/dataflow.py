@@ -19,7 +19,7 @@ def solve_function(ctx, code, *, summaries=None, observe_pcs=()):
                                            limit=ctx.budget.limits.max_summary_updates))
         return code
     code.ir.call_targets = _call_targets(code)
-    result = analyze_function(code.ir, budget=ctx.engine_budget, summaries=summaries, observe_pcs=observe_pcs)
+    result = analyze_function(code.ir, budget=ctx.engine_for(code), summaries=summaries, observe_pcs=observe_pcs)
     code.dataflow_attempts.append(result)
     # A failed reanalysis cannot erase a previously converged set of facts.
     if code.dataflow is None or result.status.convergence or not code.dataflow.status.convergence:

@@ -199,12 +199,12 @@ class CodeCfgTests(unittest.TestCase):
         self.assertIs(self.build(ctx,flow),flow)
         self.assertEqual((budget.blocks,budget.edges),before)
 
-    def test_block_and_call_budget_are_cumulative_across_functions(self):
+    def test_block_and_call_budget_are_cumulative_within_each_function(self):
         budget=self.Budget(self.Limits(max_blocks=1))
         ctx,first=self.flow(b'\xc3',chunks=[(0x4000,b'\xc3'),(0x4040,b'\xc3')],budget=budget)
         second=self.build(ctx,self.decode(ctx,(MODULE,1)))
-        self.assertEqual((len(first.blocks),len(second.blocks),budget.blocks),(1,0,1))
-        self.assertFalse(second.processing_complete)
+        self.assertEqual((len(first.blocks),len(second.blocks),budget.blocks),(1,1,2))
+        self.assertTrue(second.processing_complete)
         budget=self.Budget(self.Limits(max_calls=1))
         _,flow=self.flow(bytes.fromhex('ffd0ffd0c3'),budget=budget)
         self.assertEqual(len(flow.calls),1); self.assertEqual(budget.calls,1)

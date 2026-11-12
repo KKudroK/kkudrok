@@ -68,7 +68,7 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
                     yield ResultBatch(records=(record(identity, kind, body, "code-reconstruction.json", source),),
                                       tables={"code_representations": [{
                                           "representation_id": identity, "unit_id": unit, "kind": kind,
-                                          "producer": "go_runtime_analyzer", "producer_version": "c188341",
+                                          "producer": "go_runtime_analyzer", "producer_version": "f0e1263",
                                           "status": status, "record_id": identity,
                                       }]})
 
@@ -80,6 +80,8 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
                 "blocks": [block.to_dict() for block in function.blocks],
                 "edges": [edge.to_dict() for edge in function.edges],
                 "calls": [call.to_dict() for call in function.calls],
+                "budget": code.budget.function_report(function.key),
+                "budget_events": function.budget_events,
                 "cfg_closed": function.cfg_closed, "execution_history": False,
             }))
             pseudo = function.pseudocode
@@ -103,7 +105,7 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
                                   "code-reconstruction.json", source + f"/fragments/{number}")
                     yield ResultBatch(records=(item,), blobs=(blob,), tables={"code_representations": [{
                         "representation_id": identity, "unit_id": unit, "kind": "machine_code",
-                        "producer": "go_runtime_analyzer", "producer_version": "c188341",
+                        "producer": "go_runtime_analyzer", "producer_version": "f0e1263",
                         "status": "captured", "record_id": identity,
                     }]})
             if function.gaps or function.unexplored_instructions or function.unexplored_targets:

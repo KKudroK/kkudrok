@@ -126,8 +126,9 @@ class CallBoundaryTests(CallFixtures):
         for code in codes:cr.lift_function(ctx,code);cr.solve_function(ctx,code)
         old=codes[0].dataflow
         # Admission and local solves completed before this cumulative stop.
-        remaining=ctx.budget.remaining('worklist_steps')
-        ctx.budget.consume('worklist_steps',remaining)
+        local=ctx.budget.for_function(codes[0].key)
+        remaining=local.remaining('worklist_steps')
+        local.consume('worklist_steps',remaining)
         cr.analyze_calls(ctx,codes)
         self.assertIs(codes[0].dataflow,old)
         self.assertEqual(old.revision,0)

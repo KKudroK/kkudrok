@@ -34,7 +34,7 @@ def render_function(ctx,code):
     if code.pseudocode is not None and all(a is b for a,b in zip(code._presentation_inputs,cache)):
         if code.pseudocode.revision!=df.revision:raise ValueError('stale presentation revision')
         return code
-    budget=PresentationBudget(ctx.budget)
+    budget=PresentationBudget(ctx.budget.for_function(code.key))
     function=GoFunction(code.key,ctx._session_token,df.revision,ir.function['name'],ir.function['entry_pc'])
     try:
         budget.text(function.name or '')

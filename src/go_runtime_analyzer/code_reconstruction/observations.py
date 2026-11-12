@@ -1,7 +1,7 @@
 """Read-free snapshot relations, separate from canonical machine semantics.
 
-Artifact/index allocations share expression_nodes with later rendering; dequeues
-retain the shared worklist_steps bound. Physical frames and original root witnesses
+Artifact/index allocations use a shared index budget independent of each function's
+presentation budget. Dequeues retain a shared worklist_steps bound. Physical frames and original root witnesses
 authorize associations. A snapshot
 target requires the unique hardware pre-CALL context; suspended caller frames
 never inherit its registers. GC pointers and receiver spills supply no ABI role.
@@ -61,7 +61,8 @@ class _Linker:
     def take(self,kind='expression_nodes',amount=1,**at):
         if at:self.at=at
         if not self.ctx.budget.consume(kind,amount):
-            reason='observation_'+kind+'_limit'
+            actual='total_work' if self.ctx.budget.last_failure['reason']=='total_work budget exhausted' else kind
+            reason='observation_'+actual+'_limit'
             self.report.status.issues.append(reason)
             # One bounded stop marker survives even when record admission fails.
             self.report.unexplored.append(dict(self.at,reason=reason))

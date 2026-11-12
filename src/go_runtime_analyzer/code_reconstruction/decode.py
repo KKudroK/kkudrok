@@ -226,6 +226,7 @@ def _window(code, starts, address):
 
 
 def _decode_reachable(ctx, code):
+    budget = ctx.budget.for_function(code.key)
     starts = [fragment.address for fragment in code.fragments]
     queue, scheduled, owned, records = deque(), set(), {}, {}
     decoder = InstructionDecoder()
@@ -255,9 +256,9 @@ def _decode_reachable(ctx, code):
         if not raw:
             problem(pc,'missing_entry_bytes' if pc == entry else 'missing_code_bytes')
             continue
-        if not ctx.budget.consume('instructions',1):
+        if not budget.consume('instructions',1):
             for pending in (pc,*queue):
-                problem(pending,'instructions budget exhausted')
+                problem(pending,**budget.last_failure)
             break
         insn = decoder.decode(raw,pc)
         if insn is None:

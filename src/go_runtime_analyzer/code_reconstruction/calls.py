@@ -65,15 +65,28 @@ def analyze_calls(ctx, functions):
     if report.signatures.issues:
         report.issues.extend(report.signatures.issues)
     previous={}
+    stopped=set()
+    def stop(code, exc):
+        reason=str(exc)
+        stopped.add(code.key)
+        if reason not in code.issues:code.issues.append(reason)
+        report.issues.append(dict(identity=list(code.key),reason=reason))
+    def retain_pair(code, summary):
+        if summary.revision != code.dataflow.revision:
+            code.dataflow=next(attempt for attempt in code.dataflow_attempts
+                               if attempt.revision==summary.revision)
     try:
         # Initial local result is revision zero. Reanalysis never resets counters.
         for code in functions:
             try:
                 lift_function(ctx,code);solve_function(ctx,code)
-                previous[code.key]=summarize(code.ir,code.dataflow,code.key in abi,ctx.engine_budget)
+                previous[code.key]=summarize(code.ir,code.dataflow,code.key in abi,ctx.engine_for(code))
                 report.summaries[code.key]=previous[code.key]
-            except (InputChangedError, AdvancedLimit):
+            except InputChangedError:
                 raise
+            except AdvancedLimit as exc:
+                stop(code,exc)
+                if ctx.budget.global_exhausted:raise
             except Exception as exc:
                 ctx.prepared.memory.verify_unchanged()
                 failure=dict(stage='local_semantics',reason=f'{type(exc).__name__}: {exc}')
@@ -85,19 +98,19 @@ def analyze_calls(ctx, functions):
         report.helper_proofs=proofs
         for revision in range(1,min(4,ctx.budget.limits.max_summary_updates)+1):
             report.revision=revision
-            ctx.engine_budget.take('summary_nodes',len(previous))
             report.summaries=dict(previous)
-            updated={};all_current=True
+            updated=dict(previous);all_current=not stopped;unchanged=True
             for code in functions:
-                if code.key not in previous:
+                if code.key not in previous or code.key in stopped:
                     all_current=False
                     continue
-                ctx.engine_budget.take('summary_nodes',len(code.calls))
-                bindings={pc:previous.get(target['identity']) for pc,target in _call_targets(code).items()}
-                effects=CallEffects(ctx._session_token,code.key,revision,bindings,models.get(code.key,{}))
-                count=len(code.dataflow_attempts)
+                budget=ctx.engine_for(code)
                 stage='call_reanalysis'
                 try:
+                    budget.take('summary_nodes',len(code.calls)+1)
+                    bindings={pc:previous.get(target['identity']) for pc,target in _call_targets(code).items()}
+                    effects=CallEffects(ctx._session_token,code.key,revision,bindings,models.get(code.key,{}))
+                    count=len(code.dataflow_attempts)
                     solve_function(ctx,code,summaries=effects)
                     stage='call_summary'
                     if len(code.dataflow_attempts)==count or code.dataflow.revision!=revision or not code.dataflow.status.convergence:
@@ -106,23 +119,34 @@ def analyze_calls(ctx, functions):
                         # Preserve the old report AND its matching summary revision.
                         updated[code.key]=previous[code.key]
                     else:
-                        updated[code.key]=summarize(code.ir,code.dataflow,code.key in abi,ctx.engine_budget)
+                        updated[code.key]=summarize(code.ir,code.dataflow,code.key in abi,budget)
                     report.summaries[code.key]=updated[code.key]
-                except (InputChangedError, AdvancedLimit):
+                    if updated[code.key].digest()!=previous[code.key].digest():unchanged=False
+                except InputChangedError:
                     raise
+                except AdvancedLimit as exc:
+                    stop(code,exc);all_current=False;unchanged=False
+                    # Preserve the last matching pair; newer attempts stay as evidence.
+                    retain_pair(code,updated[code.key])
+                    if ctx.budget.global_exhausted:raise
                 except Exception as exc:
                     ctx.prepared.memory.verify_unchanged()
                     code.failures.append(dict(stage=stage,reason=f'{type(exc).__name__}: {exc}'))
                     report.issues.append('function_'+stage+'_failed')
                     updated[code.key]=previous[code.key]
+                    retain_pair(code,updated[code.key])
+                    report.summaries[code.key]=updated[code.key]
+                    stopped.add(code.key)
                     all_current=False
 
             report.summaries=updated
-            if all_current and all(updated[key].digest()==previous[key].digest() for key in identities):
+            if all_current and unchanged:
                 report.converged=True;break
             previous=updated
             if not all_current:
-                report.issues.append('retained_or_incomplete_dataflow_revision');break
+                reason='retained_or_incomplete_dataflow_revision'
+                if reason not in report.issues:report.issues.append(reason)
+                if unchanged:break
         else:
             report.issues.append('summary_updates_limit')
     except AdvancedLimit as exc:
