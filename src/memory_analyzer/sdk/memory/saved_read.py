@@ -38,8 +38,13 @@ def read_memory(output_dir, request):
             if request.address_space in ("kernel_virtual", "user_virtual_via_kernel"):
                 memory.prepare_kernel(out / "cache")
             response = memory.read(request)
-        if any(sha256(r.file_path) != r.sha256 for r in context.inputs):
-            raise SDKError("input_changed", "추가 읽기 중 입력이 바뀌었습니다. 읽은 값을 저장하지 않았습니다.")
+        for r in context.inputs:
+            if r.sha256.startswith("stat:"):
+                st = r.file_path.stat()
+                if f"stat:{st.st_size}:{st.st_mtime_ns}" != r.sha256:
+                    raise SDKError("input_changed", "추가 읽기 중 입력이 바뀌었습니다. 읽은 값을 저장하지 않았습니다.")
+            elif sha256(r.file_path) != r.sha256:
+                raise SDKError("input_changed", "추가 읽기 중 입력이 바뀌었습니다. 읽은 값을 저장하지 않았습니다.")
         path = out / "details/memory_reads" / f"{uuid4().hex}.json"
         atomic_json(path, response)
         with StorageWriter(out) as writer, writer.conn:

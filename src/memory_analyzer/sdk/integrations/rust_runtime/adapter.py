@@ -38,7 +38,7 @@ class RustBackend:
             )))
 
         try:
-            report = analyze(target.core_path, target.manifest_path, folder, hash_core=True, reports_ready=ready)
+            report = analyze(target.core_path, target.manifest_path, folder, hash_core=False, reports_ready=ready)
         except Exception as exc:  # noqa: BLE001 -- isolate target failures; preserve traceback and peers
             return failed_outcome(target, exc, folder, "rust")
         return TargetOutcome(

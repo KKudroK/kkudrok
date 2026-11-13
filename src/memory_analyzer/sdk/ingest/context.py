@@ -6,6 +6,7 @@ from .validate import validate_inputs
 
 def build_target_context(request):
     case, isf, entries, meta, inputs, warnings = validate_inputs(request)
+    by_id = {r.input_id: r for r in inputs}
     m, source = case.manifest, case.manifest["source"]
     processes = {}
     for key, e in entries.items():
@@ -21,12 +22,11 @@ def build_target_context(request):
             None,
             f"core:{key}",
             e.core_path,
-            e.sha256(),
+            by_id[f"core:{key}"].sha256,
             len(e.captured_runs),
             e.manifest_path,
             e.capture_status,
         )
-    by_id = {r.input_id: r for r in inputs}
     context = TargetContext(
         str(uuid4()),
         source["boot_id"],

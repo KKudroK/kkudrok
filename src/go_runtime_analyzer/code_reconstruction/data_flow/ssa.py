@@ -5,10 +5,11 @@ import hashlib
 class Values:
     def __init__(self,report,budget):
         self.report=report;self.budget=budget;self.keys={};self.dependencies={}
+        self._id_prefix=f'({repr(report.identity)}, '.encode()
     def define(self,key,width,kind,dependencies=(),*,constant=None,address=None,pc=None,evidence=None,detail=None):
         if key not in self.keys:
             self.budget.take('ssa_values')
-            digest=hashlib.sha256(repr((self.report.identity,key)).encode()).hexdigest()[:24]
+            digest=hashlib.sha256(self._id_prefix+repr(key).encode()+b')').hexdigest()[:24]
             ident='v'+digest;self.keys[key]=ident;self.dependencies[ident]=set()
             self.report.values[ident]=dict(id=ident,width=width,kind=kind,pc=pc,evidence=evidence,
                                           dependencies=[],constant=None,address=None,detail=detail)

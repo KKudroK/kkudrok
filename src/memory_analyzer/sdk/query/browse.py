@@ -85,7 +85,7 @@ class Browser:
         )
 
     def capabilities(self):
-        if self.r.version == 2:
+        if self.r.version >= 2:
             rows = self.rows("SELECT * FROM capabilities ORDER BY engine,feature,target_id")
         else:
             rows = [
@@ -97,7 +97,7 @@ class Browser:
 
     def unavailable(self, feature):
         engine = self.f.engine or ("runtime" if feature in ("objects", "goroutines", "frames", "types") else "kernel")
-        if self.r.version == 2:
+        if self.r.version >= 2:
             row = self.db.execute(
                 "SELECT status FROM capabilities WHERE engine=? AND feature=? AND target_id IN ('',?) "
                 "ORDER BY length(target_id) DESC LIMIT 1",
@@ -147,7 +147,7 @@ class Browser:
         return rows[0]
 
     def section_rows(self, process):
-        if self.r.version == 2:
+        if self.r.version >= 2:
             rows = self.rows(
                 "SELECT * FROM process_sections WHERE process_key=? ORDER BY section,engine", (process["process_key"],)
             )
@@ -259,7 +259,7 @@ class Browser:
                 self.r.output_dir, "sockets", host_pid=process["host_pid"], limit=1,
             ))
             add("sockets", "kernel", sockets.total)
-        if self.r.version == 2:
+        if self.r.version >= 2:
             target = process["target_id"] or key
             for name, table in (("objects", "runtime_objects"), ("code", "code_units")):
                 for row in self.db.execute(
@@ -293,7 +293,7 @@ class Browser:
                 if self.f.engine and not inventory
                 else "AVAILABLE",
             )
-        if section == "goroutines" and self.r.version == 2:
+        if section == "goroutines" and self.r.version >= 2:
             obs = [r for r in sections if r["section"] == "goroutines"]
             if obs:
                 return self.result(
@@ -370,7 +370,7 @@ class Browser:
         )
 
     def resource_rows(self):
-        if self.r.version == 2:
+        if self.r.version >= 2:
             return self.rows("SELECT * FROM resources ORDER BY rowid")
         resources = {}
         for row in self.rows("SELECT * FROM kernel_fds ORDER BY id"):
@@ -395,7 +395,7 @@ class Browser:
             ).fetchone()
             if row is None:
                 raise SDKError("unknown_resource", "Unknown saved file ID")
-            if self.r.version == 2:
+            if self.r.version >= 2:
                 data = self.r.record(self.f.selector)
             else:
                 with self.r.artifact(row["detail_file"]).open("rb") as stream:
@@ -408,7 +408,7 @@ class Browser:
                     "SELECT * FROM evidence_links WHERE source_id=? OR target_id=? ORDER BY link_id",
                     (self.f.selector, self.f.selector),
                 )
-                if self.r.version == 2
+                if self.r.version >= 2
                 else []
             )
             return self.result(
@@ -459,7 +459,7 @@ class Browser:
                 "SELECT * FROM evidence_links WHERE source_id=? OR target_id=? ORDER BY link_id",
                 (resource["resource_id"], resource["resource_id"]),
             )
-            if self.r.version == 2
+            if self.r.version >= 2
             else []
         )
         return self.result(
@@ -470,7 +470,7 @@ class Browser:
         )
 
     def units(self, process=None, *, paged=False):
-        if self.r.version == 2:
+        if self.r.version >= 2:
             clauses, args = [], []
             for key, value in (
                 ("engine", self.f.engine),
@@ -528,7 +528,7 @@ class Browser:
             raise SDKError("unknown_code_unit", "Select an ID from show code")
         unit = selected[0]
         total = 0
-        if self.r.version == 2:
+        if self.r.version >= 2:
             reps = self.rows(
                 "SELECT * FROM code_representations WHERE unit_id=? ORDER BY representation_id", (unit["unit_id"],)
             )
@@ -580,12 +580,12 @@ class Browser:
                 "SELECT * FROM evidence_links WHERE source_id=? OR target_id=? ORDER BY link_id",
                 (unit["unit_id"], unit["unit_id"]),
             )
-            if self.r.version == 2
+            if self.r.version >= 2
             else []
         )
         ranges = (
             self.rows("SELECT * FROM code_ranges WHERE unit_id=? ORDER BY ordinal", (unit["unit_id"],))
-            if self.r.version == 2
+            if self.r.version >= 2
             else []
         )
         for row in ranges:
@@ -595,11 +595,11 @@ class Browser:
             "Code " + unit["unit_id"],
             payload={"unit": unit, "observations": observations, "links": links, "ranges": ranges},
             state="AVAILABLE" if observations else "NOT SAVED",
-            total=total if self.r.version == 2 else len(observations),
+            total=total if self.r.version >= 2 else len(observations),
         )
 
     def object_list(self, process=None):
-        if self.r.version != 2 or self.f.engine not in (None, "runtime"):
+        if self.r.version < 2 or self.f.engine not in (None, "runtime"):
             return self.unavailable("objects")
         clauses, args = ["engine='runtime'"], []
         if process is not None:
@@ -625,7 +625,7 @@ class Browser:
                 "SELECT * FROM evidence_links WHERE source_id=? OR target_id=? ORDER BY link_id",
                 (self.f.selector, self.f.selector),
             )
-            if self.r.version == 2 and self.f.selector and process is None
+            if self.r.version >= 2 and self.f.selector and process is None
             else []
         )
         if self.f.selector and process is None:
@@ -681,7 +681,7 @@ class Browser:
                            "label": f"{r['comm']} (PID {r['host_pid']})", "engine": "core/kernel"},
             )
         if self.f.engine in (None, "kernel"):
-            if self.r.version == 2:
+            if self.r.version >= 2:
                 sql_group(
                     "resources", "resource_id,label", "instr(search_fold(label),?)>0", (folded,), "rowid",
                     lambda r: {"kind": "resource", "id": r["resource_id"], "label": r["label"], "engine": "kernel"},
@@ -696,7 +696,7 @@ class Browser:
                 "CAST(file_id AS INTEGER)",
                 lambda r: {"kind": "file", "id": "file:" + r["file_id"], "label": r["path"], "engine": "kernel"},
             )
-        if self.r.version == 2:
+        if self.r.version >= 2:
             where, args = "instr(search_fold(name),?)>0", [folded]
             if self.f.engine is not None:
                 where += " AND engine=?"
@@ -710,7 +710,7 @@ class Browser:
                 {"kind": "code", "id": r["unit_id"], "label": r["name"], "engine": r["engine"]}
                 for r in self.units() if folded in (r["name"] or "").casefold()
             ])
-        if self.r.version == 2 and self.f.engine in (None, "runtime"):
+        if self.r.version >= 2 and self.f.engine in (None, "runtime"):
             sql_group(
                 "runtime_objects", "object_id,type_name",
                 "instr(search_fold(type_name),?)>0 OR instr(search_fold(object_id),?)>0", (folded,) * 2,

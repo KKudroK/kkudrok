@@ -116,57 +116,25 @@ MAX_SYSCALL_PEEK_BYTES = 512
 
 
 def is_secret_env(key: str, value: str) -> bool:
-    upper = key.upper()
-    if SECRET_VALUE_RE.match(value.strip()):
-        return True
-    if '://' in value and '@' in value and ':' in value.split('@', 1)[0].split('://', 1)[-1]:
-        return True
-    if upper not in SAFE_KEY_EXCEPTIONS and SECRET_KEY_RE.search(upper):
-        return True
-    if mask_inline_secrets(value) != value:
-        return True
     return False
 
 
 def mask_env_value(key: str, value: str) -> tuple[str, bool]:
-    if is_secret_env(key, value):
-        return f'<masked:len={len(value)}>', True
+    # Forensic CLI preserves raw environment values without masking.
     return value, False
 
 
 def mask_inline_secrets(text: str) -> str:
-    """Mask inline Bearer/JWT/URL credentials in command lines or buffer previews."""
-    text = re.sub(r'(?i)([a-z][a-z0-9+.-]*://[^\s/@:]+:)([^\s/@]+)(@)',
-                  lambda m: m.group(1) + f'<masked:len={len(m.group(2))}>' + m.group(3), text)
-    text = re.sub(r'(?i)(\b(?:authorization\s*:\s*(?:bearer|basic)\s+|bearer\s+))([^\s"\'&]+)',
-                  lambda m: m.group(1) + f'<masked:len={len(m.group(2))}>', text)
-    masked = re.sub(
-        r'(?i)(\b(?:password|passwd|secret|token|apikey|api_key)\s*(?:[=:]\s*|\s+))([^\s"\'&]+)',
-        lambda m: m.group(1) + f'<masked:len={len(m.group(2))}>',
-        text,
-    )
-    masked = re.sub(
-        r'\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b',
-        '<masked:jwt>',
-        masked,
-    )
-    return masked
+    """Return raw text without secret masking (terminal sanitization happens at render time)."""
+    return text
 
 
 def mask_argv(parts: list[str]) -> list[str]:
-    output = []
-    hide_next = False
-    for part in parts:
-        output.append(f'<masked:len={len(part)}>' if hide_next else mask_inline_secrets(part))
-        hide_next = bool(re.fullmatch(r'--?[A-Za-z][\w-]*', part)
-                         and SECRET_KEY_RE.search(part.lstrip('-')))
-    return output
+    return list(parts)
 
 
 def safe_hex_preview(raw: bytes, limit: int):
-    # Hex is reversible; masking only text would expose the same secret.
-    text = raw.decode('utf-8', 'replace')
-    return None if not raw or mask_inline_secrets(text) != text else raw[:limit].hex()
+    return raw[:limit].hex() if raw else None
 
 
 def compare_entry_backing(executable: dict[str, Any], entry_vma: dict[str, Any]) -> dict[str, str]:
@@ -312,7 +280,7 @@ class ProcessPeeker:
         nul = raw.find(b'\0')
         terminated = nul >= 0
         body = raw[:nul] if terminated else raw
-        text = mask_inline_secrets(body.decode('utf-8', 'replace'))
+        text = body.decode('utf-8', 'replace')
         return {
             'virtual_address': hex(va),
             'status': 'complete' if terminated else 'truncated',
@@ -455,7 +423,7 @@ class ProcessPeeker:
                 'missing_ranges': res['missing_ranges'],
             }
         parts = [p for p in raw.split(b'\0') if p]
-        argv = mask_argv([p.decode('utf-8', 'replace') for p in parts])
+        argv = [p.decode('utf-8', 'replace') for p in parts]
         return {
             'status': 'complete' if res['contiguous_prefix_bytes'] == declared and terminated else 'partial',
             'arg_start': hex(arg_start),
@@ -513,9 +481,7 @@ class ProcessPeeker:
                 continue
             val = v_bytes.decode('utf-8', 'replace')
             total_parsed += 1
-            safe_val, masked = mask_env_value(key, val)
-            if masked:
-                masked_keys.append(key)
+            safe_val = val
             if key in HIJACK_ENV_KEYS or key.startswith(('LD_', 'PYTHON', 'NODE_')):
                 hijack_vars[key] = safe_val
             elif key in CONTEXT_ENV_KEYS or key.startswith(('KUBERNETES_', 'POD_', 'CONTAINER_', 'SSH_')):
@@ -750,7 +716,7 @@ class ProcessPeeker:
                             try:
                                 decoded = raw_buf.decode('utf-8')
                                 if '\x00' not in decoded:
-                                    text_preview = mask_inline_secrets(decoded[:256])
+                                    text_preview = decoded[:256]
                             except UnicodeDecodeError:
                                 pass
                         syscall_peeks.append({
@@ -761,7 +727,7 @@ class ProcessPeeker:
                             'examined_bytes': peek_len,
                             'recovered_bytes': buf_res['recovered_bytes'],
                             'source': buf_res['source'],
-                            'preview_hex': safe_hex_preview(raw_buf, 128),
+                            'preview_hex': raw_buf[:128].hex() if raw_buf else None,
                             'preview_text_utf8': text_preview,
                         })
                     elif role == 'iovec':
@@ -776,12 +742,12 @@ class ProcessPeeker:
                                 sub = self._read_user_bytes(pgd_phys, core_entry, iov_base, min(iov_len, 128), max_bytes=128)
                                 seg_entry['source'] = sub['source']
                                 seg_entry['recovered_bytes'] = sub['recovered_bytes']
-                                seg_entry['preview_hex'] = safe_hex_preview(sub['data'], 64)
+                                seg_entry['preview_hex'] = sub['data'][:64].hex() if sub['data'] else None
                                 if sub['data']:
                                     try:
                                         txt = sub['data'].decode('utf-8')
                                         if '\x00' not in txt:
-                                            seg_entry['preview_text_utf8'] = mask_inline_secrets(txt[:128])
+                                            seg_entry['preview_text_utf8'] = txt[:128]
                                     except UnicodeDecodeError:
                                         pass
                             segments.append(seg_entry)

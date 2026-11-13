@@ -25,6 +25,8 @@ class AnalysisRequest:
     verify_hashes: bool = True
     clock_ticks: int = 100
     timeout_seconds: float | None = None
+    allow_empty_pods: bool = False
+    extra_kernel_dumps: tuple[tuple[Path, Path | None], ...] = ()
 
 
 @dataclass(frozen=True)

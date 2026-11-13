@@ -1,85 +1,109 @@
-"""Terminal and text renderers for multi-node cluster analysis results."""
+"""Terminal and JSON renderers for multi-node cluster analysis in deadpod-demo style."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict
 
 from ..sdk.query.cluster import ClusterAnalysisResult
-from .terminal import paint
+from .terminal import paint, safe_text
 
 
 def render_cluster(res: ClusterAnalysisResult, color: bool = True) -> str:
-    lines = []
-    lines.append(paint("KKUDROK · MULTI-NODE CLUSTER FORENSICS", "bright_cyan", enabled=color))
+    lines: list[str] = []
+    lines.append(
+        paint(
+            f"KKUDROK · CLUSTER INVENTORY & CORRELATION ({len(res.nodes)} nodes)",
+            "bright_cyan",
+            enabled=color,
+        )
+    )
     lines.append("═" * 105)
     lines.append("")
-    
-    # Section 1: Analyzed Nodes
-    lines.append(paint("1. CLUSTER NODES & PODS INGESTED", "bright_white", enabled=color))
-    lines.append(f"{'NODE NAME':<20} {'KERNEL':<18} {'POD NAME':<18} {'PROCESSES':<10} {'ESTABLISHED SOCKS':<18} {'CLUSTER STATUS'}")
+
+    # [CLUSTER_NODES]
+    lines.append(paint("[CLUSTER_NODES]", "bright_cyan", enabled=color))
+    lines.append(
+        f"{'NODE':<22} {'KERNEL':<22} {'CAPTURE_POLICY':<18} {'PODS':<6} {'PROCS':<7} {'SOCKS':<7} {'DEAD':<6} {'CORRELATIONS'}"
+    )
     lines.append("─" * 105)
     for n in res.nodes:
-        status_tag = paint("EXCLUDED (DECOY)", "bright_yellow", enabled=color) if n.node_name in res.excluded_nodes else paint("INVOLVED (ATTACK CHAIN)", "bright_green", enabled=color)
-        pod_names = ", ".join(p["pod_name"] for p in n.pods) or "(none)"
+        corr_tag = (
+            paint("NO_CROSS_LINK", "bright_yellow", enabled=color)
+            if n.node_name in res.unlinked_nodes
+            else paint("LINKED", "bright_green", enabled=color)
+        )
         lines.append(
-            f"{n.node_name:<20} {n.kernel_release:<18} {pod_names:<18} {n.process_count:<10} "
-            f"{n.socket_count:<18} {status_tag}"
+            f"{safe_text(n.node_name):<22} {safe_text(n.kernel_release)[:21]:<22} "
+            f"{safe_text(n.capture_policy or '-'):<18} {n.pod_count:<6} {n.process_count:<7} "
+            f"{n.socket_count:<7} {n.dead_task_count:<6} {corr_tag}"
         )
     lines.append("")
-    
-    # Section 2: Cross-Node Attack Path
-    lines.append(paint("2. CROSS-NODE NETWORK ATTACK PATH (SERVICE NAT & VXLAN OVERLAY)", "bright_white", enabled=color))
+
+    # [CAPTURE_WINDOWS] — never treat independent node dumps as an atomic cluster snapshot
+    lines.append(paint("[CAPTURE_WINDOWS]", "bright_cyan", enabled=color))
+    for n in res.nodes:
+        window = f"{safe_text(n.capture_started_utc or '-')} .. {safe_text(n.capture_finished_utc or '-')}"
+        lines.append(
+            f"  {safe_text(n.node_name):<22} boot_id={safe_text(n.boot_id or '-')}  atomic={n.atomic}  CAPTURE_UTC={window}"
+        )
+    lines.append("")
+
+    # [HORIZONTAL_NETWORK_RELATIONS]
+    lines.append(paint("[HORIZONTAL_NETWORK_RELATIONS]", "bright_cyan", enabled=color))
     if not res.cross_node_links:
-        lines.append("  (No cross-node connections established among ingested nodes)")
+        lines.append("  (No cross-node connections observed among supplied captures)")
     else:
         lines.append(
-            f"{'SRC NODE':<18} {'SRC POD / IP':<28} {'INTERMEDIATE (SERVICE VIP)':<26} "
-            f"{'DEST NODE / POD':<26} {'STATE'}"
+            f"{'SRC_NODE/POD':<34} {'VIA_VIP':<22} {'DST_NODE/POD':<34} {'TIER':<26} {'CONF'}"
         )
-        lines.append("─" * 115)
+        lines.append("─" * 124)
         for link in res.cross_node_links:
-            src_desc = f"{link.src_pod} ({link.src_ip}:{link.src_port})"
-            via_desc = f"{link.dst_service_or_ip}:{link.dst_port}"
-            dst_desc = f"{link.target_node} / {link.target_pod} ({link.target_ip}:{link.target_port})"
-            state_tag = paint(link.status, "bright_green", enabled=color)
-            lines.append(
-                f"{link.src_node:<18} {src_desc:<28} {via_desc:<26} {dst_desc:<26} {state_tag}"
+            src_desc = f"{safe_text(link.src_node)}/{safe_text(link.src_pod)} ({link.src_ip}:{link.src_port})"
+            via_desc = (
+                f"{link.dst_service_or_ip}:{link.dst_port}"
+                if link.dst_service_or_ip != link.target_ip
+                else "-"
             )
-            lines.append(f"   ↳ Kernel Evidence: {link.evidence}")
+            dst_desc = f"{safe_text(link.target_node)}/{safe_text(link.target_pod)} ({link.target_ip}:{link.target_port})"
+            conf_col = paint(link.confidence, "bright_green" if link.confidence == "HIGH" else "bright_yellow", enabled=color)
+            lines.append(
+                f"{src_desc:<34} {via_desc:<22} {dst_desc:<34} {safe_text(link.tier):<26} {conf_col}"
+            )
+            lines.append(f"   basis: {safe_text(link.evidence)}  clock={link.observed_clock_domain}")
     lines.append("")
-    
-    # Section 3: Sensitive File & In-Memory Payload Artifacts
-    lines.append(paint("3. CORRELATED FILE & RUNTIME MEMORY ARTIFACTS BY NODE", "bright_white", enabled=color))
+
+    # [OBSERVED_FILES_AND_VFS]
+    lines.append(paint("[OBSERVED_FILES_AND_VFS]", "bright_cyan", enabled=color))
     for n in res.nodes:
-        node_header = f"  [{n.node_name}]"
-        lines.append(paint(node_header, "bright_cyan", enabled=color))
-        
-        # Files
-        lines.append("    • Open Files (/data/):")
-        if not n.sensitive_files:
-            lines.append("      (No files in /data/ observed)")
+        lines.append(paint(f"  [{safe_text(n.node_name)}]", "bright_white", enabled=color))
+        if n.unlinked_files:
+            for u in n.unlinked_files[:12]:
+                lines.append(
+                    f"    UNLINKED  pid={u.get('host_pid', '-')} path={safe_text(u.get('path') or '-')} "
+                    f"state={safe_text(u.get('vfs_state') or 'unlinked')}"
+                )
+        elif n.vfs_residuals:
+            for v in n.vfs_residuals[:8]:
+                lines.append(
+                    f"    VFS_CACHE fs={safe_text(v.get('fs_kind') or '-')} path={safe_text(v.get('path') or '-')} "
+                    f"nlink={v.get('nlink')}"
+                )
         else:
-            for f in n.sensitive_files:
-                fpath = paint(f['path'], "bright_yellow", enabled=color)
-                lines.append(f"      - PID {f['pid']} ({f['comm']}) in {f['pod_name']}: FD {f['fd']} -> {fpath}")
-                
-        # Recovered Memory Payloads
-        lines.append("    • Recovered Memory Payloads (Go Runtime Heap / Core):")
-        if not n.recovered_payloads:
-            lines.append("      (No matching exploit tokens recovered)")
-        else:
-            for p_str in n.recovered_payloads:
-                token_paint = paint(p_str, "bright_magenta", enabled=color)
-                lines.append(f"      - {token_paint}")
-        lines.append("")
-        
-    # Section 4: Narrative Summary
-    lines.append(paint("4. MULTI-NODE ATTACK CHAIN SYNTHESIS", "bright_white", enabled=color))
-    for n in res.attack_narrative:
-        lines.append(f"  • {n}")
-        
+            lines.append(f"    (open_files={n.file_count}, no unlinked/VFS residual files flagged)")
+    lines.append("")
+
+    # [OBSERVED_FLOWS]
+    lines.append(paint("[OBSERVED_FLOWS]", "bright_cyan", enabled=color))
+    if not res.observed_flows:
+        lines.append("  (No cross-node flow chains formed)")
+    else:
+        for flow in res.observed_flows:
+            lines.append(f"  {safe_text(flow)}")
     lines.append("")
     lines.append("═" * 105)
     return "\n".join(lines)
 
 
 def render_cluster_json(res: ClusterAnalysisResult) -> str:
-    import json
-    from dataclasses import asdict
-    return json.dumps(asdict(res), indent=2)
+    return json.dumps(asdict(res), ensure_ascii=False, indent=2)

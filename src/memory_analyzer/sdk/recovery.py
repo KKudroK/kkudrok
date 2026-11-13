@@ -71,12 +71,15 @@ def _save_file(output_dir, file_id, destination, *, kernel_dump_dir=None, includ
             raise SDKError("missing_report_line", "Recovery detail line is missing.")
 
         case_dir = Path(kernel_dump_dir) if kernel_dump_dir is not None else Path(original["file_path"]).parent
-        with DumpCase(case_dir) as case:
-            if case.provenance()["lime_sha256"] != original["sha256"]:
+        check_hashes = original.get("sha256") not in (None, "", "skipped")
+        with DumpCase(case_dir, verify_hashes=check_hashes) as case:
+            if check_hashes and case.provenance()["lime_sha256"] != original["sha256"]:
                 raise SDKError("different_original_input", "KernelDump differs from the analyzed input.")
             provenance = case.provenance()
 
             def verify_input():
+                if not check_hashes:
+                    return
                 for path, key in ((case.image, "lime_sha256"), (case.ledger, "ranges_sha256"),
                                   (case.directory / "manifest.json", "manifest_sha256")):
                     if sha256(path) != provenance[key]:

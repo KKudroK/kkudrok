@@ -96,6 +96,44 @@ def _subtract(start, end, occupied):
         yield cursor, end
 
 
+def _read_image_from_auxv(memory, limits):
+    """Fallback ELF reconstruction from AUXV when NT_FILE is absent (static binaries)."""
+    auxv = memory.auxv
+    phdr_va = auxv.get(3)
+    phent = auxv.get(4)
+    phnum = auxv.get(5)
+    entry = auxv.get(9)
+    if not (phdr_va and phent == 56 and 0 < (phnum or 0) <= limits.max_image_program_headers and entry):
+        return None
+    for base in dict.fromkeys((phdr_va - 64, phdr_va & ~0xFFF)):
+        try:
+            hdr_bytes = memory.read_va(base, 64)
+            header = struct.unpack('<16sHHIQQQIHHHHHH', hdr_bytes)
+            ident, kind, machine, version, _h_entry, phoff = header[:6]
+            if ident[:7] != b'\x7fELF\x02\x01\x01' or kind not in (2, 3) or machine != 62 or version != 1:
+                continue
+            if header[9] != phent or header[10] != phnum or base + phoff != phdr_va:
+                continue
+            raw = memory.read_va(phdr_va, phnum * phent)
+            entries = [struct.unpack_from('<IIQQQQQQ', raw, i * phent) for i in range(phnum)]
+            loads = [p for p in entries if p[0] == 1]
+            anchors = [p for p in loads if p[2] == 0 and p[5] >= 64]
+            if len(anchors) != 1:
+                continue
+            bias = base - anchors[0][3]
+            ranges = []
+            for _, flags, offset, va, _, filesz, memsz, _ in loads:
+                if filesz and bias + va + memsz <= ADDRESS_LIMIT:
+                    ranges.append(ImageLoad(bias + va, bias + va + filesz, offset, flags))
+            ranges.sort(key=lambda r: r.start)
+            path = memory.capture.executable or "<static_main>"
+            return ImageRecord(f'elf:{base:x}:{bias:x}', base, bias, path, path.encode('utf-8', 'replace'),
+                               tuple(ranges), phdr_va, phnum, phent, entry, main_basis=('AUXV', 'resident_ELF'))
+        except (InputFormatError, MemoryReadError, struct.error, ValueError):
+            continue
+    return None
+
+
 def discover_images(memory, limits):
     images, issues, unresolved = [], [], []
     anchors = [m for m in memory.file_mappings if m.file_offset == 0]
@@ -106,6 +144,10 @@ def discover_images(memory, limits):
         except (InputFormatError, MemoryReadError, ValueError) as exc:
             issues.append(f'image at {mapping.start:#x}: {exc}')
             unresolved.append(mapping)
+    if not images:
+        aux_img = _read_image_from_auxv(memory, limits)
+        if aux_img is not None:
+            images.append(aux_img)
     if not inventory_complete:
         issues.append('image inventory limit reached')
     executable = memory.capture.executable
@@ -129,11 +171,12 @@ def discover_images(memory, limits):
                 candidates = []
             if len(candidates) == 1:
                 selected = candidates[0]
-                basis = ['manifest_executable', 'NT_FILE', 'resident_ELF']
+                basis = ['manifest_executable', *(['NT_FILE'] if anchors else ()), 'resident_ELF']
                 if observed:
                     basis.append('AUXV_crosscheck')
     elif len(observed) == 4 and len(aux_matches) == 1:
-        selected, basis = aux_matches[0], ['AUXV', 'NT_FILE', 'resident_ELF']
+        selected = aux_matches[0]
+        basis = ['AUXV', *(['NT_FILE'] if anchors else ()), 'resident_ELF']
     if selected is not None:
         status = 'identified'
     if not inventory_complete and status != 'conflict':

@@ -23,10 +23,13 @@ def integer(value, name, minimum=0, maximum=2**63 - 1):
     return value
 
 
-def input_record(name, kind, path, status, start=None, end=None, expected=None):
+def input_record(name, kind, path, status, start=None, end=None, expected=None, *, verify_hashes=True):
     path = Path(path).resolve(strict=True)
     before = path.stat()
-    digest = sha256(path)
+    if verify_hashes:
+        digest = sha256(path)
+    else:
+        digest = expected if isinstance(expected, str) and expected else f"stat:{before.st_size}:{before.st_mtime_ns}"
     after = path.stat()
     require(
         (before.st_size, before.st_mtime_ns, before.st_ctime_ns)
@@ -34,7 +37,7 @@ def input_record(name, kind, path, status, start=None, end=None, expected=None):
         "input_changed",
         "검증 중 입력이 바뀌었습니다.",
     )
-    require(expected is None or digest == expected, "hash_mismatch", f"수집 기록과 파일 해시가 다릅니다: {name}")
+    require(not verify_hashes or expected is None or digest == expected, "hash_mismatch", f"수집 기록과 파일 해시가 다릅니다: {name}")
     return InputRecord(
         name,
         kind,
@@ -48,7 +51,8 @@ def input_record(name, kind, path, status, start=None, end=None, expected=None):
 
 
 def validate_request(request):
-    require(bool(request.poddump_manifests), "missing_manifest", "PodDump manifest가 필요합니다.")
+    if not getattr(request, "allow_empty_pods", False):
+        require(bool(request.poddump_manifests), "missing_manifest", "PodDump manifest가 필요합니다.")
     require(
         bool(request.engines) and len(set(request.engines)) == len(request.engines),
         "invalid_engines",
@@ -90,7 +94,8 @@ def validate_request(request):
 
 
 def validate_inputs(request):
-    case = DumpCase(Path(request.kernel_dump_dir))
+    verify_hashes = bool(request.verify_hashes)
+    case = DumpCase(Path(request.kernel_dump_dir), verify_hashes=verify_hashes)
     try:
         km = case.manifest
         require(km["status"] != "failed", "failed_kernel_capture", "실패한 KernelDump 수집본입니다.")
@@ -117,17 +122,26 @@ def validate_inputs(request):
                 km["status"],
                 km.get("start_ns"),
                 km.get("end_ns"),
-                km["lime_sha256"],
+                km.get("lime_sha256"),
+                verify_hashes=verify_hashes,
             ),
-            input_record("kernel:ranges", "kernel_ranges", case.ledger, km["status"], expected=km["ranges_sha256"]),
+            input_record(
+                "kernel:ranges",
+                "kernel_ranges",
+                case.ledger,
+                km["status"],
+                expected=km.get("ranges_sha256"),
+                verify_hashes=verify_hashes,
+            ),
             input_record(
                 "kernel:manifest",
                 "kernel_manifest",
                 case.directory / "manifest.json",
                 km["status"],
                 expected=case.manifest_sha256,
+                verify_hashes=verify_hashes,
             ),
-            input_record("kernel:isf", "kernel_isf", isf, "provided"),
+            input_record("kernel:isf", "kernel_isf", isf, "provided", verify_hashes=verify_hashes),
         ]
         entries, metadata, warnings = {}, {}, []
         if km["status"] != "complete_for_policy":
@@ -149,7 +163,13 @@ def validate_inputs(request):
             require(isinstance(rows, list) and bool(rows), "missing_processes", "PodDump 프로세스 목록이 비었습니다.")
             records.append(
                 input_record(
-                    f"pod:manifest:{mi}", "poddump_manifest", mp, "provided", raw.get("begin_ns"), raw.get("end_ns")
+                    f"pod:manifest:{mi}",
+                    "poddump_manifest",
+                    mp,
+                    "provided",
+                    raw.get("begin_ns"),
+                    raw.get("end_ns"),
+                    verify_hashes=verify_hashes,
                 )
             )
             for row in rows:
@@ -248,8 +268,12 @@ def validate_inputs(request):
                     begin_ns=row.get("begin_ns", raw.get("begin_ns")),
                     end_ns=row.get("end_ns", raw.get("end_ns")),
                 )
-                measured_hash = entry.sha256()
-                core = entry.open_core()
+                core_stat = cp.stat()
+                if verify_hashes:
+                    measured_hash = entry.sha256()
+                else:
+                    measured_hash = expected_hash or f"stat:{core_stat.st_size}:{core_stat.st_mtime_ns}"
+                core = entry.open_core(verify_hash=verify_hashes)
                 require(
                     not core.prpsinfo or core.prpsinfo.get("pid") == pid,
                     "core_pid_mismatch",
@@ -273,10 +297,18 @@ def validate_inputs(request):
                 entries[key], metadata[key] = entry, raw
                 records.append(
                     input_record(
-                        f"core:{key}", "poddump_core", cp, row["status"], entry.begin_ns, entry.end_ns, measured_hash
+                        f"core:{key}",
+                        "poddump_core",
+                        cp,
+                        row["status"],
+                        entry.begin_ns,
+                        entry.end_ns,
+                        measured_hash,
+                        verify_hashes=False,
                     )
                 )
-        require(bool(entries), "no_usable_cores", "분석할 수 있는 Core가 하나 이상 필요합니다.")
+        if manifests or not getattr(request, "allow_empty_pods", False):
+            require(bool(entries), "no_usable_cores", "분석할 수 있는 Core가 하나 이상 필요합니다.")
         # PID reuse across manifests cannot be sent to a PID-only kernel selector.
         require(
             len({e.pid for e in entries.values()}) == len(entries),

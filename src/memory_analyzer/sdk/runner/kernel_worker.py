@@ -48,8 +48,11 @@ def _run(config_path):
                     reports[name] = str(output / record["report"])
             if envelope.get("errors"):
                 modules[mode + "_envelope"] = {"status": "partial", "errors": envelope["errors"]}
-            if not envelope.get("capture", {}).get("post_analysis_hash_verified"):
-                modules[mode + "_integrity"] = {"status": "failed", "error": "커널 입력의 실행 후 해시 검증 실패"}
+            cap = envelope.get("capture", {})
+            if (cfg.get("verify_hashes") and not cap.get("post_analysis_hash_verified")) or (
+                cap.get("post_analysis_stat_verified") is False
+            ):
+                modules[mode + "_integrity"] = {"status": "failed", "error": "커널 입력의 실행 후 무결성 검증 실패"}
         except Exception as exc:  # noqa: BLE001 -- isolate one engine; retain traceback and failure
             traceback.print_exc()
             modules[mode] = {"status": "failed", "error": str(exc)}
@@ -59,19 +62,22 @@ def _run(config_path):
 
     selected = cfg["kernel_submodes"]
     base_modes = {"relations", "network", "files", "terminal", "printk"}
+    manifest_flags = ["-m", *manifests] if manifests else []
+    pid_flags = ["--pid", *map(str, pids)] if pids else []
+    core_flags = ["--core-dir", *cfg["poddump_core_dirs"]] if cfg["poddump_core_dirs"] else []
     if base_modes <= set(selected):
         run(
             "all",
             root / "details/kernel",
-            ["-m", *manifests, "--pid", *map(str, pids), "--core-dir", *cfg["poddump_core_dirs"]],
+            [*manifest_flags, *pid_flags, *core_flags],
         )
     else:
         # Network accepts PIDs, so obtain verified target IDs first. Never broaden
         # to the entire node if identity validation is incomplete or unavailable.
         verified = pids
-        if "network" in selected:
+        if "network" in selected and pids:
             out = root / "details/kernel/identity"
-            run("relations", out, ["-m", *manifests, "--pid", *map(str, pids), "--feature", "identity"])
+            run("relations", out, [*manifest_flags, *pid_flags, "--feature", "identity"])
             if "relations" in reports:
                 data = load_json(reports.pop("relations"))
                 rejected = set(data["coverage"].get("missing_pids", [])) | set(
@@ -85,25 +91,28 @@ def _run(config_path):
             if mode == "forensics":
                 continue
             extra = []
-            if mode in ("relations", "terminal"):
-                extra += ["-m", *manifests, "--pid", *map(str, pids)]
+            if mode in ("relations", "terminal") and (manifests or pids):
+                extra += [*manifest_flags, *pid_flags]
+            if mode == "relations" and not (manifests or pids):
+                continue
             if mode == "network":
-                if not verified:
+                if manifests and not verified:
                     modules[mode] = {
                         "status": "failed",
                         "error": "확인된 PodDump 대상이 없어 네트워크 분석을 실행하지 않았습니다.",
                     }
                     continue
-                extra += ["--pid", *map(str, verified)]
+                if verified:
+                    extra += ["--pid", *map(str, verified)]
             run(mode, root / "details/kernel" / mode, extra)
-    if "forensics" in selected:
+    if "forensics" in selected and pids:
         from kernel_analyzer.forensics.shared import preparation_scope
 
         with preparation_scope():
             run(
                 "forensics",
                 root / "details/kernel_forensics",
-                ["-m", *manifests, "--pid", *map(str, pids), "--core-dir", *cfg["poddump_core_dirs"]],
+                [*manifest_flags, *pid_flags, *core_flags],
             )
     atomic_json(root / "details/kernel_worker_result.json", {
         "modules": modules, "reports": reports, "acceleration": backend_info(),

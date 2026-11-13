@@ -18,7 +18,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: python -m pip install -e ".[dev]"
       - run: python -c "from memory_analyzer.sdk.memory.native_backend import backend_info; info = backend_info(); assert info['selected'] == 'rust' and info['optimized'] and info['abi'] == 2"
-      - run: python -m ruff check src/memory_analyzer
+      - run: python -m ruff check src/memory_analyzer src/cpython_runtime_analyzer
       - run: cargo fmt --manifest-path native/Cargo.toml --check
       - run: cargo clippy --manifest-path native/Cargo.toml -- -D warnings
+      - run: python -c "import tempfile; from pathlib import Path; from types import SimpleNamespace; from memory_analyzer.sdk.storage.writer import StorageWriter; from memory_analyzer.sdk.query.reader import ResultReader; tmp = Path(tempfile.mkdtemp()); ctx = SimpleNamespace(run_id='ci', boot_id='b1', node_name='n1', inputs=(), warnings=()); w = StorageWriter(tmp, ctx); w.finalize_run('complete', False); w.close(); r = ResultReader(tmp); s = r.summary(); assert s.run_status == 'complete' and s.records[0]['overall_status'] == 'complete'; r.close()"
       - run: python -m build

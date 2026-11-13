@@ -72,6 +72,23 @@ class MemfdTracker:
         return inode, mapping
 
     def build_global_fd_index(self):
+        from .shared import preparation_cache
+        cache = preparation_cache()
+        dump_path = str(getattr(self.r.memory, 'path', '') or '')
+        cache_key = (dump_path, self.r.base.slide) if dump_path else None
+        if cache is not None and cache_key is not None:
+            fd_cache = cache.setdefault('fd_index', {})
+            entry = fd_cache.get(cache_key)
+            if entry is not None:
+                for k, v in entry['mm_to_procs'].items():
+                    self.mm_to_procs[k] = list(v)
+                for k, v in entry['object_to_fds'].items():
+                    self.object_to_fds[k] = list(v)
+                self.proc_fd_complete = dict(entry['proc_fd_complete'])
+                self.fd_index_complete = entry['fd_index_complete']
+                for err in entry['errors']:
+                    self.issues.errors.append(dict(err))
+                return
         for task_addr, pid in tasks(self.r, self.base, self.issues):
             try:
                 comm = self.r.base.comm(task_addr)
@@ -108,6 +125,14 @@ class MemfdTracker:
                 self.fd_index_complete = False
         if self.issues.error_count:
             self.fd_index_complete = False
+        if cache is not None and cache_key is not None:
+            cache.setdefault('fd_index', {})[cache_key] = {
+                'mm_to_procs': {k: list(v) for k, v in self.mm_to_procs.items()},
+                'object_to_fds': {k: list(v) for k, v in self.object_to_fds.items()},
+                'proc_fd_complete': dict(self.proc_fd_complete),
+                'fd_index_complete': self.fd_index_complete,
+                'errors': [dict(err) for err in self.issues.errors],
+            }
 
     def _is_memfd_file(self, file_ptr):
         inode, mapping = self._object_key(file_ptr)

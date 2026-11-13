@@ -21,6 +21,18 @@ TABLES = frozenset(
         "printk_events",
         "goroutines",
         "memory_reads",
+        "kernel_conntrack",
+        "kernel_socket_states",
+        "kernel_timewait_sockets",
+        "kernel_arp_neighbors",
+        "kernel_thread_activities",
+        "kernel_syscall_buffers",
+        "capture_nodes",
+        "pod_inventory",
+        "slab_dead_tasks",
+        "slab_namespaces",
+        "vfs_residual_files",
+        "horizontal_relations",
     )
 )
 
@@ -38,6 +50,7 @@ class StorageWriter:
         if context is not None:
             self.conn.executescript(files(__package__).joinpath("schema.sql").read_text(encoding="utf-8"))
             self.conn.executescript(files(__package__).joinpath("schema_v2.sql").read_text(encoding="utf-8"))
+            self.conn.executescript(files(__package__).joinpath("schema_v4.sql").read_text(encoding="utf-8"))
             with self.conn:
                 self.conn.execute(
                     "INSERT INTO analysis_runs(run_id,started_at,overall_status,boot_id,node_name) VALUES(?,?,?,?,?)",
@@ -166,7 +179,7 @@ class StorageWriter:
         with self.records.transaction(), self.conn:
             registered = {kind: self.register_artifact(path, kind) for kind, path in result.detail_files.items()}
             self.insert_records(result.summary_records)
-            if self.conn.execute("PRAGMA user_version").fetchone()[0] == 2:
+            if self.conn.execute("PRAGMA user_version").fetchone()[0] >= 2:
                 for batch in result.batches:
                     self.write_batch(batch, result.engine_name)
                 validator = BatchValidator(self, result.engine_name) if result.capabilities else None
@@ -204,7 +217,7 @@ class StorageWriter:
 
     def finalize_run(self, status, hash_verified):
         with self.conn:
-            if self.conn.execute("PRAGMA user_version").fetchone()[0] == 2 and status != "failed":
+            if self.conn.execute("PRAGMA user_version").fetchone()[0] >= 2 and status != "failed":
                 from .catalog import build_catalog
 
                 build_catalog(self)
@@ -233,7 +246,7 @@ class StorageWriter:
                 "UPDATE analysis_runs SET ended_at=?,overall_status=?,post_analysis_hash_verified=?,summary_json_path=?",
                 (now(), status, int(hash_verified), "details/result.json"),
             )
-        if self.conn.execute("PRAGMA user_version").fetchone()[0] == 2:
+        if self.conn.execute("PRAGMA user_version").fetchone()[0] >= 2:
             self.conn.execute("PRAGMA optimize")
 
     def close(self):

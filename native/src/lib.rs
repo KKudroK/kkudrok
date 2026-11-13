@@ -206,6 +206,50 @@ impl Capture {
         READS.fetch_add(1, Ordering::Relaxed);
         Ok(PyBytes::new(py, bytes))
     }
+    fn scan_u64_slots(
+        &self,
+        phys_start: u64,
+        phys_end: u64,
+        min_va: u64,
+        max_va: u64,
+        limit: usize,
+    ) -> PyResult<Vec<(u64, u64)>> {
+        if phys_end <= phys_start || min_va > max_va {
+            return Ok(Vec::new());
+        }
+        let mut matches = Vec::new();
+        let cap = limit.min(1_000_000);
+        for span in self
+            .image
+            .spans(phys_start, phys_end - phys_start)
+            .map_err(pyerr)?
+        {
+            if span.status != "selected" {
+                continue;
+            }
+            let Some(off) = span.offset else {
+                continue;
+            };
+            let start = off as usize;
+            let len = span.length as usize;
+            let Some(slice) = self.image.map.get(start..start + len) else {
+                continue;
+            };
+            let align = (8 - (span.address & 7)) & 7;
+            let mut pos = align as usize;
+            while pos + 8 <= slice.len() {
+                let val = u64::from_le_bytes(slice[pos..pos + 8].try_into().unwrap());
+                if val >= min_va && val <= max_va {
+                    matches.push((span.address + pos as u64, val));
+                    if matches.len() >= cap {
+                        return Ok(matches);
+                    }
+                }
+                pos += 8;
+            }
+        }
+        Ok(matches)
+    }
 }
 fn spans_list(py: Python<'_>, spans: Vec<Span>) -> PyResult<Bound<'_, PyList>> {
     let result = PyList::empty(py);
@@ -219,6 +263,7 @@ fn spans_list(py: Python<'_>, spans: Vec<Span>) -> PyResult<Bound<'_, PyList>> {
 struct X64Reader {
     image: Arc<Image>,
     root: u64,
+    levels: u8,
     pages: LruCache<u64, Vec<u8>>,
     translations: LruCache<u64, u64>,
 }
@@ -237,17 +282,29 @@ impl X64Reader {
             .ok_or("Physical page cache missing")?)
     }
     fn translate_inner(&mut self, address: u64) -> Result<u64> {
-        if address > MASK && address < 0xffff800000000000 {
-            return Err("Non-canonical/unsupported virtual address".into());
-        }
+        let va = if self.levels == 5 {
+            if address > ((1u64 << 56) - 1) && address < 0xff00_0000_0000_0000 {
+                return Err("Non-canonical/unsupported 5-level virtual address".into());
+            }
+            address & ((1u64 << 57) - 1)
+        } else {
+            if address > MASK && address < 0xffff800000000000 {
+                return Err("Non-canonical/unsupported virtual address".into());
+            }
+            address & MASK
+        };
         TRANSLATIONS.fetch_add(1, Ordering::Relaxed);
-        let va = address & MASK;
         let vpn = va >> 12;
         if let Some(base) = self.translations.get(&vpn) {
             return Ok(base + (va & 4095));
         }
         let mut table = self.root;
-        for shift in [39, 30, 21, 12] {
+        let shifts: &[u8] = if self.levels == 5 {
+            &[48, 39, 30, 21, 12]
+        } else {
+            &[39, 30, 21, 12]
+        };
+        for &shift in shifts {
             let offset = (((va >> shift) & 511) * 8) as usize;
             let entry = u64::from_le_bytes(
                 self.page(table)?[offset..offset + 8]
@@ -260,8 +317,8 @@ impl X64Reader {
                 ));
             }
             let large = (shift == 30 || shift == 21) && entry & 128 != 0;
-            if shift == 39 && entry & 128 != 0 {
-                return Err("Invalid PML4 large-page flag".into());
+            if shift > 30 && entry & 128 != 0 {
+                return Err("Invalid upper-level large-page flag".into());
             }
             if large || shift == 12 {
                 if large && entry & (((1u64 << shift) - 1) & !8191) != 0 {
@@ -356,13 +413,18 @@ impl X64Reader {
 #[pymethods]
 impl X64Reader {
     #[new]
-    fn new(capture: &Capture, root: u64) -> PyResult<Self> {
+    #[pyo3(signature = (capture, root, levels = 4))]
+    fn new(capture: &Capture, root: u64, levels: u8) -> PyResult<Self> {
         if root == 0 || root >= 1 << 52 || root % 4096 != 0 {
             return Err(pyerr("Invalid page-table root".into()));
+        }
+        if levels != 4 && levels != 5 {
+            return Err(pyerr("Unsupported page-table depth".into()));
         }
         Ok(Self {
             image: capture.image.clone(),
             root,
+            levels,
             pages: LruCache::new(NonZeroUsize::new(2048).unwrap()),
             translations: LruCache::new(NonZeroUsize::new(16384).unwrap()),
         })

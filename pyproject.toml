@@ -32,7 +32,7 @@ cargo-manifest-args = ["--locked"]
 "go_runtime_analyzer" = ["UPSTREAM.txt"]
 "native_runtime_analyzer" = ["UPSTREAM.txt"]
 "rust_runtime_analyzer" = ["UPSTREAM.txt"]
-"memory_analyzer.sdk.storage" = ["schema.sql", "schema_v2.sql"]
+"memory_analyzer.sdk.storage" = ["*.sql"]
 "kernel_analyzer.relations" = ["*.json"]
 "kernel_analyzer.network" = ["*.json"]
 

@@ -96,19 +96,31 @@ def analyze_calls(ctx, functions):
         from .runtime_models import call_models
         models,proofs=call_models(ctx,functions,decision)
         report.helper_proofs=proofs
+        changed_identities=set()
         for revision in range(1,min(4,ctx.budget.limits.max_summary_updates)+1):
             report.revision=revision
             report.summaries=dict(previous)
             updated=dict(previous);all_current=not stopped;unchanged=True
+            next_changed=set()
             for code in functions:
                 if code.key not in previous or code.key in stopped:
                     all_current=False
+                    continue
+                targets=_call_targets(code)
+                if revision == 1:
+                    needs_run=any(previous.get(t['identity']) is not None for t in targets.values()) or bool(models.get(code.key))
+                else:
+                    callees={t['identity'] for t in targets.values()}
+                    needs_run=bool(callees & changed_identities)
+                if not needs_run:
+                    if code.dataflow is None or not code.dataflow.status.convergence:
+                        all_current=False
                     continue
                 budget=ctx.engine_for(code)
                 stage='call_reanalysis'
                 try:
                     budget.take('summary_nodes',len(code.calls)+1)
-                    bindings={pc:previous.get(target['identity']) for pc,target in _call_targets(code).items()}
+                    bindings={pc:previous.get(target['identity']) for pc,target in targets.items()}
                     effects=CallEffects(ctx._session_token,code.key,revision,bindings,models.get(code.key,{}))
                     count=len(code.dataflow_attempts)
                     solve_function(ctx,code,summaries=effects)
@@ -121,11 +133,13 @@ def analyze_calls(ctx, functions):
                     else:
                         updated[code.key]=summarize(code.ir,code.dataflow,code.key in abi,budget)
                     report.summaries[code.key]=updated[code.key]
-                    if updated[code.key].digest()!=previous[code.key].digest():unchanged=False
+                    if updated[code.key].digest()!=previous[code.key].digest():
+                        unchanged=False
+                        next_changed.add(code.key)
                 except InputChangedError:
                     raise
                 except AdvancedLimit as exc:
-                    stop(code,exc);all_current=False;unchanged=False
+                    stop(code,exc);all_current=False;unchanged=False;next_changed.add(code.key)
                     # Preserve the last matching pair; newer attempts stay as evidence.
                     retain_pair(code,updated[code.key])
                     if ctx.budget.global_exhausted:raise
@@ -139,6 +153,7 @@ def analyze_calls(ctx, functions):
                     stopped.add(code.key)
                     all_current=False
 
+            changed_identities=next_changed
             report.summaries=updated
             if all_current and unchanged:
                 report.converged=True;break

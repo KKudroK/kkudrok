@@ -50,7 +50,10 @@ class DumpCase:
     authenticity or an atomic snapshot. PFN classification is not re-executed.
     """
 
-    def __init__(self, directory: Path):
+    def __init__(self, directory: Path, *, verify_hashes: bool | None = None):
+        if verify_hashes is None:
+            verify_hashes = os.environ.get("KKUDROK_SKIP_HASH_VERIFY", "").lower() not in ("1", "true", "yes")
+        self.hashes_verified = bool(verify_hashes)
         self._image_stream = None
         self._native = None
         self._read_lock = threading.RLock()
@@ -76,8 +79,9 @@ class DumpCase:
         self.ledger = (self.directory / "ranges.jsonl").resolve(strict=True)
         require(self.image.parent == self.directory and self.ledger.parent == self.directory,
                 "Evidence files must stay in the collection directory")
-        require(sha256_file(self.image) == m.get("lime_sha256"), "LiME SHA256 mismatch")
-        require(sha256_file(self.ledger) == m.get("ranges_sha256"), "Ledger SHA256 mismatch")
+        if self.hashes_verified:
+            require(sha256_file(self.image) == m.get("lime_sha256"), "LiME SHA256 mismatch")
+            require(sha256_file(self.ledger) == m.get("ranges_sha256"), "Ledger SHA256 mismatch")
         self.manifest_sha256 = hashlib.sha256(raw).hexdigest()
         self.ranges: list[Range] = []
         self._validate_ranges()
@@ -109,6 +113,7 @@ class DumpCase:
         ram_index, cursor, file_offset = 0, ram[0][0], 0
         totals = {"selected": 0, "policy_excluded": 0, "unsafe_pfn": 0, "unmapped": 0}
         with self.ledger.open("rb") as ledger, self.image.open("rb") as image:
+            image_size = os.fstat(image.fileno()).st_size
             while raw := ledger.readline(8 * 1024 * 1024 + 1):
                 require(len(raw) <= 8 * 1024 * 1024 and raw.endswith(b"\n"), "Oversized/truncated ledger line")
                 row = json.loads(raw)
@@ -155,9 +160,13 @@ class DumpCase:
                     require(len(header) == 32, "Truncated LiME header")
                     require(struct.unpack("<IIQQQ", header) == (0x4C694D45, 1, a, a + size - 1, 0),
                             "LiME header mismatch")
-                    body = image.read(size)
-                    require(len(body) == size, "Truncated LiME payload")
-                    require(hashlib.sha256(body).hexdigest() == row.get("sha256"), "Range SHA256 mismatch")
+                    if self.hashes_verified:
+                        body = image.read(size)
+                        require(len(body) == size, "Truncated LiME payload")
+                        require(hashlib.sha256(body).hexdigest() == row.get("sha256"), "Range SHA256 mismatch")
+                    else:
+                        end_off = image.seek(size, os.SEEK_CUR)
+                        require(end_off == file_offset + 32 + size <= image_size, "Truncated LiME payload")
                     header_offset = file_offset
                     file_offset += 32 + size
                 elif status == "policy_excluded":
@@ -302,6 +311,8 @@ class DumpCase:
                 "manifest_sha256": self.manifest_sha256,
                 "lime_sha256": self.manifest["lime_sha256"],
                 "ranges_sha256": self.manifest["ranges_sha256"],
-                "integrity": "hashes_headers_payloads_and_coverage_checked",
+                "integrity": ("hashes_headers_payloads_and_coverage_checked"
+                              if self.hashes_verified else "headers_and_coverage_checked"),
+                "hashes_verified": self.hashes_verified,
                 "capture_status": self.manifest["status"], "atomic": False,
                 "source": self.manifest.get("source", {})}

@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import tempfile
+import time
 from dataclasses import asdict, is_dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -51,14 +52,22 @@ def load_json(path, max_bytes=256 * 1024 * 1024):
     def reject(value):
         raise SDKError("invalid_json_number", f"유효하지 않은 JSON 숫자: {value}")
 
-    with Path(path).open("rb") as f:
-        parts, remaining = [], max_bytes + 1
-        while remaining:
-            block = f.read(min(65536, remaining))
-            if not block:
-                break
-            parts.append(block)
-            remaining -= len(block)
+    attempts = 15 if os.name == "nt" else 1
+    for attempt in range(attempts):
+        try:
+            with Path(path).open("rb") as f:
+                parts, remaining = [], max_bytes + 1
+                while remaining:
+                    block = f.read(min(65536, remaining))
+                    if not block:
+                        break
+                    parts.append(block)
+                    remaining -= len(block)
+            break
+        except PermissionError:
+            if attempt + 1 >= attempts:
+                raise
+            time.sleep(0.02)
     if remaining == 0:
         raise SDKError("json_size_limit", f"JSON 크기 제한 초과: {max_bytes}")
     return json.loads(b"".join(parts), object_pairs_hook=unique, parse_constant=reject)
@@ -75,7 +84,15 @@ def atomic_json(path, value):
             f.write("\n")
             f.flush()
             os.fsync(f.fileno())
-        os.replace(temp, path)
+        attempts = 15 if os.name == "nt" else 1
+        for attempt in range(attempts):
+            try:
+                os.replace(temp, path)
+                break
+            except PermissionError:
+                if attempt + 1 >= attempts:
+                    raise
+                time.sleep(0.02)
     finally:
         if temp is not None and temp.exists():
             temp.unlink()

@@ -31,10 +31,10 @@ LIME_HEADER = struct.Struct('<IIQQQ')
 COLUMNS = ('process_name', 'host_pid', 'host_ppid', 'namespace_pid',
            'pid_namespace_inum', 'container_id', 'pod_uid', 'cgroup')
 POD_PATTERN = re.compile(
-    r'(?:^|-)pod([0-9a-f]{8}[-_][0-9a-f]{4}[-_][0-9a-f]{4}'
+    r'(?:^|[-_:/])pod([0-9a-f]{8}[-_][0-9a-f]{4}[-_][0-9a-f]{4}'
     r'[-_][0-9a-f]{4}[-_][0-9a-f]{12}|[0-9a-f]{32})(?:\.slice)?$', re.I)
 CONTAINER_PATTERN = re.compile(
-    r'^(?:(?:cri-containerd|crio|docker|libpod)-)?([0-9a-f]{64})(?:\.scope)?$', re.I)
+    r'^(?:(?:cri-containerd|containerd|crio|docker|libpod)[-: ])?([0-9a-f]{64})(?:\.scope)?$', re.I)
 
 
 # ---- Dump input and cache ----

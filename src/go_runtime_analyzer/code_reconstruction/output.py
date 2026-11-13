@@ -116,6 +116,7 @@ def _function(code, expressions, budget):
         'anchor_status','structured_complete','processing_complete','issues','unexplored_instructions',
         'unexplored_targets','unreachable_instructions','cfg_closed','budget_events',
         'runtime_observations','indirect_targets','source_map','failures')}
+    kept_attempts=[a for j,a in enumerate(code.dataflow_attempts) if a is code.dataflow or j == 0]
     row.update(id=function_id(code.key),identity=code.key,budget=budget.function_report(code.key),
         instructions=[dict(i.to_dict(),id=f'ins_{i.address:x}') for i in code.instructions],
         blocks=[dict(b.to_dict(),id=f'block_{b.start:x}') for b in code.blocks],
@@ -126,8 +127,8 @@ def _function(code, expressions, budget):
         gaps=[dict(start=g.start,end=g.end,reason=g.reason,errno=g.errno) for g in code.gaps],
         ir=_ir(code.ir,expressions),
         dataflow=None if code.dataflow is None else code.dataflow.to_dict(),
-        canonical_attempt=next((j for j,a in enumerate(code.dataflow_attempts) if a is code.dataflow),None),
-        dataflow_attempts=[dict(attempt=j,**a.to_dict()) for j,a in enumerate(code.dataflow_attempts)],
+        canonical_attempt=next((j for j,a in enumerate(kept_attempts) if a is code.dataflow),None),
+        dataflow_attempts=[dict(attempt=j,**a.to_dict()) for j,a in enumerate(kept_attempts)],
         signature=None if code.signature is None else code.signature.to_dict(),
         summary=_summary(code.summary,expressions),
         pseudocode=None if code.pseudocode is None else code.pseudocode.to_dict(),
@@ -165,7 +166,5 @@ def code_report_dict(report):
 
 def save_code_report(report, path) -> None:
     """Create a new UTF-8 JSON file; preserve existing files and propagate I/O errors."""
-    encoder = json.JSONEncoder(ensure_ascii=False, indent=2, allow_nan=False)
     with open(path, 'x', encoding='utf-8') as stream:
-        for chunk in encoder.iterencode(report.to_dict()):
-            stream.write(chunk)
+        json.dump(report.to_dict(), stream, ensure_ascii=False, separators=(',', ':'), allow_nan=False)

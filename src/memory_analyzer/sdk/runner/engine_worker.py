@@ -33,7 +33,7 @@ def main(config_path):
                 result = EngineResult(adapter.name, "complete", value["started_at"], now(), batches=batches)
                 write_result(directory, result)
         else:
-            with DumpCase(context.kernel_dump_dir) as case, MemoryRouter(context, case, entries) as memory:
+            with DumpCase(context.kernel_dump_dir, verify_hashes=False) as case, MemoryRouter(context, case, entries) as memory:
                 def translation():
                     atomic_json(directory / "translation_needed.json", {})
                     while not (directory / "translation.json").exists():

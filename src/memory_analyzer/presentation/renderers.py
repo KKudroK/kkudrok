@@ -131,7 +131,7 @@ def runtime_summary_lines(runtime, color=False):
     lines = []
     for group in groups:
         kind, versions = group["runtime"], group["versions"]
-        prefix = {"go": "Go ", "rust": "", "native": ""}[kind]
+        prefix = {"go": "Go ", "rust": "", "native": "", "cpython": "CPython ", "unsupported": ""}.get(kind, "")
         version_labels = [
             prefix + safe_text(str(version).removeprefix("go")) + (f" ({count})" if len(versions) > 1 else "")
             for version, count in versions.items()
@@ -202,6 +202,71 @@ def render_analysis(data, color=False, summary=None, elapsed=None):
                 lines.append("      " + " · ".join(cells))
     if payload.get("runtime") is not None:
         lines.extend(runtime_summary_lines(payload["runtime"], color))
+    cnodes = payload.get("capture_nodes") or []
+    cman = payload.get("cluster_manifest") or {}
+    dur_by_node = {n.get("node_name"): n.get("elapsed_seconds") for n in cman.get("nodes", []) if isinstance(n, dict)}
+    if cnodes:
+        lines += ["", paint("[CAPTURE_NODES]", "bright_cyan", color)]
+        node_rows = []
+        for n in cnodes:
+            nm = n.get("node_name")
+            dur = dur_by_node.get(nm)
+            node_rows.append({
+                "node_name": nm,
+                "boot_id": (n.get("boot_id") or "-")[:12],
+                "kernel_release": n.get("kernel_release") or "-",
+                "capture_policy": n.get("capture_policy") or "-",
+                "poddump_count": n.get("poddump_count", 0),
+                "elapsed": f"{dur:.2f}s" if dur is not None else "-",
+            })
+        lines.append(
+            table(
+                node_rows,
+                [
+                    ("node_name", "NODE"),
+                    ("boot_id", "BOOT_ID"),
+                    ("kernel_release", "KERNEL"),
+                    ("capture_policy", "POLICY"),
+                    ("poddump_count", "PODDUMPS"),
+                    ("elapsed", "TIME"),
+                ],
+                color=color,
+            )
+        )
+    pod_tree = payload.get("pod_runtime_tree") or []
+    if pod_tree:
+        lines += ["", paint("[POD_RUNTIME_HIERARCHY]", "bright_cyan", color)]
+        for pod in pod_tree:
+            st_badge = badge(str(pod.get("state") or "active").upper(), color)
+            ns = pod.get("pod_namespace") or "-"
+            pname = pod.get("pod_name") or "-"
+            uid = pod.get("pod_uid") or "-"
+            lines.append(
+                f"  {paint(safe_text(pod.get('node_name')), 'bright_white', color)} / "
+                f"{safe_text(ns)}/{safe_text(pname)}  ({safe_text(uid)})  [{st_badge}]"
+            )
+            for cont in pod.get("containers") or []:
+                cid = (cont.get("container_id") or "-")[:12]
+                lines.append(f"    ├─ Container {safe_text(cid)}")
+                for p in cont.get("processes") or []:
+                    rt = str(p.get("runtime_kind") or "-").upper()
+                    ver = p.get("runtime_version") or "-"
+                    core_tag = "PodDump" if p.get("has_core") else "Kernel"
+                    lines.append(
+                        f"    │  └─ PID {p.get('host_pid')} ({safe_text(p.get('comm'))})  "
+                        f"Runtime: {paint(safe_text(rt), 'bright_green' if p.get('has_core') else 'muted', color)} "
+                        f"({safe_text(ver)}) [{core_tag}]"
+                    )
+            if pod.get("dead_slab_count"):
+                lines.append(f"    └─ {paint('SLAB dead tasks', 'red', color)}: {pod['dead_slab_count']}")
+    k8s = payload.get("k8s_counts")
+    if k8s:
+        lines += ["", paint("[KERNEL_AND_SLAB_SUMMARY]", "bright_cyan", color)]
+        lines.append(
+            f"  Pods target={k8s['pods_target']} · active={k8s['pods_active']} · dead={k8s['pods_dead']} · "
+            f"SLAB dead tasks={k8s['slab_dead_tasks']} · VFS residuals={k8s['vfs_residual_files']} · "
+            f"Horizontal relations={k8s['horizontal_relations']}"
+        )
     for row in engine_rows(payload or data):
         if row["status"] != "FINISHED":
             lines.append("    " + safe_text(row["engine_name"]) + "  " + badge(row["status"], color))
@@ -284,9 +349,37 @@ def render_read(data, color=False):
 
 def render(result, *, tree=False, detail=False, color=False, summary=None, elapsed=None):
     data = jsonable(result)
-    if isinstance(data.get("detail_payload"), dict) and data["detail_payload"].get("view") == "browse":
-        from .browse import render_browse
-        return render_browse(data, color=color)
+    dp = data.get("detail_payload")
+    if isinstance(dp, dict):
+        view = dp.get("view")
+        if view == "browse":
+            from .browse import render_browse
+
+            return render_browse(data, color=color)
+        if view in ("k8s_pods", "k8s_pod_detail", "k8s_nodes", "k8s_between", "k8s_net", "k8s_files", "k8s_timeline"):
+            from .pods import (
+                render_between,
+                render_files_k8s,
+                render_net,
+                render_nodes,
+                render_pod_detail,
+                render_pods_inventory,
+                render_timeline,
+            )
+
+            if view == "k8s_pods":
+                return render_pods_inventory(data, color=color)
+            if view == "k8s_pod_detail":
+                return render_pod_detail(data, detail=detail, color=color)
+            if view == "k8s_nodes":
+                return render_nodes(data, color=color)
+            if view == "k8s_between":
+                return render_between(data, color=color)
+            if view == "k8s_net":
+                return render_net(data, color=color)
+            if view == "k8s_files":
+                return render_files_k8s(data, color=color)
+            return render_timeline(data, color=color)
     if "run_status" not in data:
         if "output_dir" in data and "engines" in data:
             return render_analysis(data, color, jsonable(summary) if summary is not None else None, elapsed)

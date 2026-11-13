@@ -15,7 +15,7 @@ def check_input(target, prepared, runtime):
     capture = prepared.memory.capture
     if (capture.identity["pid"], capture.identity["starttime"]) != (target.host_pid, target.starttime_ticks):
         raise SDKError("wrong_target_input", f"{runtime} input identity differs from validated SDK target")
-    if capture.core_sha256 != target.core_sha256:
+    if capture.core_sha256 is not None and not str(target.core_sha256).startswith("stat:") and capture.core_sha256 != target.core_sha256:
         raise InputChangedError(f"{runtime} core differs from the validated SDK input")
 
 
@@ -30,11 +30,13 @@ class NativeBackend:
             decoded = sum(bool(f.instructions) for f in code.functions)
             frames = sum(len(t["frames"]) for t in state["threads"])
             objects = len(state["cpp_objects"]) + len(state.get("heap_blocks", ()))
+            heap = state.get("heap") or {}
+            objects_status = "unsupported" if (heap.get("foreign_heap") and not objects) else "complete"
             for feature, count, status, issues in (
                 ("code", decoded, code.status, code.issues),
-                ("objects", objects, "complete", ()),
+                ("objects", objects, objects_status, heap.get("issues", ())),
                 ("frames", frames, state["status"], state["issues"]),
-                ("types", len(state["cpp_objects"]), "complete", ()),
+                ("types", len(state["cpp_objects"]), objects_status, ()),
             ):
                 capabilities.append(Capability(feature, availability(status, count, issues), target.target_id))
             # C and C++ have no goroutines; threads are shown under frames.
@@ -45,7 +47,7 @@ class NativeBackend:
             )))
 
         try:
-            report = analyze(target.core_path, target.manifest_path, folder, hash_core=True, reports_ready=ready)
+            report = analyze(target.core_path, target.manifest_path, folder, hash_core=False, reports_ready=ready)
         except Exception as exc:  # noqa: BLE001 -- isolate target failures; preserve traceback and peers
             return failed_outcome(target, exc, folder, "native")
         return TargetOutcome(

@@ -90,12 +90,35 @@ def _classify(reader, chunks, arena, region_end, reached_end=False):
     return out
 
 
-def _reveal(position, stored):
-    return stored ^ (position >> 12)
+def _decode_tcache_ptr(position, stored, chunk_set, safe_linking):
+    revealed = stored ^ (position >> 12)
+    if safe_linking is True:
+        return revealed, True
+    if safe_linking is False:
+        return stored, False
+    # Probe glibc >= 2.32 safe-linking vs legacy unmangled pointers using known chunks.
+    if (revealed - 16) in chunk_set and (stored - 16) not in chunk_set:
+        return revealed, True
+    if (stored - 16) in chunk_set and (revealed - 16) not in chunk_set:
+        return stored, False
+    return (revealed, True) if (revealed - 16) in chunk_set else (stored, safe_linking)
 
 
-def _tcache_frees(reader, tcache_chunk, chunk_set):
-    """Chunks on one thread's tcache lists; entries[] are plain, next links are mangled."""
+def _decode_fastbin_ptr(position, stored, chunk_set, safe_linking):
+    revealed = stored ^ (position >> 12)
+    if safe_linking is True:
+        return revealed, True
+    if safe_linking is False:
+        return stored, False
+    if revealed in chunk_set and stored not in chunk_set:
+        return revealed, True
+    if stored in chunk_set and revealed not in chunk_set:
+        return stored, False
+    return (revealed, True) if revealed in chunk_set else (stored, safe_linking)
+
+
+def _tcache_frees(reader, tcache_chunk, chunk_set, safe_linking=None):
+    """Chunks on one thread's tcache lists; entries[] are plain, next links are mangled in glibc>=2.32."""
     base = tcache_chunk + 16
     raw = reader.read(base, TCACHE_BINS * 2 + TCACHE_BINS * 8)
     if raw is None:
@@ -105,6 +128,7 @@ def _tcache_frees(reader, tcache_chunk, chunk_set):
     if any(c > 1024 for c in counts) or not any(counts):
         return set() if not any(counts) and not any(entries) else None
     found = set()
+    detected = safe_linking
     for count, entry in zip(counts, entries):
         cursor, steps = entry, 0
         while cursor and steps < count:
@@ -115,7 +139,10 @@ def _tcache_frees(reader, tcache_chunk, chunk_set):
             stored = reader.u64(cursor)
             if stored is None:
                 break
-            cursor = _reveal(cursor, stored)
+            if stored == 0:
+                cursor = 0
+            else:
+                cursor, detected = _decode_tcache_ptr(cursor, stored, chunk_set, detected)
             steps += 1
     return found
 
@@ -160,8 +187,9 @@ def _plausible_arena(reader, base):
     return consistent >= 120 and nxt != 0
 
 
-def _fastbin_frees(reader, arena_base, chunk_set):
+def _fastbin_frees(reader, arena_base, chunk_set, safe_linking=None):
     found = set()
+    detected = safe_linking
     for i in range(10):
         cursor = reader.u64(arena_base + 16 + i * 8)
         steps = 0
@@ -170,13 +198,29 @@ def _fastbin_frees(reader, arena_base, chunk_set):
             stored = reader.u64(cursor + 16)
             if stored is None:
                 break
-            cursor = _reveal(cursor + 16, stored)
+            if stored == 0:
+                cursor = 0
+            else:
+                cursor, detected = _decode_fastbin_ptr(cursor + 16, stored, chunk_set, detected)
             steps += 1
     return found
 
 
+def _detect_foreign_allocator(reader):
+    paths = " ".join((getattr(img, "path", "") or "").lower() for img in reader.images.images)
+    for name in ("jemalloc", "mimalloc", "tcmalloc", "musl"):
+        if name in paths:
+            return name
+    return None
+
+
 def recover_heap(reader):
     report = HeapReport()
+    foreign = _detect_foreign_allocator(reader)
+    if foreign:
+        report.foreign_heap = True
+        report.main_allocator = foreign
+        report.issues.append(f"foreign allocator detected ({foreign}); glibc heap census skipped")
     regions = []
     main = next((m for m in reader.mappings if m.path == '[heap]'), None)
     if main is not None:

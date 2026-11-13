@@ -165,7 +165,7 @@ def scan_rust_evidence(memory, images, *, limits):
     unscanned, issues = [], []
     main_complete = images.main_image_id is not None
     for scan_range in build_scan_ranges(memory, images):
-        if scan_range.purpose == 'unbound':
+        if scan_range.purpose == 'unbound' and images.main_image_id is not None:
             unscanned.append(replace(scan_range, purpose='not_image'))
             continue
         cursor = scan_range.start

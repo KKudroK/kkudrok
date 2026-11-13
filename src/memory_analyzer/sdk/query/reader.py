@@ -34,7 +34,7 @@ class ResultReader:
         self.conn.execute("PRAGMA query_only=ON")
         self.conn.execute("PRAGMA trusted_schema=OFF")
         self.version = self.conn.execute("PRAGMA user_version").fetchone()[0]
-        if self.version not in (1, 2):
+        if self.version not in (1, 2, 3, 4):
             self.conn.close()
             raise SDKError("unsupported_schema", "지원하지 않는 결과 DB 버전입니다.")
         self.cache = {}
@@ -108,6 +108,61 @@ class ResultReader:
             payload["kernel_modules"] = worker.get("modules", {})
             if "acceleration" in worker:
                 payload["acceleration"] = worker["acceleration"]
+        if (self.output_dir / "details/cluster_manifest.json").is_file():
+            payload["cluster_manifest"] = load_json(self.output_dir / "details/cluster_manifest.json", 1024 * 1024)
+        tables = {r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if self.version >= 4 and "capture_nodes" in tables:
+            payload["capture_nodes"] = [dict(r) for r in self.conn.execute("SELECT * FROM capture_nodes ORDER BY node_name")]
+        if self.version >= 4 and "pod_inventory" in tables:
+            inv_rows = [dict(r) for r in self.conn.execute("SELECT * FROM pod_inventory ORDER BY node_name, state, pod_name, pod_uid")]
+            proc_rows = [
+                dict(r)
+                for r in self.conn.execute(
+                    "SELECT node_name, pod_uid, pod_name, pod_namespace, container_id, host_pid, comm, "
+                    "target_id, core_input_id, runtime_family, runtime_kind, runtime_version, match_status "
+                    "FROM processes ORDER BY node_name, pod_uid, container_id, host_pid"
+                )
+            ]
+            procs_by_pod = {}
+            for p in proc_rows:
+                uid = p.get("pod_uid")
+                if uid:
+                    procs_by_pod.setdefault(uid, []).append(p)
+            tree = []
+            for inv in inv_rows:
+                uid = inv["pod_uid"]
+                pod_procs = procs_by_pod.get(uid, [])
+                by_cid = {}
+                for p in pod_procs:
+                    cid = p.get("container_id") or "-"
+                    by_cid.setdefault(cid, []).append({
+                        "host_pid": p.get("host_pid"),
+                        "comm": p.get("comm"),
+                        "target_id": p.get("target_id"),
+                        "has_core": bool(p.get("core_input_id")),
+                        "runtime_kind": p.get("runtime_kind") or p.get("runtime_family") or ("kernel_only" if not p.get("core_input_id") else "pending"),
+                        "runtime_version": p.get("runtime_version") or "-",
+                    })
+                if inv["state"] == "target" or by_cid or inv.get("dead_slab_count"):
+                    tree.append({
+                        "node_name": inv["node_name"],
+                        "pod_namespace": inv["pod_namespace"],
+                        "pod_name": inv["pod_name"],
+                        "pod_uid": uid,
+                        "state": inv["state"],
+                        "containers": [{"container_id": c, "processes": ps} for c, ps in by_cid.items()],
+                        "dead_slab_count": inv.get("dead_slab_count") or 0,
+                    })
+            payload["pod_runtime_tree"] = tree
+            payload["k8s_counts"] = {
+                "pods_total": len(inv_rows),
+                "pods_target": sum(1 for r in inv_rows if r["state"] == "target"),
+                "pods_active": sum(1 for r in inv_rows if r["state"] == "active"),
+                "pods_dead": sum(1 for r in inv_rows if r["state"] == "dead"),
+                "slab_dead_tasks": self.conn.execute("SELECT count(*) FROM slab_dead_tasks").fetchone()[0] if "slab_dead_tasks" in tables else 0,
+                "vfs_residual_files": self.conn.execute("SELECT count(*) FROM vfs_residual_files").fetchone()[0] if "vfs_residual_files" in tables else 0,
+                "horizontal_relations": self.conn.execute("SELECT count(*) FROM horizontal_relations").fetchone()[0] if "horizontal_relations" in tables else 0,
+            }
         return QueryResult(
             "summary",
             run["overall_status"],
@@ -288,7 +343,7 @@ class ResultReader:
             if f.host_pid is not None:
                 clauses.append(
                     "id IN (SELECT socket_id FROM socket_owners WHERE host_pid=?)"
-                    if self.version == 2
+                    if self.version >= 2
                     else "EXISTS (SELECT 1 FROM json_each(owner_pids_json) WHERE value=?)"
                 )
                 params.append(f.host_pid)
@@ -318,7 +373,7 @@ class ResultReader:
                         self.conn.execute(
                             "SELECT record_id FROM file_records WHERE file_id=?", (row["file_id"],)
                         ).fetchone()
-                        if self.version == 2
+                        if self.version >= 2
                         else None
                     )
                     if ref:

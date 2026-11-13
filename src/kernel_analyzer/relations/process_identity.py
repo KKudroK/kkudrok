@@ -84,16 +84,26 @@ class CgroupReader:
         return self.paths[node]
 
     @staticmethod
+    def _normalize_pod_uid(raw: str) -> str:
+        cleaned = raw.strip().replace('_', '-').lower()
+        if len(cleaned) == 32 and '-' not in cleaned:
+            return f'{cleaned[:8]}-{cleaned[8:12]}-{cleaned[12:16]}-{cleaned[16:20]}-{cleaned[20:]}'
+        return cleaned
+
+    @staticmethod
     def ids(paths: list[str]) -> tuple[str | None, str | None, list[str]]:
         containers, pods = set(), set()
         for path in paths:
-            for component in path.split('/'):
+            for raw_component in path.replace(':', '/').split('/'):
+                component = raw_component.strip()
+                if not component:
+                    continue
                 container = CONTAINER_PATTERN.fullmatch(component)
                 pod = POD_PATTERN.search(component)
                 if container:
                     containers.add(container[1].lower())
                 if pod:
-                    pods.add(pod[1].replace('_', '-').lower())
+                    pods.add(CgroupReader._normalize_pod_uid(pod[1]))
         errors = []
         if len(containers) > 1:
             errors.append('Ambiguous container IDs in captured cgroup paths')

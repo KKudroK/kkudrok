@@ -2,6 +2,7 @@
 import argparse
 import contextlib
 import json
+import os
 from pathlib import Path
 import sys
 import traceback
@@ -20,9 +21,9 @@ def main(argv=None):
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     parser = argparse.ArgumentParser(description='프로세스 관계·네트워크 증거·파일 복구·비런타임 프로세스 메모리를 모듈별로 분석합니다.')
-    parser.add_argument('mode', choices=('relations', 'network', 'files', 'peek', 'forensics', 'terminal', 'printk', 'all'))
+    parser.add_argument('mode', choices=('relations', 'network', 'files', 'peek', 'forensics', 'terminal', 'printk', 'slab', 'all'))
     parser.add_argument('--case', type=Path, help='KernelDump schema 2 수집 폴더')
-    parser.add_argument('-f', '--file', type=Path, help='LiME 파일 (relations/peek/forensics/terminal/printk 모드)')
+    parser.add_argument('-f', '--file', type=Path, help='LiME 파일 (relations/peek/forensics/terminal/printk/slab 모드)')
     parser.add_argument('-s', '--symbols', type=Path, required=True)
     parser.add_argument('-m', '--manifest', type=Path, nargs='+', help='PodDump 수집 기록 (relations 대상)')
     parser.add_argument('--core-dir', '--poddump', dest='core_dir', type=Path, nargs='+', help='PodDump Core 폴더 또는 manifest.json (peek/forensics 보조 메모리)')
@@ -36,7 +37,7 @@ def main(argv=None):
     parser.add_argument('--max-mapped-bytes', type=int, default=2*1024**3)
     add_limits(parser, dict(CODE_LIMITS, **PEEK_LIMITS))
     args = parser.parse_args(argv)
-    if args.mode in ('relations','all','peek','forensics') and not (args.pid or args.manifest):
+    if args.mode in ('relations','peek','forensics') and not (args.pid or args.manifest):
         parser.error(f'{args.mode}에는 --pid 또는 --manifest가 필요합니다.')
     if args.pid and any(p <= 0 for p in args.pid):
         parser.error('PID는 양수여야 합니다.')
@@ -44,9 +45,9 @@ def main(argv=None):
         parser.error('--max-carve-bytes는 양수여야 합니다.')
     if min(args.max_mapped_file_bytes,args.max_mapped_bytes) <= 0:
         parser.error('매핑 읽기 한도는 양수여야 합니다.')
-    if args.mode not in ('relations','peek','forensics','terminal','printk') and (not args.case or args.file):
+    if args.mode not in ('relations','peek','forensics','terminal','printk','slab') and (not args.case or args.file):
         parser.error('network/files/all에는 --case를 사용합니다.')
-    if args.mode in ('relations','peek','forensics','terminal','printk') and bool(args.case) == bool(args.file):
+    if args.mode in ('relations','peek','forensics','terminal','printk','slab') and bool(args.case) == bool(args.file):
         parser.error(f'{args.mode}에는 --case 또는 --file 중 하나를 지정합니다.')
     if args.mode != 'relations' and args.feature != 'all':
         parser.error('--feature는 relations 모드에 사용합니다.')
@@ -62,24 +63,38 @@ def main(argv=None):
         out = args.output.resolve()
         require(not out.exists(), 'Output directory already exists')
         symbols = args.symbols.resolve(strict=True)
-        symbol_sha256 = sha256_file(symbols) if symbols.is_file() else None
+        verify_hashes = os.environ.get('KKUDROK_SKIP_HASH_VERIFY', '').lower() not in ('1', 'true', 'yes')
+        symbol_sha256 = sha256_file(symbols) if (verify_hashes and symbols.is_file()) else None
         inputs = [symbols if symbols.is_dir() else symbols.parent]
         if args.case:
-            case = DumpCase(args.case)
+            case = DumpCase(args.case, verify_hashes=verify_hashes)
             image = case.image
             inputs.append(case.directory)
             capture = case.provenance()
         else:
             image = args.file.resolve(strict=True)
             inputs.append(image.parent)
-            capture = {'image': str(image), 'lime_sha256': sha256_file(image), 'atomic': False}
+            capture = {'image': str(image), 'lime_sha256': sha256_file(image) if verify_hashes else None, 'atomic': False}
         if symbol_sha256 is not None:
             capture['symbols_sha256'] = symbol_sha256
+        initial_stats = {}
+        for key_name, target_path in (
+            ('image', image),
+            ('manifest', case.directory / 'manifest.json' if args.case else None),
+            ('ranges', case.ledger if args.case else None),
+            ('symbols', symbols if symbols.is_file() else None),
+        ):
+            if target_path is not None:
+                st = target_path.stat()
+                initial_stats[key_name] = (target_path, (st.st_size, st.st_mtime_ns))
         for path in args.manifest or []:
             inputs.append(path.resolve() if path.is_dir() else path.resolve().parent)
         require(not any(out == p or out.is_relative_to(p) for p in inputs), 'Output must be outside input directories')
         out.mkdir(parents=True)
-        modes = ('relations','network','files','terminal','printk') if args.mode == 'all' else (args.mode,)
+        if args.mode == 'all':
+            modes = ('relations', 'network', 'files', 'terminal', 'printk', 'slab') if (args.pid or args.manifest) else ('network', 'files', 'terminal', 'printk', 'slab')
+        else:
+            modes = (args.mode,)
         envelope = {'schema_version': 1, 'tool': 'kernel_analyzer', 'mode': args.mode,
                     'capture': capture, 'status': 'complete', 'modules': {}, 'errors': [],
                     'source_sha256': source_hashes()}
@@ -141,6 +156,14 @@ def main(argv=None):
                                    '--cache-dir', str(out/'cache')]
                         code = run(options)
                         report = 'system/printk.json'
+                    elif mode == 'slab':
+                        from .slab.scanner import main as run
+                        options = (['--case', str(args.case)] if args.case else ['-f', str(image)]) + [
+                            '-s', str(symbols), '-o', str(out/'slab.json')]
+                        if args.mode == 'all':
+                            options += ['--no-network', '--no-printk']
+                        code = run(options)
+                        report = 'slab.json'
                     elif mode in ('peek', 'forensics'):
                         from .forensics.process_peek import main as run_peek
                         from .forensics.code import main as run_code
@@ -239,20 +262,29 @@ def main(argv=None):
                 envelope['links'] = 'links.json'
             except Exception as exc:
                 envelope['errors'].append({'stage':'resource_links','error':str(exc)})
-        input_valid = False
+        input_hash_valid = False
+        input_stat_valid = False
         try:
-            require(sha256_file(image) == capture['lime_sha256'], 'Input dump changed during analysis')
-            if args.case:
-                require(sha256_file(case.directory / 'manifest.json') == capture['manifest_sha256'],
-                        'KernelDump manifest changed during analysis')
-                require(sha256_file(case.ledger) == capture['ranges_sha256'],
-                        'KernelDump range ledger changed during analysis')
-            if symbol_sha256 is not None:
-                require(sha256_file(symbols) == symbol_sha256, 'ISF changed during analysis')
-            input_valid = True
+            for key_name, (target_path, before_sig) in initial_stats.items():
+                after = target_path.stat()
+                require((after.st_size, after.st_mtime_ns) == before_sig,
+                        f'Input {key_name} changed during analysis')
+            input_stat_valid = True
+            if verify_hashes:
+                require(sha256_file(image) == capture['lime_sha256'], 'Input dump changed during analysis')
+                if args.case:
+                    require(sha256_file(case.directory / 'manifest.json') == capture['manifest_sha256'],
+                            'KernelDump manifest changed during analysis')
+                    require(sha256_file(case.ledger) == capture['ranges_sha256'],
+                            'KernelDump range ledger changed during analysis')
+                if symbol_sha256 is not None:
+                    require(sha256_file(symbols) == symbol_sha256, 'ISF changed during analysis')
+                input_hash_valid = True
         except (EvidenceError, OSError) as exc:
             envelope['errors'].append({'stage':'input_integrity','error':str(exc)})
-        capture['post_analysis_hash_verified'] = input_valid
+        capture['post_analysis_stat_verified'] = input_stat_valid
+        capture['post_analysis_hash_verified'] = input_hash_valid
+        input_valid = input_hash_valid if verify_hashes else input_stat_valid
         states = [item['status'] for item in envelope['modules'].values()]
         envelope['status'] = 'failed' if not input_valid or all(s == 'failed' for s in states) else 'partial' if envelope['errors'] or any(s != 'complete' for s in states) else 'complete'
         save(out/'result.json',envelope)

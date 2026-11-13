@@ -1,21 +1,39 @@
 """Join observations only by same-dump kernel object identity, never path or PID alone."""
+import os
+
 from .common.file_identity import normalized_address, same_file_object
 from .common.capture import require
 
 
+def _hash_check_skipped(capture):
+    flag = os.environ.get('KKUDROK_SKIP_HASH_VERIFY', '').strip().lower()
+    if flag in ('1', 'true', 'yes'):
+        return True
+    return capture.get('sha256_verified') is False and capture.get('hashes_verified') is False
+
+
 def join_results(relations, network=None, catalog=(), image_sha256=None):
     capture = relations.get('capture', {})
+    skip_hash = _hash_check_skipped(capture)
     image_sha256 = image_sha256 or capture.get('sha256')
-    require(bool(image_sha256), 'A verified dump hash is required for cross-engine links')
-    require(capture.get('sha256') == image_sha256 and capture.get('sha256_verified') is True,
-            'Relationship input hash is not verified')
-    if network is not None:
-        require(network.get('input', {}).get('lime_sha256') == image_sha256, 'Network results belong to a different dump')
+    if not skip_hash:
+        require(bool(image_sha256), 'A verified dump hash is required for cross-engine links')
+        require(capture.get('sha256') == image_sha256 and capture.get('sha256_verified') is True,
+                'Relationship input hash is not verified')
+        if network is not None:
+            require(network.get('input', {}).get('lime_sha256') == image_sha256,
+                    'Network results belong to a different dump')
+    elif image_sha256:
+        if capture.get('sha256'):
+            require(capture.get('sha256') == image_sha256, 'Relationship input hash mismatch')
+        net_hash = (network or {}).get('input', {}).get('lime_sha256')
+        if net_hash:
+            require(net_hash == image_sha256, 'Network results belong to a different dump')
     by_inode, by_socket, links = {}, {}, []
     for i, row in enumerate(catalog):
         identity = row.get('file_identity') or {}
-        require(not identity.get('image_sha256') or identity['image_sha256'] == image_sha256,
-                'File catalog belongs to a different dump')
+        if image_sha256 and identity.get('image_sha256'):
+            require(identity['image_sha256'] == image_sha256, 'File catalog belongs to a different dump')
         key = normalized_address(identity.get('inode_address'))
         if key:
             by_inode.setdefault(key, []).append((i, row))

@@ -200,6 +200,11 @@ def cache_page(reader,layout,mapping,inode,index):
 _preparation = ContextVar('forensic_preparation', default=None)
 
 
+def preparation_cache():
+    """Return active per-worker preparation cache dict, or None outside preparation_scope."""
+    return _preparation.get()
+
+
 @contextmanager
 def preparation_scope():
     """Reuse ISF decoding within one worker only; never share mutable readers."""

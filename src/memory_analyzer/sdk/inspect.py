@@ -51,12 +51,22 @@ def inspect_runtimes(manifests, core_dirs=()):
                              "basis": [f"{type(exc).__name__}: {exc}"]})
                 continue
             routing = identity.get("routing_status")
-            supported = {"go": routing == "selected", "rust": True, "native": True}[identity["kind"]]
+            kind = identity["kind"]
+            supported = {
+                "go": routing == "selected",
+                "rust": True,
+                "native": True,
+                "cpython": routing == "selected",
+            }.get(kind, False)
             note = None
-            if identity["kind"] == "go" and not supported:
+            if kind == "go" and not supported:
                 note = "identified as Go, but this version has no analysis profile"
-            elif identity["kind"] == "rust" and routing != "selected":
+            elif kind == "cpython" and not supported:
+                note = "identified as CPython, but this version or _PyRuntime symbol is unsupported"
+            elif kind == "rust" and routing != "selected":
                 note = "identified as Rust; no std profile for this toolchain, so typed std objects are not read"
+            elif kind not in ("go", "rust", "native", "cpython"):
+                note = f"identified as {kind}; runtime-specific memory analysis is unsupported in this release"
             rows.append({**row, "runtime": identity["kind"], "version": identity.get("version"),
                          "status": "identified", "analysis_supported": supported,
                          "routing_status": routing, "note": note, "basis": identity["basis"]})

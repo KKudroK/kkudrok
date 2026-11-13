@@ -7,7 +7,16 @@ count keys are totals over all runtimes.
 
 from collections import Counter
 
-RUNTIMES = (("go", "Go Runtime"), ("rust", "Rust Runtime"), ("native", "Native (C/C++)"))
+RUNTIMES = (
+    ("go", "Go Runtime"),
+    ("rust", "Rust Runtime"),
+    ("cpython", "CPython Runtime"),
+    ("native", "Native (C/C++)"),
+    ("jvm", "JVM (Unsupported)"),
+    ("nodejs", "Node.js (Unsupported)"),
+    ("dotnet", ".NET (Unsupported)"),
+    ("pypy", "PyPy (Unsupported)"),
+)
 LANGUAGE_HINTS = {
     "cpp_app_symbol_evidence": "C++ (symbols)",
     "cpp_runtime_import_evidence": "C++ (runtime imports)",
@@ -35,8 +44,17 @@ def _skip_reason(identity):
     }
     if profile in profile_reasons:
         return profile_reasons[profile]
+    kind = _runtime_of(identity)
+    if kind in ("jvm", "nodejs", "dotnet", "pypy"):
+        return identity.get("detail") or f"{kind} runtime analysis not supported"
+    if kind == "cpython":
+        return identity.get("detail") or {
+            "unsupported": "Unsupported CPython version",
+            "failed": "CPython runtime analysis failed",
+            "not_found": "CPython runtime symbols not found",
+        }.get(identity.get("status"), "CPython runtime analysis not run")
     return {
-        "unsupported": "Unsupported Go runtime profile",
+        "unsupported": f"Unsupported {kind or 'runtime'} profile",
         "failed": "Runtime analysis failed",
         "not_found": "Runtime structures not found",
     }.get(identity.get("status"), "Runtime analysis not run")
@@ -78,8 +96,12 @@ def _analyzed(kind, identity):
 def _version(kind, identity):
     if kind == "go":
         return identity.get("go_version")
+    if kind == "cpython":
+        return identity.get("python_version") or (identity.get("routing") or {}).get("version") or "unknown"
     if kind == "rust":
         return identity.get("rust_version") or "rustc version not identified"
+    if kind in ("jvm", "nodejs", "dotnet", "pypy"):
+        return identity.get("version") or kind
     hint = identity.get("language_hint")
     return LANGUAGE_HINTS.get(hint, hint or "native")
 
@@ -113,9 +135,31 @@ def _group(reader, kind, label, identities):
         f"AND target_id IN ({marks})", targets,
     ).fetchone()[0]
     units = db.execute(
-        "SELECT unit_id,record_id FROM code_units WHERE engine='runtime' AND kind='function' "
-        f"AND target_id IN ({marks})", targets,
+        f"SELECT u.unit_id, u.record_id FROM code_units u "
+        f"WHERE u.engine='runtime' AND u.kind='function' AND u.target_id IN ({marks})",
+        targets,
     ).fetchall()
+    disasm_reps = set()
+    if units:
+        for row in db.execute(
+            "SELECT r.unit_id, r.record_id FROM code_representations r "
+            "JOIN code_units u ON u.unit_id=r.unit_id "
+            f"WHERE u.engine='runtime' AND u.kind='function' AND r.kind='disassembly' AND u.target_id IN ({marks})",
+            targets,
+        ):
+            part = reader.record(row["record_id"])
+            component = part.get("component", "")
+            if (part.get("instructions") or component.startswith("/instructions/")
+                    or (component == "/instructions" and part.get("value"))):
+                disasm_reps.add(row["unit_id"])
+    disassembled = 0
+    for unit in units:
+        if unit["unit_id"] in disasm_reps:
+            disassembled += 1
+        elif unit["record_id"] is not None:
+            data = reader.record(unit["record_id"])
+            if (data.get("instruction_count") or 0) > 0 or data.get("processing_complete"):
+                disassembled += 1
     pseudocode = db.execute(
         "SELECT count(DISTINCT r.unit_id) FROM code_representations r JOIN code_units u ON u.unit_id=r.unit_id "
         f"WHERE u.engine='runtime' AND u.kind='function' AND r.kind='pseudocode' AND u.target_id IN ({marks})",
@@ -127,7 +171,7 @@ def _group(reader, kind, label, identities):
         "versions": dict(sorted(Counter(_version(kind, identities[t]) for t in targets).items())),
         "goroutines": goroutines, "threads": threads, "frames": frames, "tasks": tasks,
         "objects": objects, "object_candidates": candidates, "types": types, "functions": len(units),
-        "disassembled": sum(_has_instructions(reader, unit) for unit in units), "pseudocode": pseudocode,
+        "disassembled": disassembled, "pseudocode": pseudocode,
     }
 
 
@@ -172,7 +216,7 @@ def runtime_summary(reader):
             continue
         reason = ("Runtime analysis failed" if row["target_id"] in failed
                   else "Runtime result unavailable" if identity is None
-                  else _skip_reason(identity) if kind == "go" else "Runtime analysis failed")
+                  else _skip_reason(identity))
         skipped.append({"host_pid": row["host_pid"], "reason": reason})
 
     def total(key):

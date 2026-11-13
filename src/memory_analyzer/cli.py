@@ -43,12 +43,31 @@ def parser():
     sub = p.add_subparsers(dest="command", required=True)
     a = sub.add_parser("analyze", help="Validate captures, run analyzers and save a new result bundle")
     display_options(a)
-    a.add_argument("--kernel-dump", type=Path, required=True)
-    a.add_argument("--isf", type=Path, required=True)
-    a.add_argument("--pod-manifest", type=Path, action="append", required=True)
+    a.add_argument(
+        "--kernel-dump",
+        type=Path,
+        action="append",
+        required=True,
+        help="Path to KernelDump directory (repeat for multi-node cluster analysis)",
+    )
+    a.add_argument(
+        "--isf",
+        type=Path,
+        action="append",
+        default=[],
+        help="ISF JSON file or symbols directory (shared or one per --kernel-dump)",
+    )
+    a.add_argument(
+        "--pod-manifest",
+        type=Path,
+        action="append",
+        default=[],
+        help="Optional PodDump manifest.json path(s); omit for kernel-only mode",
+    )
     a.add_argument("--pod-core-dir", type=Path, action="append", default=[])
     a.add_argument("--out", type=Path, required=True)
     a.add_argument("--timeout", type=float, help="Per-analyzer worker timeout in seconds")
+    a.add_argument("--verify-hashes", action="store_true", help="Verify full SHA-256 hashes of inputs (slower)")
     a.add_argument("--json", action="store_true")
     a.add_argument("--quiet", action="store_true", help="Suppress progress output")
     s = sub.add_parser("show", help="Explore saved evidence; explicitly save file contents with --save-to")
@@ -124,13 +143,41 @@ def parser():
         "summary", parents=[common], help="Show overall run status, engine results, and resource statistics"
     )
 
-    p_pods = show_sub.add_parser("pods", parents=[pagination], help="List saved Pods, container IDs, processes and CRI observations")
-    p_pods.add_argument("--pod-uid", help="Filter by exact Pod UID")
+    p_pods = show_sub.add_parser(
+        "pods", parents=[pagination], help="List all active/target/dead Pods across kernels or inspect one via --uid"
+    )
+    p_pods.add_argument("--uid", "--pod-uid", dest="pod_uid", help="Inspect detailed vertical/horizontal evidence for Pod UID")
+    p_pods.add_argument("--state", choices=("active", "target", "dead"), help="Filter Pods by lifecycle/capture state")
+    p_pods.add_argument("--node", "--node-name", dest="node_name", help="Filter Pods by capture node name")
+    p_pods.add_argument("--detail", action="store_true", help="Include raw argv/environ and detailed file/FD listings")
 
-    p_pod = show_sub.add_parser("pod", parents=[pagination], help="Inspect saved CRI messages targeting one Pod")
-    p_pod.add_argument("selector", nargs="?", metavar="NAMESPACE/NAME", help="Exact saved namespace/name")
-    p_pod.add_argument("section", choices=("cri",), help="Saved CRI messages")
-    p_pod.add_argument("--pod-uid", help="Select by exact Pod UID; disambiguates a supplied namespace/name")
+    p_pod = show_sub.add_parser(
+        "pod", parents=[pagination], help="Inspect vertical, horizontal, SLAB, and memory-only evidence for one Pod (or 'cri')"
+    )
+    p_pod.add_argument("selector", nargs="?", metavar="UID_OR_NS/NAME", help="Pod UID, prefix, or namespace/name")
+    p_pod.add_argument("section", nargs="?", choices=("cri",), help="Optional legacy 'cri' section")
+    p_pod.add_argument("--uid", "--pod-uid", dest="pod_uid", help="Select by exact Pod UID")
+    p_pod.add_argument("--detail", action="store_true", help="Include unmasked environ and full open file list")
+
+    show_sub.add_parser("nodes", parents=[common], help="List analyzed capture nodes, kernels, policies, and Pod counts")
+
+    p_between = show_sub.add_parser(
+        "between", parents=[common], help="Show observed network, NAT, sequence, and kernel-object relations between two Pods"
+    )
+    p_between.add_argument("pod_a", help="First Pod UID or namespace/name")
+    p_between.add_argument("pod_b", help="Second Pod UID or namespace/name")
+
+    p_net = show_sub.add_parser(
+        "net", parents=[common], help="Show Kubernetes sockets, conntrack NAT, TIME_WAIT, and unread/unsent buffers"
+    )
+    p_net.add_argument("--uid", "--pod-uid", dest="pod_uid", help="Filter by Pod UID")
+    p_net.add_argument("--unconsumed-only", action="store_true", help="Show only sockets with unread/unsent buffers or payload")
+
+    p_tl = show_sub.add_parser(
+        "timeline", parents=[common], help="Show multi-clock timeline (per-node KERN_BOOT_NS separated from CAPTURE_UTC)"
+    )
+    p_tl.add_argument("--uid", "--pod-uid", dest="pod_uid", help="Filter SLAB task events by Pod UID")
+    p_tl.add_argument("--node", "--node-name", dest="node_name", help="Filter by node name")
 
     p_proc = show_sub.add_parser(
         "processes", parents=[pagination], help="Query process tree and inspect task descriptors"
@@ -167,6 +214,9 @@ def parser():
     p_files.add_argument("--kernel-dump", type=Path, help="Original KernelDump location if moved; used with --save-to")
     p_files.add_argument("--path-contains", help="Filter paths containing substring")
     p_files.add_argument("--inode", help="Filter by inode address in hex")
+    p_files.add_argument("--uid", "--pod-uid", dest="pod_uid", help="Filter Kubernetes files/residuals by Pod UID")
+    p_files.add_argument("--unlinked-only", action="store_true", help="Show only unlinked/deleted (nlink=0) open or cached files")
+    p_files.add_argument("--memfd-only", action="store_true", help="Show only memfd anonymous memory files")
     p_files.add_argument("--detail", action="store_true", help="Include page-cache extent details")
     p_files.add_argument("--contents", action="store_true", help="Include file extent contents if recovered")
 
@@ -247,18 +297,55 @@ def main(argv=None):
     colored = supports_color(sys.stdout, args.color)
     try:
         if args.command == "analyze":
-            req = AnalysisRequest(
-                args.kernel_dump,
-                args.isf,
-                tuple(args.pod_manifest),
-                tuple(args.pod_core_dir),
-                args.out,
-                timeout_seconds=args.timeout,
-            )
+            kernel_dumps = list(args.kernel_dump)
+            isf_args = list(args.isf or [])
+            if not isf_args:
+                raise SDKError("missing_argument", "--isf is required (pass one shared ISF/symbol directory or one per --kernel-dump).")
+            if len(isf_args) == 1:
+                isf_per_kernel = [isf_args[0]] * len(kernel_dumps)
+            elif len(isf_args) == len(kernel_dumps):
+                isf_per_kernel = isf_args
+            else:
+                raise SDKError("invalid_argument", "--isf count must be 1 or match the number of --kernel-dump flags.")
+
             progress = ProgressDisplay(color=args.color, quiet=args.quiet)
             try:
-                progress.start(req.engines, header=not args.json)
-                result = sdk.analyze(req, progress=progress)
+                if len(kernel_dumps) >= 2:
+                    from .sdk.runner.cluster_pipeline import analyze_cluster
+
+                    progress.start(("runtime", "kernel"), header=not args.json)
+                    result = analyze_cluster(
+                        list(zip(kernel_dumps, isf_per_kernel)),
+                        list(args.pod_manifest),
+                        list(args.pod_core_dir),
+                        args.out,
+                        verify_hashes=bool(getattr(args, "verify_hashes", False)),
+                        timeout_seconds=args.timeout,
+                        progress=progress,
+                    )
+                else:
+                    from kernel_analyzer.common.capture import DumpCase
+                    from kernel_analyzer.relations.kernel_io import choose_isf
+
+                    isf_path = Path(isf_per_kernel[0]).resolve(strict=True)
+                    if isf_path.is_dir():
+                        case = DumpCase(kernel_dumps[0], verify_hashes=False)
+                        try:
+                            isf_path = choose_isf(isf_path, case.manifest)
+                        finally:
+                            case.close()
+                    req = AnalysisRequest(
+                        kernel_dumps[0],
+                        isf_path,
+                        tuple(args.pod_manifest),
+                        tuple(args.pod_core_dir),
+                        args.out,
+                        verify_hashes=bool(getattr(args, "verify_hashes", False)),
+                        timeout_seconds=args.timeout,
+                        allow_empty_pods=True,
+                    )
+                    progress.start(req.engines, header=not args.json)
+                    result = sdk.analyze(req, progress=progress)
             finally:
                 progress.close()
             summary = None if args.json else sdk.get_run_status(result.output_dir)
@@ -287,8 +374,8 @@ def main(argv=None):
             if getattr(args, "tree", False) and args.category != "processes":
                 raise SDKError("invalid_tree_category", "Use --tree with the processes query.")
             if args.category == "cluster":
-                from .sdk.query.cluster import query_cluster
                 from .presentation.cluster import render_cluster, render_cluster_json
+                from .sdk.query.cluster import query_cluster
 
                 target_nodes = list(getattr(args, "named_nodes", None) or []) + list(getattr(args, "nodes", None) or [])
                 out = getattr(args, "out", None) or getattr(args, "parent_out", None)
@@ -302,6 +389,59 @@ def main(argv=None):
             out = getattr(args, "out", None) or getattr(args, "parent_out", None)
             if out is None:
                 raise SDKError("missing_argument", "--out is required.")
+            if args.category in ("nodes", "between", "net", "timeline") or (
+                args.category == "pod" and getattr(args, "section", None) != "cri"
+            ) or (
+                args.category == "pods"
+                and (
+                    getattr(args, "pod_uid", None) is not None
+                    or getattr(args, "state", None) is not None
+                    or getattr(args, "node_name", None) is not None
+                )
+            ) or (
+                args.category == "files"
+                and (
+                    getattr(args, "unlinked_only", False)
+                    or getattr(args, "memfd_only", False)
+                    or getattr(args, "pod_uid", None) is not None
+                )
+            ):
+                from .sdk.query.k8s_views import query_between, query_files, query_net, query_nodes, query_timeline
+                from .sdk.query.pods import query_pod_detail, query_pods
+                from .sdk.query.reader import ResultReader
+
+                with ResultReader(out) as reader:
+                    run_status = reader.conn.execute("SELECT overall_status FROM analysis_runs").fetchone()[0]
+                    if args.category == "pods":
+                        if getattr(args, "pod_uid", None) is not None and getattr(args, "state", None) is None and getattr(args, "node_name", None) is None and reader.version >= 4:
+                            result = query_pod_detail(reader, pod_uid=args.pod_uid, run_status=run_status)
+                        else:
+                            filt = QueryFilter(out, "pods", pod_uid=getattr(args, "pod_uid", None), limit=args.limit, offset=args.offset)
+                            result = query_pods(reader, filt, run_status, state_filter=getattr(args, "state", None), node_filter=getattr(args, "node_name", None))
+                    elif args.category == "pod":
+                        result = query_pod_detail(reader, selector=getattr(args, "selector", None), pod_uid=getattr(args, "pod_uid", None), run_status=run_status)
+                    elif args.category == "nodes":
+                        result = query_nodes(reader, run_status)
+                    elif args.category == "between":
+                        result = query_between(reader, args.pod_a, args.pod_b, run_status)
+                    elif args.category == "net":
+                        result = query_net(reader, run_status, pod_uid=getattr(args, "pod_uid", None), unconsumed_only=bool(getattr(args, "unconsumed_only", False)))
+                    elif args.category == "files":
+                        result = query_files(
+                            reader,
+                            run_status,
+                            pod_uid=getattr(args, "pod_uid", None),
+                            unlinked_only=bool(getattr(args, "unlinked_only", False)),
+                            memfd_only=bool(getattr(args, "memfd_only", False)),
+                        )
+                    else:
+                        result = query_timeline(reader, run_status, pod_uid=getattr(args, "pod_uid", None), node_name=getattr(args, "node_name", None))
+                print(
+                    render_json(result)
+                    if getattr(args, "json", False)
+                    else render(result, detail=getattr(args, "detail", False), color=colored)
+                )
+                return 0 if result.run_status == "complete" else 1 if result.run_status == "failed" else 2
             if args.category == "files" and (args.save_to is not None or args.kernel_dump is not None):
                 if args.save_to is None or args.selector is None:
                     raise SDKError("missing_save_selection", "Use show files ID --save-to DIRECTORY.")
@@ -398,3 +538,7 @@ def main(argv=None):
                 file=sys.stderr,
             )
         return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -20,7 +20,7 @@ class GoBackend:
             capture = prepared.memory.capture
             if (capture.identity["pid"], capture.identity["starttime"]) != (target.host_pid, target.starttime_ticks):
                 raise SDKError("wrong_target_input", "Go input identity differs from validated SDK target")
-            if capture.core_sha256 != target.core_sha256:
+            if capture.core_sha256 is not None and not str(target.core_sha256).startswith("stat:") and capture.core_sha256 != target.core_sha256:
                 raise InputChangedError("Go core differs from the validated SDK input")
             counts = (len(code.functions), len(runtime.objects), len(runtime.goroutines.records),
                       sum(len(g.frames) for g in runtime.goroutines.records), len(runtime.types.records))
@@ -38,7 +38,7 @@ class GoBackend:
 
         try:
             report = analyze(target.core_path, target.manifest_path, folder,
-                             hash_core=True, reports_ready=ready)
+                             hash_core=False, reports_ready=ready)
         except Exception as exc:  # noqa: BLE001 -- isolate target failures; preserve traceback and peers
             return failed_outcome(target, exc, folder, "go")
         return TargetOutcome(

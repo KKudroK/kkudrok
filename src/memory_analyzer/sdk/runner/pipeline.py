@@ -11,6 +11,7 @@ from ..memory.read_api import MemoryRouter
 from ..query.reader import ResultReader
 from ..storage.catalog import build_catalog
 from ..storage.indexer import index_cores
+from ..storage.pod_inventory import populate_node_derived_tables
 from ..storage.writer import StorageWriter
 from ..util import SDKError, atomic_json, now, sha256
 from .process_adapter import ProcessAdapter
@@ -63,7 +64,9 @@ def analyze(request, *, registry=None, progress=None):
                     "target": target,
                     "segments": memory.query_ranges(target.core_input_id),
                     "notes": entries[key].open_core().read_notes(),
-                    "provenance": entries[key].provenance(case.manifest.get("start_ns"), case.manifest.get("end_ns")),
+                    "provenance": entries[key].provenance(
+                        case.manifest.get("start_ns"), case.manifest.get("end_ns"), include_sha256=request.verify_hashes
+                    ),
                 }
                 for key, target in context.processes.items()
             }
@@ -167,12 +170,13 @@ def analyze(request, *, registry=None, progress=None):
         with writer.conn:
             for error in integrity_errors:
                 writer.diagnostic("pipeline", "error", error)
+            populate_node_derived_tables(writer, context, core_details)
         usable = any(r.status in ("complete", "partial") for r in results)
         status = (
             "failed"
             if interrupted or integrity_errors or not usable
             else "partial"
-            if not verified or context.warnings or any(r.status != "complete" for r in results)
+            if (request.verify_hashes and not verified) or context.warnings or any(r.status != "complete" for r in results)
             else "complete"
         )
         result = AnalysisResult(

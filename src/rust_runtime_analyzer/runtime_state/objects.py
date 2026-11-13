@@ -256,12 +256,25 @@ def infer_objects(reader, heap, regions, profile, functions, children=()):
             add(**obj)
         # --- std::process::Child ----------------------------------------------
         if L and child_pids:
-            for i in range(0, len(region.data) - L['child.pid'] - 4, 4):
-                pid = struct.unpack_from('<i', region.data, i + L['child.pid'])[0] if i % 8 == 0 else None
-                if pid in child_pids:
-                    add(kind='child', type_name='std::process::Child', location=region.start + i,
-                        holder=region.label, fields=dict(pid=pid, argv=child_pids[pid].get('argv')),
-                        rule='known child pid at Child.handle.pid')
+            pid_off = L['child.pid']
+            pidfd_off = L.get('child.pidfd')
+            stdin_off = L.get('child.stdin')
+            max_off = max(pid_off, pidfd_off or 0, stdin_off or 0) + 4
+            for i in range(0, len(region.data) - max_off + 1, 8):
+                pid = struct.unpack_from('<i', region.data, i + pid_off)[0]
+                if pid not in child_pids:
+                    continue
+                if pidfd_off is not None:
+                    pidfd = struct.unpack_from('<i', region.data, i + pidfd_off)[0]
+                    if not (pidfd == -1 or 0 <= pidfd < 1048576):
+                        continue
+                if stdin_off is not None:
+                    stdin_fd = struct.unpack_from('<i', region.data, i + stdin_off)[0]
+                    if not (stdin_fd == -1 or 0 <= stdin_fd < 1048576):
+                        continue
+                add(kind='child', type_name='std::process::Child', location=region.start + i,
+                    holder=region.label, fields=dict(pid=pid, argv=child_pids[pid].get('argv')),
+                    rule='known child pid and validated pidfd/stdin fields')
     return objects, vtables, issues
 
 

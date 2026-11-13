@@ -106,22 +106,33 @@ class CoreProcessEntry:
             self._sha256, self._hash_stat = observed, signature
         return self._sha256
 
-    def open_core(self) -> ParsedCore:
-        if self.expected_sha256 is not None or self._hash_stat is not None:
+    def open_core(self, *, verify_hash: bool = True) -> ParsedCore:
+        if verify_hash and (self.expected_sha256 is not None or self._hash_stat is not None):
             self.sha256()
         if self._parsed is None:
             self._parsed = ParsedCore(self.core_path, self.captured_runs, self.expected_segments)
         return self._parsed
 
-    def provenance(self, kernel_start_ns: int | None = None, kernel_end_ns: int | None = None) -> dict[str, Any]:
+    def provenance(
+        self,
+        kernel_start_ns: int | None = None,
+        kernel_end_ns: int | None = None,
+        *,
+        include_sha256: bool = True,
+    ) -> dict[str, Any]:
         delta_ns = None
         if self.begin_ns is not None and kernel_start_ns is not None:
             delta_ns = self.begin_ns - kernel_start_ns
+        if include_sha256:
+            core_digest = self.sha256()
+        else:
+            st = self.core_path.stat()
+            core_digest = self._sha256 or self.expected_sha256 or f'stat:{st.st_size}:{st.st_mtime_ns}'
         return {
             'source': 'poddump_core',
             'core_path': str(self.core_path.resolve()),
-            'core_sha256': self.sha256(),
-            'capture_hash_verified': self.expected_sha256 is not None,
+            'core_sha256': core_digest,
+            'capture_hash_verified': self.expected_sha256 is not None and (include_sha256 or self._sha256 is not None),
             'capture_relationship': 'same process identity; separate capture times, exec generation not established',
             'manifest_path': str(self.manifest_path.resolve()) if self.manifest_path else None,
             'pid': self.pid,
