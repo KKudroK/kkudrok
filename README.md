@@ -2,7 +2,7 @@
 
 PodDump의 프로세스 메모리와 KernelDump의 커널 메모리를 함께 받아 분석하는 오프라인 도구입니다. 분석 결과를 저장한 뒤 필요한 프로세스·열린 파일·소켓·스레드·커널 로그를 찾아봅니다.
 
-Python에서 공통 기능을 호출하는 SDK와 명령줄 도구인 CLI를 제공합니다. 커널 분석기와 Go 런타임 분석기를 함께 포함합니다. 기본 `runtime`은 내장 Go 분석기로 실행하며 함수, 객체, 고루틴과 스택을 저장합니다. 지원 범위와 검증 근거는 [Go 런타임 통합](docs/go_runtime_integration.md)에 있습니다.
+Python에서 공통 기능을 호출하는 SDK와 명령줄 도구인 CLI를 제공합니다. 커널 분석기와 런타임 분석기 세 개(Go, Rust, C·C++)를 함께 포함합니다. 기본 `runtime`은 Core마다 어떤 런타임인지 먼저 식별하고 그에 맞는 분석기를 실행합니다. 함수·의사코드, 객체, 스택을 저장하며 Go는 고루틴, Rust는 tokio 작업도 저장합니다. 지원 범위와 검증 근거는 [Go 런타임 통합](docs/go_runtime_integration.md)과 [Rust·C·C++ 런타임 통합](docs/native_rust_runtime_integration.md)에 있습니다. 분석하지 않고 식별만 하려면 `kkudrok inspect --pod-manifest manifest.json`을 사용합니다.
 
 폴더 구조와 모든 구현 파일의 역할은 [구현 명세](docs/implementation_specification.md)에 있습니다. 외부 프로토콜 자료의 출처와 이용 조건은 [원래 고지](third_party_protocols.txt)와 `licenses/`에 보존합니다.
 

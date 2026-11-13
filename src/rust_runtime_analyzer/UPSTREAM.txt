@@ -1,0 +1,47 @@
+Source: Rust_Analyzer, revision 50238d749c76417c9173a78f0342806c89798b5b
+File:   rust_analyzer.py, sha256 faaa1ffb5b8489e04187030f62bad9632734cc5dc59722fde69d9883c89247b8
+
+The upstream analyzer is one Python file. kkudrok splits it by its own section banners so that it
+has the same layers as go_runtime_analyzer. The split is mechanical and repeatable:
+
+    python tools/rust_upstream/split_rust.py PATH/rust_analyzer.py src --write
+    python tools/rust_upstream/post_split.py src
+
+Do not edit generated files by hand; change the tools or the files listed under "Written in kkudrok".
+
+Generated files (section of rust_analyzer.py -> module)
+-------------------------------------------------------
+Input errors                       -> memory_input/errors.py (re-exports the shared error classes)
+Input records and limits           -> memory_input/models.py (Rust evidence records only; Core, manifest
+                                      and image records come from go_runtime_analyzer.memory_input)
+ELF core reader, manifest, memory,
+resident ELF images                -> not kept: identical to go_runtime_analyzer.memory_input except that
+                                      the shared layer also runs on Windows and macOS
+Rust release identities            -> memory_input/releases.py
+Rust toolchain and crate evidence  -> memory_input/toolchain.py
+Embedded profile selection         -> memory_input/routing.py
+Input session                      -> memory_input/session.py
+1-7 (reader, signatures, ELF, CFI,
+functions, threads, glibc heap)    -> native_runtime_analyzer (generic ELF layers, see its UPSTREAM.txt)
+8. typed objects and graph         -> runtime_state/objects.py
+9. tokio task                      -> runtime_state/tasks.py
+10. runtime state assembly         -> runtime_state/state.py
+11. code observation               -> code_reconstruction/observations.py
+12. artifacts                      -> artifact_extraction/extract.py
+13. session and reports            -> runtime_analyzer/session.py
+14. CLI                            -> runtime_analyzer/cli.py
+embedded profiles (14 releases)    -> runtime_metadata/profile_data.py
+
+Written in kkudrok
+------------------
+*/__init__.py                      package exports
+code_reconstruction/__init__.py    runs the machine code layer shared with the native analyzer
+                                   (disassembly, control flow, pseudocode) for every function of the
+                                   main image, in addition to the upstream byte-level observations
+runtime_analyzer/__init__.py       kkudrok session: same five report files as the Go and native
+                                   analyzers, and a callback that hands the results to storage
+runtime_analyzer/__main__.py       runs the upstream command line unchanged
+
+The upstream instruction view (behavior.json, pseudocode.txt, reconstructed.rs; at most 128 functions)
+is still produced by the upstream command line: python -m rust_runtime_analyzer.runtime_analyzer.
+The kkudrok session does not run it, because the shared code layer already covers every function.

@@ -8,7 +8,7 @@ from ...util import atomic_json
 from .delivery import components, pack_batches
 
 
-def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_dir):
+def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_dir, identification=None):
     """Read models only: never reopen native JSON or rerun a recovery stage."""
     prefix = f"runtime:{target.core_input_id}"
     relative = f"details/runtime/{detail_dir.name}"
@@ -26,6 +26,7 @@ def iter_target_batches(target, prepared, runtime, code, artifacts, *, detail_di
 
     def emit():
         yield observation(prefix + ":identity", "identity", {
+            "runtime": "go", "identification": identification,
             "go_version": runtime.go_version, "status": runtime.status,
             "capture_status": target.capture_status,
             "routing": _summary(prepared.routing),

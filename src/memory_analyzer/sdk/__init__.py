@@ -22,6 +22,12 @@ def save_file(output_dir, file_id, destination, **kwargs):
     return implementation(output_dir, file_id, destination, **kwargs)
 
 
+def inspect_runtimes(manifests, core_dirs=()):
+    from .inspect import inspect_runtimes as implementation
+
+    return implementation(manifests, core_dirs)
+
+
 from .query.reader import get_run_status, query
 
 __all__ = [
@@ -37,6 +43,7 @@ __all__ = [
     "ResultBatch",
     "analyze",
     "get_run_status",
+    "inspect_runtimes",
     "query",
     "read_memory",
     "save_file",

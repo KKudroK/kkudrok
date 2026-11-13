@@ -254,6 +254,32 @@ def render_browse(data, color=False):
                         lines.append(f"Threads {len(peeks)}   Showing 16   Details: --json")
             else:
                 lines.extend(preview(value))
+        elif (obs_title == "Frames" and isinstance(value, dict) and "tid" in value
+              and isinstance(value.get("frames"), list)):
+            head = f"Thread {safe_text(value.get('tid'))}"
+            if value.get("thread_name"):
+                head += f"  {safe_text(value['thread_name'])}"
+            if value.get("syscall"):
+                head += f"  in syscall {safe_text(value['syscall'])}"
+            lines.append(head + f"   unwind {safe_text(value.get('status'))}")
+            frames = value["frames"]
+            lines.append(
+                table(
+                    [
+                        {
+                            "frame": str(f.get("index", i)),
+                            "function": safe_text(f.get("function") or "-"),
+                            "pc": safe_text(f.get("pc", "-")),
+                            "method": safe_text(f.get("method", "-")),
+                        }
+                        for i, f in enumerate(frames[:32])
+                    ],
+                    [("frame", "#"), ("function", "FUNCTION"), ("pc", "PC"), ("method", "FOUND BY")],
+                    color=color,
+                )
+            )
+            if len(frames) > 32:
+                lines.append(f"Frames {len(frames)}   Showing 32   Details: --json")
         elif obs_title == "Calls":
             has_rendered_calls = False
             if isinstance(value, dict) and value.get("threads"):

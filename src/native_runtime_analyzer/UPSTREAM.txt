@@ -1,0 +1,45 @@
+Sources
+=======
+
+1. NativeAnalyzer (C/C++), revision aabe87c8f39838fb96b5be11e18398b1f653b836
+   native_backend/elf_metadata.py -> runtime_metadata/elf_metadata.py
+   native_backend/state.py        -> runtime_state/native_state.py
+   native_backend/artifacts.py    -> artifact_extraction/extract.py
+   native_backend/pipeline.py     -> runtime_analyzer/__init__.py (rewritten around the layers below)
+   native_backend/code.py         -> replaced by code_reconstruction/ (see "Written in kkudrok")
+   memory_input/                  -> not copied: it is the same input layer as
+                                     go_runtime_analyzer/memory_input, which already carries the
+                                     portability fixes, so this package imports that one.
+   Import-only changes in the copied files: package-qualified imports.
+
+2. Rust_Analyzer, revision 50238d749c76417c9173a78f0342806c89798b5b (rust_analyzer.py,
+   sha256 faaa1ffb5b8489e04187030f62bad9632734cc5dc59722fde69d9883c89247b8)
+   These sections of the single file do not depend on Rust. They read any Linux x86-64 ELF
+   process, so they live here and rust_runtime_analyzer imports them:
+   "1. memory reader"      -> runtime_state/reader.py
+   "2. function signature" -> runtime_metadata/signatures.py
+   "3. resident ELF"       -> runtime_metadata/resident.py
+   "4. CFI unwinding"      -> runtime_metadata/unwind.py
+   "5. function bounds"    -> runtime_metadata/functions.py
+   "6. threads"            -> runtime_state/threads.py
+   "7. glibc heap"         -> runtime_state/heap_glibc.py
+   The split is mechanical: tools/rust_upstream/split_rust.py then post_split.py. Rerun both
+   after pulling a new rust_analyzer.py; do not edit the generated files by hand.
+
+Written in kkudrok
+==================
+
+runtime_metadata/demangle.py          readable C++ and Rust symbol names (nested names only)
+runtime_state/__init__.py             joins unwind-table call stacks, the glibc heap census and
+                                      C++ RTTI objects into one native runtime state
+code_reconstruction/                  decode, basic blocks, call sites, function discovery without
+                                      unwind information, stack/liveness analysis and C-like pseudocode;
+                                      shared by the native and Rust analyzers
+artifact_extraction/process_strings.py  environment strings in the initial stack area
+runtime_analyzer/                     session, report files and stand-alone command line
+
+Changes to copied NativeAnalyzer files
+======================================
+
+artifact_extraction/extract.py: reads the startup environment before the pattern scan, and adds the
+readable C++ type name to vptr artifacts.

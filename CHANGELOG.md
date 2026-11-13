@@ -2,6 +2,12 @@
 
 ## 미배포
 
+- Rust 분석기(`rust_runtime_analyzer`)와 C·C++ 분석기(`native_runtime_analyzer`)를 Go 분석기와 같은 계층 구조로 내장합니다.
+- 기본 runtime이 Core마다 Go, Rust, 그 밖의 ELF(C·C++)를 식별해 맞는 분석기를 실행합니다. 식별 근거를 결과에 저장합니다.
+- Rust와 C·C++에 공통 코드 복원을 추가합니다. 함수마다 역어셈블, 제어 흐름, 의사코드, 코드 바이트를 저장합니다.
+- C·C++에 해제 정보(CFI) 기반 호출 스택, glibc 힙 블록, C++ RTTI 객체, 시작 환경변수를 추가합니다.
+- `kkudrok inspect`로 분석 없이 런타임만 식별합니다. `show process PID tasks`로 tokio 작업을 조회합니다.
+- 분석 완료 화면과 요약의 런타임 수치를 런타임 종류별로 나눠 표시합니다.
 - 기본 runtime을 내장 Go 분석기로 교체하고 Capstone 의존성을 함께 설치합니다.
 - 원본 5개 계층 JSON을 보존하며 기존 code, objects, goroutines와 프로세스 스택 조회에 연결합니다.
 - Windows 파일 변경 검사의 ctime 차이와 닫힌 출력 파이프 처리를 수정합니다.

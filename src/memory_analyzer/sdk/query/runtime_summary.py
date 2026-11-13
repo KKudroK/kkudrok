@@ -1,6 +1,19 @@
-"""Summarize saved Go observations without reopening input memory/native reports."""
+"""Summarize saved runtime observations without reopening input memory or analyzer reports.
+
+Each analyzed process has one identity record that says which analyzer read it
+(Go, Rust or native C/C++). Counts are grouped by that runtime. The top-level
+count keys are totals over all runtimes.
+"""
 
 from collections import Counter
+
+RUNTIMES = (("go", "Go Runtime"), ("rust", "Rust Runtime"), ("native", "Native (C/C++)"))
+LANGUAGE_HINTS = {
+    "cpp_app_symbol_evidence": "C++ (symbols)",
+    "cpp_runtime_import_evidence": "C++ (runtime imports)",
+    "cpp_dependency_only": "C/C++ (C++ library only)",
+    "native_elf_language_unknown": "C or other native",
+}
 
 
 def _skip_reason(identity):
@@ -48,6 +61,76 @@ def _has_instructions(reader, unit):
     return False
 
 
+def _runtime_of(identity):
+    return identity.get("runtime") or ("go" if "go_version" in identity else None)
+
+
+def _analyzed(kind, identity):
+    if identity.get("status") not in ("complete", "partial"):
+        return False
+    if kind == "go":
+        return bool(identity.get("go_version")
+                    and (identity.get("routing") or {}).get("status") in (None, "selected")
+                    and (identity.get("profile") or {}).get("status") in (None, "selected"))
+    return True
+
+
+def _version(kind, identity):
+    if kind == "go":
+        return identity.get("go_version")
+    if kind == "rust":
+        return identity.get("rust_version") or "rustc version not identified"
+    hint = identity.get("language_hint")
+    return LANGUAGE_HINTS.get(hint, hint or "native")
+
+
+def _group(reader, kind, label, identities):
+    db = reader.conn
+    targets = [target for target, identity in identities.items() if _analyzed(kind, identity)]
+    marks = ",".join("?" for _ in targets) or "NULL"
+    goroutines, frames = db.execute(
+        f"SELECT count(*),coalesce(sum(frame_count),0) FROM goroutines WHERE target_id IN ({marks})", targets
+    ).fetchone()
+    threads = 0
+    if kind != "go":
+        # Rust and native stacks are saved per OS thread as "frames" observations.
+        for row in db.execute(
+            "SELECT record_id FROM target_observations WHERE engine='runtime' AND section='frames' "
+            f"AND target_id IN ({marks})", targets,
+        ):
+            threads += 1
+            frames += len(reader.record(row["record_id"]).get("frames", ()))
+    objects, candidates = db.execute(
+        "SELECT count(*),coalesce(sum(status='candidate'),0) FROM runtime_objects WHERE engine='runtime' "
+        f"AND target_id IN ({marks})", targets,
+    ).fetchone()
+    tasks = db.execute(
+        "SELECT count(*) FROM target_observations WHERE engine='runtime' AND section='tasks' "
+        f"AND target_id IN ({marks})", targets,
+    ).fetchone()[0]
+    types = db.execute(
+        "SELECT count(*) FROM target_observations WHERE engine='runtime' AND section='types' "
+        f"AND target_id IN ({marks})", targets,
+    ).fetchone()[0]
+    units = db.execute(
+        "SELECT unit_id,record_id FROM code_units WHERE engine='runtime' AND kind='function' "
+        f"AND target_id IN ({marks})", targets,
+    ).fetchall()
+    pseudocode = db.execute(
+        "SELECT count(DISTINCT r.unit_id) FROM code_representations r JOIN code_units u ON u.unit_id=r.unit_id "
+        f"WHERE u.engine='runtime' AND u.kind='function' AND r.kind='pseudocode' AND u.target_id IN ({marks})",
+        targets,
+    ).fetchone()[0]
+    return {
+        "runtime": kind, "label": label, "identified_processes": len(identities),
+        "analyzed_processes": len(targets),
+        "versions": dict(sorted(Counter(_version(kind, identities[t]) for t in targets).items())),
+        "goroutines": goroutines, "threads": threads, "frames": frames, "tasks": tasks,
+        "objects": objects, "object_candidates": candidates, "types": types, "functions": len(units),
+        "disassembled": sum(_has_instructions(reader, unit) for unit in units), "pseudocode": pseudocode,
+    }
+
+
 def runtime_summary(reader):
     if reader.version < 2:
         return None
@@ -57,53 +140,52 @@ def runtime_summary(reader):
         "SELECT target_id,record_id FROM target_observations WHERE engine='runtime' AND section='identity'"
     ):
         data = reader.record(row["record_id"])
-        if "go_version" in data:
+        if _runtime_of(data):
             identities[row["target_id"]] = data
     if not identities:
         return None
 
-    analyzed = {
-        key: value for key, value in identities.items()
-        if value.get("go_version") and value.get("status") in ("complete", "partial")
-        and (value.get("routing") or {}).get("status") in (None, "selected")
-        and (value.get("profile") or {}).get("status") in (None, "selected")
-    }
+    groups = []
+    for kind, label in RUNTIMES:
+        members = {t: i for t, i in identities.items() if _runtime_of(i) == kind}
+        if members:
+            groups.append(_group(reader, kind, label, members))
+    analyzed = {t for t, i in identities.items() if _analyzed(_runtime_of(i), i)}
     targets = db.execute(
-        "SELECT DISTINCT target_id,host_pid FROM processes WHERE core_input_id IS NOT NULL ORDER BY host_pid,target_id"
+        "SELECT DISTINCT target_id,host_pid,comm FROM processes WHERE core_input_id IS NOT NULL "
+        "ORDER BY host_pid,target_id"
     ).fetchall()
     failed = {r[0] for r in db.execute(
         "SELECT target_id FROM diagnostics WHERE engine_name='runtime' AND severity='error'"
     )}
-    skipped = [
-        {"host_pid": row["host_pid"],
-         "reason": "Runtime analysis failed" if row["target_id"] in failed
-         else _skip_reason(identities[row["target_id"]]) if row["target_id"] in identities
-         else "Runtime result unavailable"}
-        for row in targets if row["target_id"] not in analyzed
-    ]
-    goroutines, frames = db.execute(
-        "SELECT count(*),coalesce(sum(frame_count),0) FROM goroutines"
-    ).fetchone()
-    objects, candidates = db.execute(
-        "SELECT count(*),coalesce(sum(status='candidate'),0) FROM runtime_objects WHERE engine='runtime'"
-    ).fetchone()
-    types = db.execute(
-        "SELECT count(*) FROM target_observations WHERE engine='runtime' AND section='types'"
-    ).fetchone()[0]
-    units = db.execute(
-        "SELECT unit_id,record_id FROM code_units WHERE engine='runtime' AND kind='function'"
-    ).fetchall()
-    pseudocode = db.execute(
-        "SELECT count(DISTINCT r.unit_id) FROM code_representations r "
-        "JOIN code_units u ON u.unit_id=r.unit_id "
-        "WHERE u.engine='runtime' AND u.kind='function' AND r.kind='pseudocode'"
-    ).fetchone()[0]
+    skipped, processes = [], []
+    for row in targets:
+        identity = identities.get(row["target_id"])
+        kind = _runtime_of(identity) if identity else None
+        processes.append({
+            "host_pid": row["host_pid"], "comm": row["comm"], "runtime": kind,
+            "version": _version(kind, identity) if identity else None,
+            "status": identity.get("status") if identity else ("failed" if row["target_id"] in failed else None),
+            "basis": ((identity.get("identification") or {}).get("basis") or []) if identity else [],
+        })
+        if row["target_id"] in analyzed:
+            continue
+        reason = ("Runtime analysis failed" if row["target_id"] in failed
+                  else "Runtime result unavailable" if identity is None
+                  else _skip_reason(identity) if kind == "go" else "Runtime analysis failed")
+        skipped.append({"host_pid": row["host_pid"], "reason": reason})
+
+    def total(key):
+        return sum(group[key] for group in groups)
+
+    go = next((group for group in groups if group["runtime"] == "go"), None)
     return {
         "input_processes": db.execute("SELECT count(*) FROM inputs WHERE input_kind='poddump_core'").fetchone()[0],
         "analyzed_processes": len(analyzed),
-        "versions": dict(sorted(Counter(v["go_version"] for v in analyzed.values()).items())),
-        "goroutines": goroutines, "frames": frames, "objects": objects,
-        "object_candidates": candidates, "types": types, "functions": len(units),
-        "disassembled": sum(_has_instructions(reader, unit) for unit in units),
-        "pseudocode": pseudocode, "not_analyzed": skipped,
+        "versions": go["versions"] if go else {},
+        "goroutines": total("goroutines"), "frames": total("frames"), "objects": total("objects"),
+        "object_candidates": total("object_candidates"), "types": total("types"),
+        "functions": total("functions"), "disassembled": total("disassembled"),
+        "pseudocode": total("pseudocode"), "not_analyzed": skipped,
+        "runtimes": groups, "processes": processes,
     }

@@ -30,6 +30,8 @@ cargo-manifest-args = ["--locked"]
 
 [tool.setuptools.package-data]
 "go_runtime_analyzer" = ["UPSTREAM.txt"]
+"native_runtime_analyzer" = ["UPSTREAM.txt"]
+"rust_runtime_analyzer" = ["UPSTREAM.txt"]
 "memory_analyzer.sdk.storage" = ["schema.sql", "schema_v2.sql"]
 "kernel_analyzer.relations" = ["*.json"]
 "kernel_analyzer.network" = ["*.json"]
@@ -41,5 +43,5 @@ pythonpath = ["src"]
 [tool.ruff]
 target-version = "py311"
 line-length = 120
-extend-exclude = ["src/go_runtime_analyzer", "tests/go_runtime", "src/kernel_analyzer", "src/memory_analyzer/sdk/memory/elf_backend.py", "src/memory_analyzer/sdk/memory/physical_io.py"]
+extend-exclude = ["src/go_runtime_analyzer", "tests/go_runtime", "src/kernel_analyzer", "src/rust_runtime_analyzer", "src/native_runtime_analyzer/runtime_metadata", "src/native_runtime_analyzer/runtime_state", "src/native_runtime_analyzer/artifact_extraction/extract.py", "src/memory_analyzer/sdk/memory/elf_backend.py", "src/memory_analyzer/sdk/memory/physical_io.py"]
 

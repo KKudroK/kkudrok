@@ -120,36 +120,55 @@ def engine_rows(payload):
 
 
 def runtime_summary_lines(runtime, color=False):
+    """One block per runtime that was identified (Go, Rust, native C/C++)."""
     def metric(count, label):
         return paint(f"{count:,}", "cyan", color) + " " + label
 
-    versions = runtime["versions"]
-    version_labels = [
-        "Go " + safe_text(version.removeprefix("go")) + (f" ({count})" if len(versions) > 1 else "")
-        for version, count in versions.items()
-    ]
-    targets = (metric(runtime["analyzed_processes"], "analyzed") + " / "
-               + metric(runtime["input_processes"], "input processes"))
-    lines = ["", "    " + paint("Go Runtime", "bright_cyan", color),
-             "      " + " · ".join([targets, *version_labels])]
-    if runtime["analyzed_processes"] or any(runtime[key] for key in (
-        "goroutines", "frames", "objects", "types", "functions", "disassembled", "pseudocode",
-    )):
-        candidates = runtime["object_candidates"]
-        other_objects = runtime["objects"] - candidates
+    groups = runtime.get("runtimes")
+    if groups is None:
+        # Bundles summarized before per-runtime groups existed hold Go counts only.
+        groups = [{**runtime, "runtime": "go", "label": "Go Runtime", "threads": 0, "tasks": 0}]
+    lines = []
+    for group in groups:
+        kind, versions = group["runtime"], group["versions"]
+        prefix = {"go": "Go ", "rust": "", "native": ""}[kind]
+        version_labels = [
+            prefix + safe_text(str(version).removeprefix("go")) + (f" ({count})" if len(versions) > 1 else "")
+            for version, count in versions.items()
+        ]
+        total = group.get("identified_processes", runtime["input_processes"])
+        targets = (metric(group["analyzed_processes"], "analyzed") + " / "
+                   + metric(total if kind != "go" or "runtimes" in runtime else runtime["input_processes"],
+                            "identified processes" if "runtimes" in runtime else "input processes"))
+        lines += ["", "    " + paint(group["label"], "bright_cyan", color),
+                  "      " + " · ".join([targets, *version_labels])]
+        if not (group["analyzed_processes"] or any(group[key] for key in (
+            "goroutines", "frames", "objects", "types", "functions", "disassembled", "pseudocode",
+        ))):
+            continue
+        candidates = group["object_candidates"]
+        other_objects = group["objects"] - candidates
         objects = []
         if other_objects or not candidates:
             objects.append(metric(other_objects, "object records"))
         if candidates:
             objects.append(metric(candidates, "object candidates"))
+        if kind == "go":
+            first = metric(group["goroutines"], "goroutines") + " · " + metric(group["frames"], "stack frames")
+        else:
+            first = metric(group["threads"], "threads") + " · " + metric(group["frames"], "stack frames")
+            if kind == "rust":
+                first += " · " + metric(group["tasks"], "tokio tasks")
         lines.extend([
-            "      " + metric(runtime["goroutines"], "goroutines") + " · "
-            + metric(runtime["frames"], "stack frames"),
-            "      " + " · ".join([*objects, metric(runtime["types"], "type records")]),
-            "      " + metric(runtime["functions"], "functions identified") + " · "
-            + metric(runtime["disassembled"], "disassembled"),
-            "      " + metric(runtime["pseudocode"], "functions with pseudocode"),
+            "      " + first,
+            "      " + " · ".join([*objects, metric(group["types"], "type records")]),
+            "      " + metric(group["functions"], "functions identified") + " · "
+            + metric(group["disassembled"], "disassembled"),
+            "      " + metric(group["pseudocode"], "functions with pseudocode"),
         ])
+    if "runtimes" in runtime and runtime["input_processes"]:
+        lines += ["", "    " + metric(runtime["analyzed_processes"], "analyzed") + " / "
+                  + metric(runtime["input_processes"], "input processes")]
     lines.extend(
         f"      Not analyzed: PID {safe_text(row['host_pid'])} — {safe_text(row['reason'])}"
         for row in runtime["not_analyzed"]

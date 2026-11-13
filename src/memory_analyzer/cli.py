@@ -111,6 +111,7 @@ def parser():
                     "goroutines",
                     "frames",
                     "types",
+                    "tasks",
                 ),
             )
             command.add_argument("selected_fd", nargs="?", type=str, metavar="FD", help="FD number for the fd section")
@@ -211,6 +212,19 @@ def parser():
         "memory_reads", parents=[pagination], help="Query provenance of saved raw memory read records"
     )
     p_reads.add_argument("--input-id", help="Filter by memory input ID")
+
+    p_clust = show_sub.add_parser(
+        "cluster", parents=[common], help="Correlate multiple node analysis results across the Kubernetes cluster"
+    )
+    p_clust.add_argument("nodes", nargs="*", type=Path, help="Paths to individual node analysis directories")
+    p_clust.add_argument("--nodes", dest="named_nodes", nargs="+", type=Path, help="Paths to individual node analysis directories")
+    i = sub.add_parser(
+        "inspect", help="Identify the runtime of each PodDump Core (Go, Rust or native C/C++) without analyzing"
+    )
+    display_options(i)
+    i.add_argument("--pod-manifest", type=Path, action="append", required=True)
+    i.add_argument("--pod-core-dir", type=Path, action="append", default=[])
+    i.add_argument("--json", action="store_true")
     r = sub.add_parser("read-memory", help="Read original memory and save bytes, provenance and missing ranges")
     display_options(r)
     r.add_argument("--out", type=Path, required=True)
@@ -254,6 +268,12 @@ def main(argv=None):
                 else render(result, color=colored, summary=summary, elapsed=progress.elapsed)
             )
             status = result.status
+        elif args.command == "inspect":
+            from .presentation.inspect import render_inspection
+
+            result = sdk.inspect_runtimes(tuple(args.pod_manifest), tuple(args.pod_core_dir))
+            print(render_json(result) if args.json else render_inspection(result, colored))
+            status = result["status"]
         elif args.command == "read-memory":
             result = sdk.read_memory(
                 args.out, ReadRequest(args.input_id, args.space, args.address, args.size, args.pgd)
@@ -266,6 +286,19 @@ def main(argv=None):
                 raise SDKError("unexpected_selection", "An additional selection belongs to fd.")
             if getattr(args, "tree", False) and args.category != "processes":
                 raise SDKError("invalid_tree_category", "Use --tree with the processes query.")
+            if args.category == "cluster":
+                from .sdk.query.cluster import query_cluster
+                from .presentation.cluster import render_cluster, render_cluster_json
+
+                target_nodes = list(getattr(args, "named_nodes", None) or []) + list(getattr(args, "nodes", None) or [])
+                out = getattr(args, "out", None) or getattr(args, "parent_out", None)
+                if out is not None and out not in target_nodes:
+                    target_nodes.append(out)
+                if not target_nodes:
+                    raise SDKError("missing_argument", "Provide at least two node analysis directories.")
+                res = query_cluster(target_nodes)
+                print(render_cluster_json(res) if getattr(args, "json", False) else render_cluster(res, color=colored))
+                return 0
             out = getattr(args, "out", None) or getattr(args, "parent_out", None)
             if out is None:
                 raise SDKError("missing_argument", "--out is required.")

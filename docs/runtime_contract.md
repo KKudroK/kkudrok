@@ -1,6 +1,6 @@
 # 런타임 결과 전달 규약
 
-**런타임 분석기는 메모리를 해석하고, 공통 저장부는 받은 결과를 검증해 저장합니다.** 기본 `RuntimeAdapter`는 내장 Go 분석기를 worker에서 실행합니다. 원본 분석과 조회 대응은 [Go 런타임 통합](go_runtime_integration.md)에 있습니다.
+**런타임 분석기는 메모리를 해석하고, 공통 저장부는 받은 결과를 검증해 저장합니다.** 기본 `RuntimeAdapter`는 worker에서 대상마다 런타임을 식별하고 Go, Rust, C·C++ 분석기 중 하나를 실행합니다. 원본 분석과 조회 대응은 [Go 런타임 통합](go_runtime_integration.md)과 [Rust·C·C++ 런타임 통합](native_rust_runtime_integration.md)에 있습니다.
 
 `AnalyzerRegistry`에 등록하는 실행 대상은 `name`과 `run(context, memory, request)`를 제공합니다. `run`이 반환하는 `EngineResult`의 기존 `summary_records`·`detail_files`는 그대로 쓸 수 있습니다. 새 코드·객체·대상별 관측은 `batches`로 전달합니다. Python과 Rust 중 어느 쪽이 분석해도 같은 전달 형식을 사용합니다. 저장부가 분석 방식이나 메모리 판독기를 바꾸지는 않습니다.
 
