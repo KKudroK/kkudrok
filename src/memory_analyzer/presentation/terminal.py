@@ -73,7 +73,7 @@ def _human_bytes(num_bytes: float | None) -> str:
     return ""
 
 
-def _runtime_label(runtime: str | None, version: str | None = None) -> str:
+def _runtime_label(runtime: str | None, version: str | None = None, status: str | None = None) -> str:
     if not runtime:
         return "identifying..."
     names = {
@@ -83,8 +83,9 @@ def _runtime_label(runtime: str | None, version: str | None = None) -> str:
     }
     base = names.get(runtime, safe_text(runtime))
     if version and runtime in ("go", "rust"):
-        return f"{base} {safe_text(version)}"
-    return base
+        label = f"{base} {safe_text(version)}"
+        return f"{label} · identified only" if status == "unsupported" else label
+    return f"{base} · unsupported" if status == "unsupported" else base
 
 PALETTE = {
     "cyan": "36",
@@ -259,8 +260,6 @@ def error_message(error):
 
 
 class ProgressDisplay:
-    _KERNEL_SUBMODES = ("relations", "network", "files", "terminal", "printk", "slab", "forensics")
-
     def __init__(self, stream=None, *, color="auto", quiet=False):
         self.stream = stream if stream is not None else sys.stderr
         _enable_windows_vt(self.stream)
@@ -309,11 +308,6 @@ class ProgressDisplay:
                 "engines": set(),
                 "engine_states": {},
                 "kernel_status": "pending",
-                "kernel_submode": "",
-                "kernel_done": [],
-                "kernel_pid": None,
-                "kernel_pid_idx": None,
-                "kernel_pid_total": None,
                 "kernel_started": None,
                 "kernel_elapsed": None,
                 "runtime_status": "pending",
@@ -364,7 +358,9 @@ class ProgressDisplay:
     def _state_badge(self, status: str, tick: int) -> str:
         if status in ("done", "complete", "FINISHED"):
             return marker("+", "bright_green", self.color)
-        if status in ("partial", "AVAILABLE", "FINISHED WITH ERRORS", "unsupported"):
+        if status == "unsupported":
+            return marker("-", "muted", self.color)
+        if status in ("partial_errors", "FINISHED WITH ERRORS"):
             return marker("!", "bright_yellow", self.color)
         if status in ("failed", "FAILED", "parse_error", "read_error"):
             return marker("x", "red", self.color)
@@ -414,25 +410,12 @@ class ProgressDisplay:
                     ktime = duration(ninfo["kernel_elapsed"])
                 elif ninfo.get("kernel_started") is not None and kstat == "running":
                     ktime = duration(time.monotonic() - ninfo["kernel_started"])
-                sub_parts = []
-                done_set = set(ninfo["kernel_done"])
-                cur_sub = ninfo["kernel_submode"]
-                for sub in self._KERNEL_SUBMODES:
-                    if sub in done_set:
-                        sub_parts.append(paint(sub, "green", self.color))
-                    elif sub == cur_sub and kstat == "running":
-                        if sub in ("forensics", "peek") and ninfo.get("kernel_pid"):
-                            pid_idx = ninfo.get("kernel_pid_idx")
-                            pid_tot = ninfo.get("kernel_pid_total")
-                            extra = f"({pid_idx}/{pid_tot})" if pid_idx and pid_tot else f"pid:{ninfo['kernel_pid']}"
-                            sub_parts.append(paint(f"[{sub}:{extra}]", "bright_cyan", self.color))
-                        else:
-                            sub_parts.append(paint(f"[{sub}]", "bright_cyan", self.color))
-                detail = " ".join(sub_parts)
-                if not detail:
-                    detail = paint("queued", "muted", self.color) if kstat == "pending" else paint(kstat, "muted", self.color)
-                suffix = f"  {paint(ktime, 'muted', self.color)}" if ktime else ""
-                lines.append(f"  {kmark} {kname}  {detail}{suffix}")
+                if kstat == "pending":
+                    lines.append(f"  {kmark} {kname}  {paint('queued', 'muted', self.color)}")
+                elif ktime:
+                    lines.append(f"  {kmark} {kname}  {paint(ktime, 'muted', self.color)}")
+                else:
+                    lines.append(f"  {kmark} {kname}")
 
         # 3. [RUNTIME_ANALYSIS]
         if self._runtime_targets or any("runtime" in n["engines"] or n["runtime_status"] != "pending" for n in self._nodes.values()):
@@ -476,7 +459,7 @@ class ProgressDisplay:
                                     truncated = True
                                     break
                                 tmark = self._state_badge(t["status"], tick)
-                                rlabel = _runtime_label(t.get("runtime"), t.get("version"))
+                                rlabel = _runtime_label(t.get("runtime"), t.get("version"), t.get("status"))
                                 pid = t.get("host_pid") or "-"
                                 comm = safe_text(t.get("comm") or "-")
                                 rt_lines.append(f"        {tmark} {pid} {comm} ({rlabel})")
@@ -657,34 +640,9 @@ class ProgressDisplay:
                 detail = event.get("detail") or {}
                 if isinstance(detail, dict):
                     detail_stage = detail.get("stage", "")
-                    submode = detail.get("submode")
-                    sub_status = detail.get("status")
                     if engine == "kernel":
                         if detail_stage == "linking_results":
                             ninfo["phase"] = "Linking kernel results"
-                        elif detail_stage == "kernel_finished":
-                            if ninfo["kernel_submode"] and ninfo["kernel_submode"] not in ninfo["kernel_done"]:
-                                ninfo["kernel_done"].append(ninfo["kernel_submode"])
-                            ninfo["kernel_submode"] = ""
-                        else:
-                            active_sub = submode or (detail_stage if detail_stage != "all" else "")
-                            if active_sub:
-                                prev_sub = ninfo["kernel_submode"]
-                                if prev_sub and prev_sub != active_sub and prev_sub not in ninfo["kernel_done"]:
-                                    ninfo["kernel_done"].append(prev_sub)
-                                if sub_status in ("complete", "partial", "failed"):
-                                    if active_sub not in ninfo["kernel_done"]:
-                                        ninfo["kernel_done"].append(active_sub)
-                                    ninfo["kernel_submode"] = ""
-                                else:
-                                    ninfo["kernel_submode"] = active_sub
-                                self._log_milestone(
-                                    ("ksub", key, active_sub),
-                                    "  " + marker("*", "cyan", self.color) + f" {safe_text(ninfo['name'])}: {safe_text(active_sub)}",
-                                )
-                            ninfo["kernel_pid"] = detail.get("pid")
-                            ninfo["kernel_pid_idx"] = detail.get("pid_index")
-                            ninfo["kernel_pid_total"] = detail.get("pid_total")
                     elif detail_stage == "linking_results":
                         self._correlation_state = "running"
                         self._correlation_step = f"Linking {engine} relations..."
@@ -758,8 +716,14 @@ class ProgressDisplay:
                     if event.get("version"):
                         t["version"] = event.get("version")
                     st = event.get("status", "complete")
-                    t["status"] = "done" if st in ("complete", "available") else st
-                    rlabel = _runtime_label(t.get("runtime"), t.get("version"))
+                    errs = int(event.get("error_count") or 0)
+                    if st in ("complete", "available") or (st == "partial" and errs == 0):
+                        t["status"] = "done"
+                    elif st == "partial":
+                        t["status"] = "partial_errors"
+                    else:
+                        t["status"] = st
+                    rlabel = _runtime_label(t.get("runtime"), t.get("version"), t.get("status"))
                     pod_lbl = f"{t['pod_namespace']}/{t['pod_name']}" if t["pod_namespace"] else t["pod_name"]
                     loc = f"{safe_text(ninfo['name'])} · {safe_text(pod_lbl)}" if pod_lbl else safe_text(ninfo["name"])
                     self._log_milestone(
@@ -772,11 +736,14 @@ class ProgressDisplay:
                 ninfo = self._ensure_node(key, node_name)
                 ninfo["engines"].discard(engine)
                 st = event.get("status", "complete")
-                mapped = "done" if st == "complete" else st
+                errs = int(event.get("error_count") or 0)
+                if st == "complete" or (st == "partial" and errs == 0):
+                    mapped = "done"
+                elif st == "partial":
+                    mapped = "partial_errors"
+                else:
+                    mapped = st
                 if engine == "kernel":
-                    if ninfo["kernel_submode"] and ninfo["kernel_submode"] not in ninfo["kernel_done"]:
-                        ninfo["kernel_done"].append(ninfo["kernel_submode"])
-                    ninfo["kernel_submode"] = ""
                     ninfo["kernel_status"] = mapped
                     if ninfo.get("kernel_started") is not None:
                         ninfo["kernel_elapsed"] = time.monotonic() - ninfo["kernel_started"]
@@ -818,16 +785,17 @@ class ProgressDisplay:
                 ninfo = self._ensure_node(key, node_name)
                 ninfo["engines"].clear()
                 st = event.get("status", "complete")
+                errs = int(event.get("error_count") or 0)
                 ninfo["state"] = "failed" if st == "failed" else "done"
-                ninfo["phase"] = execution_state(st)
+                ninfo["phase"] = execution_state(st, errs)
                 if ninfo["kernel_status"] == "running":
-                    ninfo["kernel_status"] = "failed" if st == "failed" else "done"
+                    ninfo["kernel_status"] = "failed" if st == "failed" else "partial_errors" if errs > 0 else "done"
                 if ninfo["runtime_status"] == "running":
-                    ninfo["runtime_status"] = "failed" if st == "failed" else "done"
+                    ninfo["runtime_status"] = "failed" if st == "failed" else "partial_errors" if errs > 0 else "done"
                 secs = event.get("elapsed_seconds")
                 t_str = duration(secs) if secs is not None else duration(time.monotonic() - self.started)
                 tone = STATUS_COLORS.get(ninfo["phase"], "muted")
-                sign = "+" if ninfo["phase"] == "FINISHED" else "!"
+                sign = "+" if ninfo["phase"] == "FINISHED" else "x" if ninfo["phase"] == "FAILED" else "!"
                 self._log_milestone(
                     ("node_done", key),
                     "  "

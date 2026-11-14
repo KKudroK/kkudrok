@@ -187,6 +187,7 @@ def analyze_cluster(
                 "stage": "node_finished",
                 "node_name": meta["node_name"],
                 "status": res.status,
+                "error_count": sum(len(e.errors) for e in res.engines),
                 "elapsed_seconds": round(elapsed_s, 3),
                 "updated_at": now(),
             })

@@ -112,6 +112,7 @@ def _analyze_target_worker(target, folder, progress_dir=None):
         runtime=kind,
         version=version,
         status=outcome.status,
+        error_count=len(outcome.errors),
     )
     return outcome
 
@@ -180,6 +181,7 @@ class RuntimeDispatchAdapter:
             runtime=kind,
             version=version,
             status=outcome.status,
+            error_count=len(outcome.errors),
         )
         return outcome
 
