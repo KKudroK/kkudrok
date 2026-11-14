@@ -1,6 +1,7 @@
 """Compact target views. Full saved values remain available through --json."""
 
-from .terminal import paint, safe_text
+from ..sdk.net import format_capture_window
+from .terminal import banner, paint, rule, safe_text, section_title
 
 
 def observation_tone(status):
@@ -50,6 +51,9 @@ def render_browse(data, color=False):
     from .renderers import table
 
     payload = data["detail_payload"]
+    if payload.get("view") == "k8s_overview":
+        return _render_k8s_overview(data, payload, color=color)
+
     title_text = safe_text(payload["title"])
     state_tone = "bright_green" if payload["state"] == "AVAILABLE" else observation_tone(payload["state"])
     lines = [
@@ -95,14 +99,39 @@ def render_browse(data, color=False):
                          "message_type": "Request" if r["message_type"].endswith("Request") else "Response",
                          "container": r.get("container_name") or (r["container_id"][:12] if r.get("container_id") else None),
                          } for r in rows]
-            labels = {"pod_name": "POD", "comm": "PROCESS", "match_status": "IDENTITY"}
+            labels = {
+                "pod_name": "POD",
+                "comm": "PROCESS",
+                "match_status": "IDENTITY",
+                "process_label": "PROCESS",
+                "value_summary": "VALUE / SUMMARY",
+                "type_name": "TYPE",
+            }
             if pod:
                 labels.update(display_id="ID", message_type="TYPE")
             if payload["title"] == "Pods":
-                labels.update(pod_namespace="NAMESPACE", container_count="CONTAINER IDS", process_count="PROCESSES", cri_count="CRI")
-            lines.append(table(rows, [(key, labels.get(key, key.replace("_", " ").upper())) for key in fields], color=color))
+                labels.update(
+                    pod_namespace="NAMESPACE",
+                    container_count="CONTAINER IDS",
+                    process_count="PROCESSES",
+                    cri_count="CRI",
+                )
+            elif payload["title"] == "Code":
+                labels["unit_id"] = "ID"
+            elif payload["title"] == "Objects":
+                labels["object_id"] = "ID"
+            lines.append(
+                table(rows, [(key, labels.get(key, key.replace("_", " ").upper())) for key in fields], color=color)
+            )
         lines.append(paint(f"\nShowing {len(data['records']):,} of {data['total']:,}", "muted", color))
-    lines.extend(safe_text(note) for note in payload.get("notes", []))
+        if payload.get("hidden_boilerplate"):
+            lines.append(
+                paint(
+                    f"  ({payload['hidden_boilerplate']:,} stdlib/boilerplate hidden, use --all)",
+                    "muted",
+                    color,
+                )
+            )
     if "run" in payload:
         counts = payload.get("counts", {})
         metric_items = []
@@ -119,17 +148,6 @@ def render_browse(data, color=False):
                     metric_items.append(f"{name.upper()} {count_str}")
         if metric_items:
             lines.append("\n" + ("   ".join(metric_items) if not color else "  │  ".join(metric_items)))
-
-        integrity_ok = bool(payload["run"]["post_analysis_hash_verified"])
-        if color:
-            integ_status = (
-                paint("VERIFIED", "bright_green", color)
-                if integrity_ok
-                else paint("NOT VERIFIED", "bright_yellow", color)
-            )
-            lines.append("\n" + paint("Input integrity  ", "muted", color) + integ_status)
-        else:
-            lines.append("\nInput integrity  " + ("VERIFIED" if integrity_ok else "NOT VERIFIED"))
 
     capabilities = payload.get("capabilities", [])
     pending = sorted({c["engine"] for c in capabilities if c["status"] == "unconnected"})
@@ -499,17 +517,131 @@ def render_browse(data, color=False):
                     color,
                 )
             )
+    rendered_obs = bool(payload.get("observations"))
     for row in data["records"]:
-        if "detail_payload" in row:
+        if "detail_payload" in row and not (rendered_obs and len(data["records"]) == 1):
             lines += ["", *preview(row["detail_payload"])]
-            if "contents" in row:
-                lines += ["Contents", *preview(row["contents"])]
+        if "contents" in row:
+            lines += ["Contents", *preview(row["contents"])]
     if payload.get("links"):
         lines += [
             "",
             table(
                 payload["links"],
                 [(k, k.upper()) for k in ("source_id", "target_id", "relationship", "status")],
+                color=color,
+            ),
+        ]
+    return "\n".join(lines)
+
+
+def _render_k8s_overview(data: dict, payload: dict, *, color: bool = False) -> str:
+    from .renderers import table
+
+    counts = payload.get("pod_counts") or {}
+    fc = payload.get("forensic_counts") or {}
+    nodes = payload.get("nodes") or []
+    pods = payload.get("pods") or []
+    horiz = payload.get("horizontal_relations") or []
+
+    summary_meta = (
+        f"pods={counts.get('total', 0)} ("
+        + paint(f"target={counts.get('target', 0)}", "bright_cyan", color)
+        + " · "
+        + paint(f"active={counts.get('active', 0)}", "bright_green", color)
+        + " · "
+        + paint(f"dead={counts.get('dead', 0)}", "red", color)
+        + ")"
+    )
+    lines = [
+        banner(color),
+        rule(color),
+        "",
+        section_title("CLUSTER & MEMORY OVERVIEW", meta=summary_meta, color=color),
+        (
+            f"  analyzed_targets={fc.get('analyzed_targets', 0)} · "
+            f"unread_sockets={fc.get('unread_sockets', 0)} · "
+            f"unlinked/memfd={fc.get('unlinked_or_memfd', 0)} · "
+            f"slab_dead_tasks={fc.get('slab_dead_tasks', 0)}"
+        ),
+    ]
+    if nodes:
+        node_rows = [
+            {
+                "node_name": n.get("node_name") or "-",
+                "kernel_release": n.get("kernel_release") or "-",
+                "capture_policy": n.get("capture_policy") or "-",
+                "window": format_capture_window(n.get("capture_started_utc"), n.get("capture_finished_utc")),
+            }
+            for n in nodes
+        ]
+        lines += [
+            "",
+            section_title("CAPTURE_NODES", meta=f"({len(node_rows)})", color=color),
+            table(
+                node_rows,
+                [
+                    ("node_name", "NODE"),
+                    ("kernel_release", "KERNEL"),
+                    ("capture_policy", "POLICY"),
+                    ("window", "CAPTURE_WINDOW"),
+                ],
+                color=color,
+            ),
+        ]
+    lines += ["", section_title("POD_OVERVIEW", color=color)]
+    if pods:
+        pod_rows = [
+            {
+                "node_name": p.get("node_name") or "-",
+                "pod": p.get("pod") or "-",
+                "pod_uid": p.get("pod_uid") or "-",
+                "pod_ip": p.get("pod_ip") or "-",
+                "status": str(p.get("state") or "active").upper(),
+                "workloads": p.get("workloads") or "-",
+                "memory_signals": p.get("memory_signals") or "-",
+            }
+            for p in pods
+        ]
+        lines.append(
+            table(
+                pod_rows,
+                [
+                    ("node_name", "NODE"),
+                    ("pod", "POD"),
+                    ("pod_uid", "POD_UID"),
+                    ("pod_ip", "POD_IP"),
+                    ("status", "STATE"),
+                    ("workloads", "WORKLOADS"),
+                    ("memory_signals", "MEMORY_SIGNALS"),
+                ],
+                color=color,
+            )
+        )
+    else:
+        lines.append("  No Pod records found.")
+    if horiz:
+        hrows = [
+            {
+                "tier": h.get("tier") or h.get("relation_kind") or "-",
+                "src": (
+                    f"{h.get('src_node') or '-'}/{h.get('src_pod_name') or h.get('src_pod_uid') or '-'}"
+                    f" ({h.get('src_endpoint') or '-'})"
+                ),
+                "dst": (
+                    f"{h.get('dst_node') or '-'}/{h.get('dst_pod_name') or h.get('dst_pod_uid') or '-'}"
+                    f" ({h.get('dst_endpoint') or '-'})"
+                ),
+                "status": h.get("confidence") or "MEDIUM",
+            }
+            for h in horiz[:20]
+        ]
+        lines += [
+            "",
+            section_title("HORIZONTAL_RELATIONS", meta=f"({len(horiz)})", color=color),
+            table(
+                hrows,
+                [("tier", "TIER"), ("src", "SOURCE"), ("dst", "TARGET"), ("status", "CONFIDENCE")],
                 color=color,
             ),
         ]

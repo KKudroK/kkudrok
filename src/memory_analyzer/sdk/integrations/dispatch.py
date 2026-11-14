@@ -11,7 +11,6 @@ from concurrent.futures import ThreadPoolExecutor
 from ..contracts import EngineResult
 from ..engine_contracts import EvidenceRecord, ResultBatch
 from ..util import SDKError, now
-from .cpython_runtime.adapter import CPythonBackend
 from .go_runtime.adapter import GoBackend
 from .identify import identify_runtime
 from .native_runtime.adapter import NativeBackend
@@ -29,8 +28,8 @@ class RuntimeDispatchAdapter:
             for backend in (
                 GoBackend(),
                 RustBackend(),
-                CPythonBackend(),
                 NativeBackend(),
+                UnsupportedManagedBackend("python"),
                 UnsupportedManagedBackend("jvm"),
                 UnsupportedManagedBackend("nodejs"),
                 UnsupportedManagedBackend("dotnet"),

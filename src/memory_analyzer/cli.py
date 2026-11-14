@@ -87,15 +87,19 @@ def parser():
 
     show_sub = s.add_subparsers(dest="category", metavar="<view>")
 
+    hidden_views = {"resource", "capabilities"}
     for view, help_text in (
         ("process", "Inspect a process and its resources"),
-        ("resource", "Follow resource ownership and evidence"),
+        ("resource", None),
         ("code", "Browse saved code forms and their origins"),
         ("objects", "Browse runtime objects when connected"),
         ("find", "Find names and paths in saved evidence"),
-        ("capabilities", "Show saved feature availability"),
+        ("capabilities", None),
     ):
-        command = show_sub.add_parser(view, parents=[pagination], help=help_text)
+        parser_kwargs = {"parents": [pagination]}
+        if view not in hidden_views and help_text is not None:
+            parser_kwargs["help"] = help_text
+        command = show_sub.add_parser(view, **parser_kwargs)
         command.add_argument(
             "--engine", choices=("kernel", "runtime", "core"), help="Filter observations by source (default: all)"
         )
@@ -106,6 +110,13 @@ def parser():
                 "selector",
                 nargs=None if view == "process" else "?",
                 help="ID from a list; process also accepts a host PID",
+            )
+        if view in ("code", "objects", "process"):
+            command.add_argument(
+                "--all",
+                dest="show_all",
+                action="store_true",
+                help="Include runtime stdlib/boilerplate entries",
             )
         if view == "process":
             command.add_argument(
@@ -168,16 +179,22 @@ def parser():
     p_between.add_argument("pod_b", help="Second Pod UID or namespace/name")
 
     p_net = show_sub.add_parser(
-        "net", parents=[common], help="Show Kubernetes sockets, conntrack NAT, TIME_WAIT, and unread/unsent buffers"
+        "net", parents=[pagination], help="Show Kubernetes sockets, conntrack NAT, TIME_WAIT, and unread/unsent buffers"
     )
     p_net.add_argument("--uid", "--pod-uid", dest="pod_uid", help="Filter by Pod UID")
     p_net.add_argument("--unconsumed-only", action="store_true", help="Show only sockets with unread/unsent buffers or payload")
 
     p_tl = show_sub.add_parser(
-        "timeline", parents=[common], help="Show multi-clock timeline (per-node KERN_BOOT_NS separated from CAPTURE_UTC)"
+        "timeline", parents=[pagination], help="Show multi-clock timeline (per-node KERN_BOOT_NS separated from CAPTURE_UTC)"
     )
     p_tl.add_argument("--uid", "--pod-uid", dest="pod_uid", help="Filter SLAB task events by Pod UID")
     p_tl.add_argument("--node", "--node-name", dest="node_name", help="Filter by node name")
+    p_tl.add_argument(
+        "--all",
+        dest="show_all",
+        action="store_true",
+        help="Include all host and boot timeline events without burst collapsing",
+    )
 
     p_proc = show_sub.add_parser(
         "processes", parents=[pagination], help="Query process tree and inspect task descriptors"
@@ -251,16 +268,14 @@ def parser():
     p_addr.add_argument("--pid", type=int, help="Host PID associated with the virtual address")
     p_addr.add_argument("--target-id", help="Target ID associated with the virtual address")
 
-    p_ptr = show_sub.add_parser("raw_pointer", parents=[common], help="Query structured JSON evidence by JSON Pointer")
+    p_ptr = show_sub.add_parser("raw_pointer", parents=[common])
     p_ptr.add_argument("--pointer", required=True, help="JSON Pointer RFC 6901")
     p_ptr.add_argument("--detail-file", required=True, help="Relative path to registered artifact file")
 
-    show_sub.add_parser("diagnostics", parents=[pagination], help="Query analyzer execution logs and diagnostic events")
-    show_sub.add_parser("artifacts", parents=[pagination], help="Query saved evidence files and artifacts")
+    show_sub.add_parser("diagnostics", parents=[pagination])
+    show_sub.add_parser("artifacts", parents=[pagination])
 
-    p_reads = show_sub.add_parser(
-        "memory_reads", parents=[pagination], help="Query provenance of saved raw memory read records"
-    )
+    p_reads = show_sub.add_parser("memory_reads", parents=[pagination])
     p_reads.add_argument("--input-id", help="Filter by memory input ID")
 
     p_clust = show_sub.add_parser(
@@ -425,7 +440,14 @@ def main(argv=None):
                     elif args.category == "between":
                         result = query_between(reader, args.pod_a, args.pod_b, run_status)
                     elif args.category == "net":
-                        result = query_net(reader, run_status, pod_uid=getattr(args, "pod_uid", None), unconsumed_only=bool(getattr(args, "unconsumed_only", False)))
+                        result = query_net(
+                            reader,
+                            run_status,
+                            pod_uid=getattr(args, "pod_uid", None),
+                            unconsumed_only=bool(getattr(args, "unconsumed_only", False)),
+                            limit=getattr(args, "limit", None),
+                            offset=int(getattr(args, "offset", 0) or 0),
+                        )
                     elif args.category == "files":
                         result = query_files(
                             reader,
@@ -433,9 +455,19 @@ def main(argv=None):
                             pod_uid=getattr(args, "pod_uid", None),
                             unlinked_only=bool(getattr(args, "unlinked_only", False)),
                             memfd_only=bool(getattr(args, "memfd_only", False)),
+                            limit=getattr(args, "limit", None),
+                            offset=int(getattr(args, "offset", 0) or 0),
                         )
                     else:
-                        result = query_timeline(reader, run_status, pod_uid=getattr(args, "pod_uid", None), node_name=getattr(args, "node_name", None))
+                        result = query_timeline(
+                            reader,
+                            run_status,
+                            pod_uid=getattr(args, "pod_uid", None),
+                            node_name=getattr(args, "node_name", None),
+                            show_all=bool(getattr(args, "show_all", False)),
+                            limit=getattr(args, "limit", None),
+                            offset=int(getattr(args, "offset", 0) or 0),
+                        )
                 print(
                     render_json(result)
                     if getattr(args, "json", False)
@@ -471,7 +503,7 @@ def main(argv=None):
                 goid=getattr(args, "goid", None),
                 json_pointer=getattr(args, "pointer", None),
                 detail_file=getattr(args, "detail_file", None),
-                include_raw_detail=getattr(args, "detail", False) or getattr(args, "tree", False),
+                include_raw_detail=getattr(args, "detail", False),
                 include_contents=getattr(args, "contents", False),
                 include_related_resources=getattr(args, "tree", False),
                 path_contains=getattr(args, "path_contains", None),
@@ -489,6 +521,7 @@ def main(argv=None):
                 selector=getattr(args, "selector", None),
                 section=getattr(args, "section", None),
                 search_text=getattr(args, "search_text", None),
+                show_all=bool(getattr(args, "show_all", False)),
             )
             if args.category == "summary" and not (out / "analysis.db").is_file():
                 if any(

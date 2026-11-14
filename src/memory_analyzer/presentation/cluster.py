@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 from dataclasses import asdict
 
+from ..sdk.net import format_capture_window
 from ..sdk.query.cluster import ClusterAnalysisResult
-from .terminal import paint, safe_text
+from .terminal import paint, safe_text, section_title
 
 
 def render_cluster(res: ClusterAnalysisResult, color: bool = True) -> str:
@@ -22,10 +23,12 @@ def render_cluster(res: ClusterAnalysisResult, color: bool = True) -> str:
     lines.append("")
 
     # [CLUSTER_NODES]
-    lines.append(paint("[CLUSTER_NODES]", "bright_cyan", enabled=color))
-    lines.append(
-        f"{'NODE':<22} {'KERNEL':<22} {'CAPTURE_POLICY':<18} {'PODS':<6} {'PROCS':<7} {'SOCKS':<7} {'DEAD':<6} {'CORRELATIONS'}"
+    lines.append(section_title("CLUSTER_NODES", color=color))
+    hdr = (
+        f"{'NODE':<22} {'KERNEL':<22} {'CAPTURE_POLICY':<18} "
+        f"{'PODS':<6} {'PROCS':<7} {'SOCKS':<7} {'DEAD':<6} {'CORRELATIONS'}"
     )
+    lines.append(paint(hdr, "cyan", enabled=color))
     lines.append("─" * 105)
     for n in res.nodes:
         corr_tag = (
@@ -40,23 +43,22 @@ def render_cluster(res: ClusterAnalysisResult, color: bool = True) -> str:
         )
     lines.append("")
 
-    # [CAPTURE_WINDOWS] — never treat independent node dumps as an atomic cluster snapshot
-    lines.append(paint("[CAPTURE_WINDOWS]", "bright_cyan", enabled=color))
+    # [CAPTURE_WINDOWS]
+    lines.append(section_title("CAPTURE_WINDOWS", color=color))
     for n in res.nodes:
-        window = f"{safe_text(n.capture_started_utc or '-')} .. {safe_text(n.capture_finished_utc or '-')}"
+        window = format_capture_window(n.capture_started_utc, n.capture_finished_utc)
         lines.append(
-            f"  {safe_text(n.node_name):<22} boot_id={safe_text(n.boot_id or '-')}  atomic={n.atomic}  CAPTURE_UTC={window}"
+            f"  {safe_text(n.node_name):<22} boot_id={safe_text(n.boot_id or '-')}  window={safe_text(window)}"
         )
     lines.append("")
 
     # [HORIZONTAL_NETWORK_RELATIONS]
-    lines.append(paint("[HORIZONTAL_NETWORK_RELATIONS]", "bright_cyan", enabled=color))
+    lines.append(section_title("HORIZONTAL_NETWORK_RELATIONS", color=color))
     if not res.cross_node_links:
         lines.append("  (No cross-node connections observed among supplied captures)")
     else:
-        lines.append(
-            f"{'SRC_NODE/POD':<34} {'VIA_VIP':<22} {'DST_NODE/POD':<34} {'TIER':<26} {'CONF'}"
-        )
+        net_hdr = f"{'SRC_NODE/POD':<34} {'VIA_VIP':<22} {'DST_NODE/POD':<34} {'TIER':<26} {'CONF'}"
+        lines.append(paint(net_hdr, "cyan", enabled=color))
         lines.append("─" * 124)
         for link in res.cross_node_links:
             src_desc = f"{safe_text(link.src_node)}/{safe_text(link.src_pod)} ({link.src_ip}:{link.src_port})"
@@ -65,8 +67,15 @@ def render_cluster(res: ClusterAnalysisResult, color: bool = True) -> str:
                 if link.dst_service_or_ip != link.target_ip
                 else "-"
             )
-            dst_desc = f"{safe_text(link.target_node)}/{safe_text(link.target_pod)} ({link.target_ip}:{link.target_port})"
-            conf_col = paint(link.confidence, "bright_green" if link.confidence == "HIGH" else "bright_yellow", enabled=color)
+            dst_desc = (
+                f"{safe_text(link.target_node)}/{safe_text(link.target_pod)}"
+                f" ({link.target_ip}:{link.target_port})"
+            )
+            conf_col = paint(
+                link.confidence,
+                "bright_green" if link.confidence == "HIGH" else "bright_yellow",
+                enabled=color,
+            )
             lines.append(
                 f"{src_desc:<34} {via_desc:<22} {dst_desc:<34} {safe_text(link.tier):<26} {conf_col}"
             )
@@ -74,7 +83,7 @@ def render_cluster(res: ClusterAnalysisResult, color: bool = True) -> str:
     lines.append("")
 
     # [OBSERVED_FILES_AND_VFS]
-    lines.append(paint("[OBSERVED_FILES_AND_VFS]", "bright_cyan", enabled=color))
+    lines.append(section_title("OBSERVED_FILES_AND_VFS", color=color))
     for n in res.nodes:
         lines.append(paint(f"  [{safe_text(n.node_name)}]", "bright_white", enabled=color))
         if n.unlinked_files:
@@ -94,7 +103,7 @@ def render_cluster(res: ClusterAnalysisResult, color: bool = True) -> str:
     lines.append("")
 
     # [OBSERVED_FLOWS]
-    lines.append(paint("[OBSERVED_FLOWS]", "bright_cyan", enabled=color))
+    lines.append(section_title("OBSERVED_FLOWS", color=color))
     if not res.observed_flows:
         lines.append("  (No cross-node flow chains formed)")
     else:

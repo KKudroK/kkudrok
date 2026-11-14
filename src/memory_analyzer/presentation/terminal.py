@@ -26,6 +26,7 @@ PALETTE = {
     "bright_magenta": "95",
     "bright_white": "97",
     "dim": "2",
+    "section_header": "1;97",
     "terminal_buffer": "37;48;5;235",
 }
 STATUS_COLORS = {
@@ -123,6 +124,11 @@ def marker(text, tone, color=False):
     return paint(f"[{text}]", tone, color)
 
 
+def section_title(title: str, meta: str = "", color: bool = False) -> str:
+    head = paint(f"[{title}]", "section_header", color)
+    return f"{head}  {meta}" if meta else head
+
+
 MESSAGES = {
     "runtime_pending_integration": "Runtime analyzer is not connected. Register an analyzer module to enable this stage.",
     "runtime_unconnected": "Runtime analyzer is not connected; no runtime or goroutine analysis was performed.",
@@ -194,64 +200,43 @@ class ProgressDisplay:
         self._thread = None
         self._active = None
         self._stage_started = self.started
-        self._running_engines = {}
-        self._node_started = {}
+        self._nodes = {}
+        self._global_phase = "Starting"
+        self._last_non_tty_log = self.started
+        self._started_logged = False
+        self._finished_logged = False
 
-    def _refresh_active(self, current=None):
-        now_t = current if current is not None else time.monotonic()
-        if not self._running_engines:
-            self._active = None
-            return
-        parts = []
-        for label, started in self._running_engines.items():
-            parts.append(f"{label} {duration(max(0.0, now_t - started))}")
-        self._active = " · ".join(parts)
-
-    def node_event(self, node_name, status=None, elapsed_seconds=None):
-        current = time.monotonic()
-        with self._lock:
-            if self.live and self._active:
-                self.stream.write("\r\x1b[2K")
-            if status is None:
-                self._node_started[node_name] = current
-                self._print(marker("*", "bright_cyan", self.color) + f" [Node {safe_text(node_name)}] Kernel & Pod analysis queued")
-            else:
-                started = self._node_started.pop(node_name, current)
-                secs = elapsed_seconds if elapsed_seconds is not None else (current - started)
-                tone = STATUS_COLORS.get(status, "muted")
-                sign = "+" if status == "FINISHED" else "!"
-                self._print(
-                    marker(sign, tone, self.color)
-                    + f" [Node {safe_text(node_name)}] "
-                    + paint(status, tone, self.color)
-                    + paint("  " + duration(secs), "muted", self.color)
+    def _status_summary(self):
+        if not self._nodes:
+            return self._global_phase or "Analyzing"
+        is_multi = len(self._nodes) > 1 or any(k != "local" for k in self._nodes)
+        if not is_multi:
+            info = next(iter(self._nodes.values()))
+            engines = sorted(info["engines"])
+            if engines:
+                return " + ".join(e.capitalize() for e in engines) + (
+                    f" ({info['detail']})" if info.get("detail") else ""
                 )
-            if self.live and self._active:
-                self.stream.write(self._frame(0))
-                self.stream.flush()
+            return info.get("phase") or self._global_phase
+        total = len(self._nodes)
+        done = sum(1 for v in self._nodes.values() if v["state"] != "running")
+        active_parts = []
+        for nname, info in self._nodes.items():
+            if info["state"] == "running":
+                engs = "·".join(sorted(info["engines"])) or info.get("phase") or "working"
+                active_parts.append(f"{nname}: {engs}")
+        active_str = " | ".join(active_parts[:3])
+        if len(active_parts) > 3:
+            active_str += f" (+{len(active_parts) - 3})"
+        if active_str:
+            return f"{active_str}  ({done}/{total} done)"
+        return f"{done}/{total} nodes done"
 
-    def engine_event(self, engine, status=None, *, node_name=None):
-        current = time.monotonic()
-        label = (f"[{node_name}] {engine.capitalize()}" if node_name else engine.capitalize())
-        with self._lock:
-            if self.live and self._active:
-                self.stream.write("\r\x1b[2K")
-            if status is None:
-                self._running_engines[label] = current
-                self._print(marker("*", "cyan", self.color) + " " + safe_text(label) + " analysis")
-            else:
-                started = self._running_engines.pop(label, current)
-                tone = STATUS_COLORS.get(status, "muted")
-                sign = "+" if status == "FINISHED" else "x" if status == "FAILED" else "!"
-                self._print("    " + marker(sign, tone, self.color) + " " + safe_text(label)
-                            + " analysis  " + paint(status, tone, self.color)
-                            + paint("  " + duration(current - started), "muted", self.color))
-            self._refresh_active(current)
-            self._stage_started = min(self._running_engines.values(), default=current)
-            if self.live and self._active:
-                self.stream.write(self._frame(0))
-                self.stream.flush()
-        if self.live and self._active and self._thread is None:
+    def _refresh_active(self):
+        self._active = self._status_summary()
+
+    def _ensure_thread(self):
+        if not self.quiet and self._thread is None:
             self._thread = threading.Thread(target=self._animate, name="cli_progress", daemon=True)
             self._thread.start()
 
@@ -261,24 +246,31 @@ class ProgressDisplay:
 
     def start(self, engines, *, header=True):
         self.engines = tuple(engines)
-        if header and not self.quiet:
-            self._print(banner(self.color))
-            self._print(rule(self.color))
+        with self._lock:
+            if header and not self.quiet:
+                self._print(banner(self.color))
+                self._print(rule(self.color))
+            self._refresh_active()
+            if not self.quiet:
+                if self.live:
+                    self.stream.write(self._frame(0))
+                    self.stream.flush()
+                elif not self._started_logged:
+                    self._started_logged = True
+                    self._last_non_tty_log = time.monotonic()
+                    self._print(marker("*", "cyan", self.color) + " Analyzing memory captures...")
+        self._ensure_thread()
 
     def _print(self, text):
         if not self.quiet:
             print(text, file=self.stream, flush=True)
 
-    def _label(self, number, name):
-        return f"Step {number}/{len(self.engines) + 2}: {name}"
-
     def _frame(self, tick):
-        # Clip the one live line to avoid wrapping and erasing the wrong row.
-        label = self._active or ""
-        elapsed = duration(time.monotonic() - self._stage_started)
+        label = self._active or "Analyzing"
+        elapsed = duration(time.monotonic() - self.started)
         columns = shutil.get_terminal_size().columns
         room = max(1, columns - len(elapsed) - 10)
-        label = label[:room] if len(label) <= room else label[: max(0, room - 1)] + "…"
+        label = label if len(label) <= room else label[: max(0, room - 1)] + "…"
         return (
             "\r\x1b[2K"
             + marker("|/-\\"[tick % 4], "cyan", self.color)
@@ -290,55 +282,30 @@ class ProgressDisplay:
 
     def _animate(self):
         tick = 0
-        while not self._stop.wait(0.12):
+        interval = 0.12 if self.live else 1.0
+        while not self._stop.wait(interval):
             with self._lock:
-                if self._running_engines:
-                    self._refresh_active()
-                if self._active:
+                if self._finished_logged:
+                    continue
+                self._refresh_active()
+                if self.live and self._active:
                     self.stream.write(self._frame(tick))
                     self.stream.flush()
+                elif not self.live and not self.quiet:
+                    now_t = time.monotonic()
+                    if now_t - self._last_non_tty_log >= 5.0 and self._active:
+                        self._last_non_tty_log = now_t
+                        self._print(
+                            marker("*", "cyan", self.color)
+                            + f" {safe_text(self._active)}  "
+                            + paint(duration(now_t - self.started), "muted", self.color)
+                        )
             tick += 1
-
-    def begin(self, number, name):
-        self._stage_started = time.monotonic()
-        with self._lock:
-            self._active = self._label(number, name)
-            self._print("")
-            if self.live:
-                self.stream.write(self._frame(0))
-                self.stream.flush()
-            else:
-                self._print(marker("*", "cyan", self.color) + " " + paint(self._active, "bold", self.color))
-        if self.live and self._thread is None:
-            self._thread = threading.Thread(target=self._animate, name="cli_progress", daemon=True)
-            self._thread.start()
-
-    def finish(self, status="FINISHED"):
-        tone = STATUS_COLORS.get(status, "muted")
-        sign = "+" if status == "FINISHED" else "x" if status == "FAILED" else "!"
-        with self._lock:
-            elapsed = duration(time.monotonic() - self._stage_started)
-            if self.live and self._active:
-                self.stream.write("\r\x1b[2K")
-                self._print(marker(sign, tone, self.color) + " " + paint(self._active, "bold", self.color))
-            self._active = None
-            self._print(
-                "    "
-                + marker(sign, tone, self.color)
-                + " "
-                + paint(status, tone, self.color)
-                + paint("  " + elapsed, "muted", self.color)
-            )
-
-    def detail(self, label, value):
-        self._print(
-            "    " + marker("+", "green", self.color) + " " + label + ": " + paint(safe_text(value), "cyan", self.color)
-        )
 
     def close(self):
         self._stop.set()
         if self._thread is not None:
-            self._thread.join()
+            self._thread.join(timeout=1.0)
         with self._lock:
             if self.live and self._active:
                 self.stream.write("\r\x1b[2K")
@@ -346,38 +313,65 @@ class ProgressDisplay:
             self._active = None
 
     def __call__(self, event):
-        stage, engine = event["stage"], event.get("engine", "")
+        stage = event.get("stage", "")
+        engine = event.get("engine", "")
         node_name = event.get("node_name")
-        prefix = f"[{node_name}] " if node_name else ""
-        if stage == "node_started":
-            self.node_event(node_name or "node")
-        elif stage == "node_finished":
-            self.node_event(
-                node_name or "node",
-                execution_state(event.get("status", "complete")),
-                event.get("elapsed_seconds"),
-            )
-        elif stage == "validating_inputs" and not node_name:
-            self.begin(1, "Validating inputs")
-        elif stage == "inputs_validated":
-            if not node_name:
-                self.finish()
-            pids = ", ".join(str(p) for p in event.get("pids", [])[:8])
-            if len(event.get("pids", [])) > 8:
-                pids += ", …"
-            self.detail(prefix + "PodDump", f"{event['target_count']} Core dumps" + (f" · PID {pids}" if pids else ""))
-            if "kernel_bytes" in event:
-                self.detail(prefix + "KernelDump", f"LiME · {event['kernel_bytes'] / 1024**3:.2f} GiB")
-            banner_text = str(event.get("kernel_banner") or "").split()
-            if len(banner_text) >= 3 and banner_text[:2] == ["Linux", "version"]:
-                self.detail(prefix + "Kernel", banner_text[2])
-        elif stage == "engine_started":
-            self.engine_event(engine, node_name=node_name)
-        elif stage == "engine_finished":
-            self.engine_event(engine, execution_state(event["status"], event.get("error_count", 0)), node_name=node_name)
-        elif stage == "verifying_inputs" and not node_name:
-            self.begin(len(self.engines) + 2, "Saving & verifying results")
-        elif stage == "finished" and not node_name:
-            self.finish("FINISHED" if event.get("post_analysis_hash_verified") else "NOT VERIFIED")
-        elif stage == "failed" and not node_name:
-            self.finish("FAILED")
+        key = node_name or "local"
+        with self._lock:
+            info = self._nodes.setdefault(key, {"state": "running", "engines": set(), "phase": "Validating", "detail": ""})
+            if stage == "node_started":
+                info["state"] = "running"
+                info["phase"] = "Starting"
+            elif stage == "node_finished":
+                info["engines"].clear()
+                st = event.get("status", "complete")
+                info["state"] = "failed" if st == "failed" else "done"
+                info["phase"] = execution_state(st)
+                if not self.live and not self.quiet and node_name:
+                    secs = event.get("elapsed_seconds")
+                    t_str = duration(secs) if secs is not None else duration(time.monotonic() - self.started)
+                    tone = STATUS_COLORS.get(info["phase"], "muted")
+                    sign = "+" if info["phase"] == "FINISHED" else "!"
+                    self._last_non_tty_log = time.monotonic()
+                    self._print(
+                        marker(sign, tone, self.color)
+                        + f" Node {safe_text(node_name)}: "
+                        + paint(info["phase"], tone, self.color)
+                        + paint("  " + t_str, "muted", self.color)
+                    )
+            elif stage == "validating_inputs":
+                info["phase"] = "Validating inputs"
+                if not node_name:
+                    self._global_phase = "Validating inputs"
+            elif stage == "inputs_validated":
+                info["phase"] = f"{event.get('target_count', 0)} PodDumps"
+            elif stage == "engine_started" and engine:
+                info["engines"].add(engine)
+                info["phase"] = engine.capitalize()
+            elif stage == "engine_progress":
+                detail_stage = (event.get("detail") or {}).get("stage", "")
+                if detail_stage == "linking_results":
+                    info["detail"] = "linking"
+            elif stage == "engine_finished" and engine:
+                info["engines"].discard(engine)
+                info["detail"] = ""
+            elif stage == "verifying_inputs" and not node_name:
+                self._global_phase = "Saving results"
+                info["phase"] = "Saving results"
+            elif stage in ("finished", "failed") and not node_name:
+                self._global_phase = "Finished" if stage == "finished" else "Failed"
+                self._finished_logged = True
+                if not self.live and not self.quiet:
+                    tone = "bright_green" if stage == "finished" else "red"
+                    label = "FINISHED" if stage == "finished" else "FAILED"
+                    self._print(
+                        marker("+" if stage == "finished" else "x", tone, self.color)
+                        + " Analysis "
+                        + paint(label, tone, self.color)
+                        + paint("  " + duration(time.monotonic() - self.started), "muted", self.color)
+                    )
+            self._refresh_active()
+            if self.live and self._active and not self._finished_logged:
+                self.stream.write(self._frame(0))
+                self.stream.flush()
+        self._ensure_thread()

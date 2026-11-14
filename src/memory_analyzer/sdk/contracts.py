@@ -22,7 +22,7 @@ class AnalysisRequest:
     output_dir: Path
     engines: tuple[str, ...] = ("runtime", "kernel")
     kernel_submodes: tuple[str, ...] = ("relations", "network", "files", "terminal", "printk", "forensics")
-    verify_hashes: bool = True
+    verify_hashes: bool = False
     clock_ticks: int = 100
     timeout_seconds: float | None = None
     allow_empty_pods: bool = False
@@ -177,6 +177,7 @@ class QueryFilter:
     selector: str | None = None
     section: str | None = None
     search_text: str | None = None
+    show_all: bool = False
 
 
 @dataclass(frozen=True)

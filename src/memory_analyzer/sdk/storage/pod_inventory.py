@@ -8,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from ..net import is_non_routable_ip, normalize_ip
+from ..net import is_non_routable_ip, normalize_ip, parse_pod_log_or_kubelet_path
 from ..util import load_json
 
 _OOM_KILLED_RE = re.compile(r"Killed process (\d+) \(([^)]+)\)")
@@ -18,11 +18,13 @@ def _safe_table_exists(conn, name: str) -> bool:
     return bool(conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)).fetchone())
 
 
-def _extract_pod_name_from_uts(nodename: str | None) -> str | None:
+def _extract_pod_name_from_uts(nodename: str | None, host_node_name: str | None = None) -> str | None:
     if not nodename:
         return None
     s = nodename.strip()
-    if not s or " " in s:
+    if not s or " " in s or s in ("(none)", "localhost", "localhost.localdomain"):
+        return None
+    if host_node_name and s.lower() == host_node_name.strip().lower():
         return None
     return s
 
@@ -108,11 +110,71 @@ def populate_node_derived_tables(writer, context, core_details=None, *, sub_outp
     # 3. Build Pod Inventory (target / active / dead).
     slab_json_path = writer.output_dir / "details/kernel/slab.json"
     slab_report = load_json(slab_json_path) if slab_json_path.is_file() else {}
+    slab_residuals = [
+        r for r in (slab_report.get("slab_pod_residuals") or []) if isinstance(r, dict) and r.get("pod_uid")
+    ]
     live_sandboxes = {
         sb["pod_uid"]: sb
         for sb in (slab_report.get("pod_sandboxes") or [])
         if isinstance(sb, dict) and sb.get("pod_uid")
     }
+
+    # Mine authoritative Pod namespace/name & container names from /var/log/pods & kubelet paths
+    # (kernel dcache, open FDs, and dentry/kernfs SLAB residuals) and backfill processes.
+    uid_meta: dict[str, tuple[str | None, str | None]] = {}
+    uid_containers: dict[str, set[str]] = defaultdict(set)
+    pkey_to_container: dict[str, str] = {}
+
+    def _record_pod_meta(uid: str | None, ns: str | None, pname: str | None, cname: str | None = None) -> None:
+        if not uid:
+            return
+        u = uid.lower()
+        old_ns, old_name = uid_meta.get(u, (None, None))
+        uid_meta[u] = (old_ns or ns, old_name or pname)
+        if cname:
+            uid_containers[u].add(cname)
+
+    for res in slab_residuals:
+        _record_pod_meta(res.get("pod_uid"), res.get("pod_namespace"), res.get("pod_name"))
+        for cn in res.get("container_names") or ():
+            uid_containers[res["pod_uid"].lower()].add(cn)
+        for p in res.get("paths") or ():
+            _record_pod_meta(*parse_pod_log_or_kubelet_path(p))
+
+    for drow in conn.execute(
+        "SELECT path FROM kernel_files_dcache WHERE path LIKE '%/var/log/pods/%' OR path LIKE '%/var/lib/kubelet/pods/%'"
+    ):
+        _record_pod_meta(*parse_pod_log_or_kubelet_path(drow["path"]))
+
+    for fdrow in conn.execute(
+        "SELECT process_key, path FROM kernel_fds WHERE path LIKE '%/var/log/pods/%' OR path LIKE '%/var/lib/kubelet/pods/%'"
+    ):
+        uid_fd, ns_fd, name_fd, cname_fd = parse_pod_log_or_kubelet_path(fdrow["path"])
+        _record_pod_meta(uid_fd, ns_fd, name_fd, cname_fd)
+        if cname_fd and fdrow["process_key"] not in pkey_to_container:
+            pkey_to_container[fdrow["process_key"]] = cname_fd
+
+    for prow in conn.execute("SELECT process_key, comm, pod_uid, pod_name, pod_namespace, container_name FROM processes"):
+        uid = (prow["pod_uid"] or "").lower()
+        if not uid:
+            continue
+        ns_hint, name_hint = uid_meta.get(uid, (None, None))
+        cur_name = prow["pod_name"]
+        if cur_name and cur_name.strip().lower() == (context.node_name or "").strip().lower():
+            cur_name = None
+        new_ns = prow["pod_namespace"] or ns_hint
+        new_name = cur_name or name_hint
+        new_cname = prow["container_name"]
+        if not new_cname and prow["comm"] != "pause":
+            new_cname = pkey_to_container.get(prow["process_key"])
+            if not new_cname and len(uid_containers.get(uid, ())) == 1:
+                new_cname = next(iter(uid_containers[uid]))
+        if new_ns != prow["pod_namespace"] or new_name != prow["pod_name"] or new_cname != prow["container_name"]:
+            conn.execute(
+                "UPDATE processes SET pod_namespace=?, pod_name=?, container_name=? WHERE process_key=?",
+                (new_ns, new_name, new_cname, prow["process_key"]),
+            )
+
     proc_rows = [dict(r) for r in conn.execute("SELECT * FROM processes")]
     dead_rows = [dict(r) for r in conn.execute("SELECT * FROM slab_dead_tasks")]
     ns_rows = [dict(r) for r in conn.execute("SELECT * FROM slab_namespaces")]
@@ -197,8 +259,11 @@ def populate_node_derived_tables(writer, context, core_details=None, *, sub_outp
 
     for uid, sb in live_sandboxes.items():
         rec = ensure_pod(uid)
-        if sb.get("pod_name") and not rec["pod_name"]:
-            rec["pod_name"] = sb["pod_name"]
+        sb_pname = _extract_pod_name_from_uts(sb.get("pod_name"), context.node_name)
+        if sb_pname and not rec["pod_name"]:
+            rec["pod_name"] = sb_pname
+        if sb.get("pod_namespace") and not rec["pod_namespace"]:
+            rec["pod_namespace"] = sb["pod_namespace"]
         if sb.get("pause_pid"):
             rec["pause_pid"] = sb["pause_pid"]
             rec["sandbox_status"] = "PAUSE_ATTRIBUTED" if not rec["sandbox_status"] else rec["sandbox_status"]
@@ -215,8 +280,9 @@ def populate_node_derived_tables(writer, context, core_details=None, *, sub_outp
             continue
         rec = ensure_pod(uid)
         rec["dead_slab_count"] += 1
-        if d.get("pod_name") and not rec["pod_name"]:
-            rec["pod_name"] = d["pod_name"]
+        d_pname = _extract_pod_name_from_uts(d.get("pod_name"), context.node_name)
+        if d_pname and not rec["pod_name"]:
+            rec["pod_name"] = d_pname
         if d.get("host_pid") in oom_by_pid and not rec["death_cause"]:
             rec["death_cause"] = oom_by_pid[d["host_pid"]]
         elif d.get("exit_code") and not rec["death_cause"]:
@@ -226,11 +292,41 @@ def populate_node_derived_tables(writer, context, core_details=None, *, sub_outp
         if "SLAB task_struct + cgroup" not in rec["basis"]:
             rec["basis"].append("SLAB task_struct + cgroup")
 
-    # Map UTS nodenames from SLAB nsproxy to Pods by netns or unattributed ORPHAN_NETNS.
+    for res in slab_residuals:
+        uid = res["pod_uid"].lower()
+        rec = ensure_pod(uid)
+        if res.get("pod_namespace") and not rec["pod_namespace"]:
+            rec["pod_namespace"] = res["pod_namespace"]
+        if res.get("pod_name") and not rec["pod_name"]:
+            rec["pod_name"] = res["pod_name"]
+        for src in res.get("sources") or ():
+            label = {
+                "slab_dentry_pod_logs": "SLAB dentry (/var/log/pods)",
+                "slab_kernfs_cgroup": "SLAB kernfs_node (cgroup)",
+                "slab_dentry_cgroup": "SLAB dentry (cgroup slice)",
+                "slab_dentry_kubelet": "SLAB dentry (kubelet pod dir)",
+                "slab_dentry_vfs": "SLAB dentry (vfs)",
+            }.get(src, src)
+            if label not in rec["basis"]:
+                rec["basis"].append(label)
+
+    # Apply /var/log/pods metadata across all Pod records, clearing any leaked node hostname.
+    for uid, rec in pods.items():
+        if rec["pod_name"] and rec["pod_name"].strip().lower() == (context.node_name or "").strip().lower():
+            rec["pod_name"] = None
+        ns_hint, name_hint = uid_meta.get(uid.lower(), (None, None))
+        if ns_hint and not rec["pod_namespace"]:
+            rec["pod_namespace"] = ns_hint
+        if name_hint and not rec["pod_name"]:
+            rec["pod_name"] = name_hint
+            if "Kernel dcache (/var/log/pods)" not in rec["basis"] and "SLAB dentry (/var/log/pods)" not in rec["basis"]:
+                rec["basis"].append("Kernel dcache (/var/log/pods)")
+
+    # Map UTS nodenames from SLAB nsproxy to Pods by netns or unattributed ORPHAN_NETNS (excluding host node name).
     known_netns = {rec["netns_inum"]: uid for uid, rec in pods.items() if rec.get("netns_inum")}
     for ns in ns_rows:
         netns = ns.get("netns_inum")
-        nodename = _extract_pod_name_from_uts(ns.get("nodename"))
+        nodename = _extract_pod_name_from_uts(ns.get("nodename"), context.node_name)
         if netns in known_netns:
             rec = pods[known_netns[netns]]
             if nodename and not rec["pod_name"]:
@@ -260,9 +356,19 @@ def populate_node_derived_tables(writer, context, core_details=None, *, sub_outp
             rec["confidence"] = "HIGH" if rec["pause_pid"] or "Kernel init_task + cgroup" in rec["basis"] else "MEDIUM"
         else:
             rec["state"] = "dead"
-            rec["confidence"] = "MEDIUM" if rec["dead_slab_count"] > 0 else "LOW"
-            if rec["sandbox_status"] is None:
-                rec["sandbox_status"] = "TERMINATED"
+            has_log_and_cg = any("/var/log/pods" in b for b in rec["basis"]) and any("cgroup" in b for b in rec["basis"])
+            if rec["dead_slab_count"] > 0:
+                rec["confidence"] = "HIGH" if rec["pod_name"] else "MEDIUM"
+                if rec["sandbox_status"] is None:
+                    rec["sandbox_status"] = "TERMINATED"
+            elif has_log_and_cg:
+                rec["confidence"] = "HIGH"
+                if rec["sandbox_status"] is None:
+                    rec["sandbox_status"] = "SLAB_RESIDUAL"
+            else:
+                rec["confidence"] = "MEDIUM" if (rec["basis"] or rec["pod_name"]) else "LOW"
+                if rec["sandbox_status"] is None:
+                    rec["sandbox_status"] = "SLAB_RESIDUAL"
 
         conn.execute(
             "INSERT INTO pod_inventory(node_name, pod_uid, pod_name, pod_namespace, pod_ip, state, "

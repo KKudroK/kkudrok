@@ -1,8 +1,12 @@
 """Target-oriented saved evidence views, shared by schema 1 and schema 2."""
 
+import json
+
 from ..contracts import QueryFilter, QueryResult
+from ..net import is_pseudo_fs_path
 from ..storage.catalog import SECTIONS
 from ..util import SDKError, pointer, pointer_part
+from .runtime_views import build_view_text_map, is_boilerplate_symbol, summarize_runtime_object
 
 STATES = {
     "available": "AVAILABLE",
@@ -111,7 +115,165 @@ class Browser:
         )
         return self.result(feature.title(), state=state, payload={"engine": engine})
 
+    def _table_set(self):
+        return {r[0] for r in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+
+    def _proc_map(self):
+        by_id = {}
+        for p in self.rows("SELECT * FROM processes"):
+            by_id[p["process_key"]] = p
+            if p.get("target_id"):
+                by_id[p["target_id"]] = p
+        return by_id
+
     def overview(self):
+        tables = self._table_set()
+        if self.r.version >= 4 and "pod_inventory" in tables:
+            nodes = self.rows("SELECT * FROM capture_nodes ORDER BY node_name") if "capture_nodes" in tables else []
+            inv_rows = self.rows(
+                "SELECT * FROM pod_inventory ORDER BY node_name, state, pod_name, pod_uid"
+            )
+            proc_rows = self.rows(
+                "SELECT process_key, node_name, pod_uid, host_pid, comm, target_id, core_input_id, "
+                "runtime_kind, runtime_family, runtime_version FROM processes ORDER BY node_name, host_pid"
+            )
+            horiz_rows = (
+                self.rows("SELECT * FROM horizontal_relations ORDER BY relation_id")
+                if "horizontal_relations" in tables
+                else []
+            )
+
+            # Build unread socket and unlinked/memfd indicators.
+            sock_state_by_addr = {}
+            if "kernel_socket_states" in tables:
+                for st in self.rows("SELECT sock_address, rcv_nxt, copied_seq, receive_unread_bytes, payload_preview_utf8 FROM kernel_socket_states"):
+                    if st.get("sock_address"):
+                        sock_state_by_addr[st["sock_address"]] = st
+
+            unread_sock_pids = set()
+            unread_sockets_total = 0
+            seen_unread_addr = set()
+            for sk in self.rows("SELECT sock_address, owner_pids_json FROM kernel_sockets"):
+                saddr = sk.get("sock_address") or ""
+                st = sock_state_by_addr.get(saddr, {})
+                rcv_nxt, copied_seq = st.get("rcv_nxt"), st.get("copied_seq")
+                unread = (
+                    (rcv_nxt - copied_seq)
+                    if (rcv_nxt is not None and copied_seq is not None and rcv_nxt >= copied_seq)
+                    else (st.get("receive_unread_bytes") or 0)
+                )
+                if unread > 0 or st.get("payload_preview_utf8"):
+                    if saddr not in seen_unread_addr:
+                        seen_unread_addr.add(saddr)
+                        unread_sockets_total += 1
+                    try:
+                        for pid in json.loads(sk.get("owner_pids_json") or "[]"):
+                            if isinstance(pid, int):
+                                unread_sock_pids.add(pid)
+                    except (ValueError, TypeError):
+                        pass
+
+            unlinked_memfd_pkeys = set()
+            unlinked_memfd_count = 0
+            for fd_r in self.rows("SELECT process_key, path, unlinked FROM kernel_fds WHERE path IS NOT NULL"):
+                fp = fd_r["path"] or ""
+                is_unlinked = bool(fd_r.get("unlinked")) or "(deleted)" in fp
+                is_memfd = fp.startswith(("memfd:", "/memfd:"))
+                if (is_unlinked or is_memfd) and (is_unlinked or not is_pseudo_fs_path(fp)):
+                    unlinked_memfd_count += 1
+                    unlinked_memfd_pkeys.add(fd_r["process_key"])
+
+            vfs_forensic_nodes = {}
+            if "vfs_residual_files" in tables:
+                for vf in self.rows("SELECT node_name, path, unlinked, nlink FROM vfs_residual_files"):
+                    vp = vf.get("path") or ""
+                    is_u = bool(vf.get("unlinked")) or vf.get("nlink") == 0
+                    if is_u or vp.startswith(("memfd:", "/memfd:", "/dev/shm/")):
+                        unlinked_memfd_count += 1
+                        vfs_forensic_nodes[vf.get("node_name")] = vfs_forensic_nodes.get(vf.get("node_name"), 0) + 1
+
+            procs_by_pod = {}
+            for p in proc_rows:
+                uid = p.get("pod_uid")
+                if uid:
+                    procs_by_pod.setdefault((p.get("node_name"), uid), []).append(p)
+
+            pods_out = []
+            for inv in inv_rows:
+                uid = inv["pod_uid"]
+                p_list = procs_by_pod.get((inv["node_name"], uid), [])
+                work = [p for p in p_list if p.get("comm") != "pause"] or p_list
+                workloads = []
+                pod_unread = False
+                pod_unlinked = False
+                for p in work:
+                    rk = p.get("runtime_kind") or p.get("runtime_family") or ""
+                    rv = p.get("runtime_version") or ""
+                    rt_tag = f" ({rk} {rv})".replace(" )", ")") if rk else ""
+                    workloads.append(f"{p.get('comm') or '-'}{rt_tag}")
+                    if p.get("host_pid") in unread_sock_pids:
+                        pod_unread = True
+                    if p.get("process_key") in unlinked_memfd_pkeys:
+                        pod_unlinked = True
+                if not workloads and inv.get("dead_slab_count"):
+                    workloads.append(f"{inv['dead_slab_count']} SLAB dead task(s)")
+
+                signals = []
+                if inv.get("target_dump_count"):
+                    signals.append(f"PodDump({inv['target_dump_count']})")
+                if inv["state"] == "dead":
+                    signals.append(inv.get("sandbox_status") or "SLAB_RESIDUAL")
+                if pod_unread:
+                    signals.append("unread_sock")
+                if pod_unlinked or (inv["state"] == "dead" and vfs_forensic_nodes.get(inv["node_name"])):
+                    signals.append("unlinked/memfd")
+
+                ns = inv.get("pod_namespace") or ""
+                pname = inv.get("pod_name") or "-"
+                pod_label = f"{ns}/{pname}" if ns else pname
+                pods_out.append({
+                    **inv,
+                    "pod": pod_label,
+                    "workloads": ", ".join(workloads[:4]) if workloads else "-",
+                    "memory_signals": ", ".join(signals) if signals else "-",
+                })
+
+            pod_counts = {
+                "total": len(inv_rows),
+                "target": sum(1 for r in inv_rows if r["state"] == "target"),
+                "active": sum(1 for r in inv_rows if r["state"] == "active"),
+                "dead": sum(1 for r in inv_rows if r["state"] == "dead"),
+            }
+            slab_dead_total = (
+                self.db.execute("SELECT count(*) FROM slab_dead_tasks").fetchone()[0]
+                if "slab_dead_tasks" in tables
+                else 0
+            )
+            analyzed_targets = sum(1 for p in proc_rows if p.get("core_input_id") or p.get("target_id"))
+            return QueryResult(
+                "overview",
+                self.status,
+                tuple(pods_out[self.f.offset : self.f.offset + self.f.limit]),
+                len(pods_out),
+                self.f.offset,
+                self.f.limit,
+                {
+                    "view": "k8s_overview",
+                    "title": "Kubernetes & Memory Forensics Overview",
+                    "state": "AVAILABLE",
+                    "nodes": nodes,
+                    "pod_counts": pod_counts,
+                    "pods": pods_out[self.f.offset : self.f.offset + self.f.limit],
+                    "horizontal_relations": horiz_rows,
+                    "forensic_counts": {
+                        "unread_sockets": unread_sockets_total,
+                        "unlinked_or_memfd": unlinked_memfd_count,
+                        "slab_dead_tasks": slab_dead_total,
+                        "analyzed_targets": analyzed_targets,
+                    },
+                },
+            )
+
         summary = self.r.summary().detail_payload
         rows = self.rows(
             "SELECT host_pid,comm,target_id,pod_name,pod_uid,match_status FROM processes ORDER BY host_pid,process_key"
@@ -140,7 +302,10 @@ class Browser:
                 rows = self.rows("SELECT * FROM processes WHERE target_id=? OR process_key=?", (value, value))
         else:
             rows = self.rows("SELECT * FROM processes WHERE host_pid=?", (self.f.host_pid,))
-        if len(rows) != 1:
+        if len(rows) > 1:
+            candidates = ", ".join(f"{r.get('node_name') or '-'}:{r['process_key']}" for r in rows[:6])
+            raise SDKError("ambiguous_process", f"Multiple processes match. Specify key/target_id: {candidates}")
+        if not rows:
             raise SDKError("ambiguous_process", "Select one process using its PID, target ID or process key")
         if self.f.host_pid is not None and rows[0]["host_pid"] != self.f.host_pid:
             raise SDKError("conflicting_process_filter", "PID and selected process differ")
@@ -513,11 +678,41 @@ class Browser:
         return rows[self.f.offset : self.f.offset + self.f.limit] if paged else rows
 
     def code_list(self, process=None):
-        rows = self.units(process, paged=True)
-        if not self.unit_total and self.f.engine == "runtime":
+        all_units = self.units(process, paged=False)
+        if not all_units and self.f.engine == "runtime":
             return self.unavailable("code")
+        pmap = self._proc_map()
+        filtered = []
+        hidden_boilerplate = 0
+        for r in all_units:
+            p = pmap.get(r.get("target_id"))
+            rk = (p or {}).get("runtime_kind") or (
+                "go" if ":function:0x" in str(r.get("unit_id") or "") else None
+            )
+            name = r.get("name")
+            if not self.f.show_all:
+                if r.get("kind") == "region_inspection" and self.f.engine != "kernel":
+                    hidden_boilerplate += 1
+                    continue
+                if process is None and (p or {}).get("comm") == "pause" and str(name or "").startswith("sub_"):
+                    hidden_boilerplate += 1
+                    continue
+                if is_boilerplate_symbol(name, rk):
+                    hidden_boilerplate += 1
+                    continue
+            label = f"{p['comm']} (pid={p['host_pid']})" if p else (r.get("target_id") or "-")
+            filtered.append({**r, "process_label": label})
+        paged = filtered[self.f.offset : self.f.offset + self.f.limit]
         return self.result(
-            "Code", rows, total=self.unit_total, fields=["unit_id", "engine", "name", "kind", "target_id"]
+            "Code",
+            paged,
+            total=len(filtered),
+            fields=["unit_id", "process_label", "name", "kind"],
+            payload={
+                **({"process": process} if process is not None else {}),
+                "hidden_boilerplate": hidden_boilerplate,
+                "show_all": self.f.show_all,
+            },
         )
 
     def code(self):
@@ -601,43 +796,104 @@ class Browser:
     def object_list(self, process=None):
         if self.r.version < 2 or self.f.engine not in (None, "runtime"):
             return self.unavailable("objects")
+        pmap = self._proc_map()
+
+        if self.f.selector and process is None:
+            rows = self.rows(
+                "SELECT * FROM runtime_objects WHERE engine='runtime' AND object_id=?",
+                (self.f.selector,),
+            )
+            if not rows:
+                raise SDKError("unknown_object", "Unknown saved object ID")
+            row = rows[0]
+            row["address"] = hex(int.from_bytes(row["address"], "big"))
+            p = pmap.get(row.get("target_id"))
+            row["process_label"] = f"{p['comm']} (pid={p['host_pid']})" if p else (row.get("target_id") or "-")
+            rec = self.r.record(row["record_id"])
+            view_texts = None
+            if (
+                isinstance(rec, dict)
+                and isinstance((rec.get("fields") or {}).get("members"), list)
+                and row.get("target_id")
+            ):
+                str_recs = []
+                for sr in self.rows(
+                    "SELECT record_id FROM runtime_objects "
+                    "WHERE engine='runtime' AND target_id=? AND type_name IN ('string', '*string')",
+                    (row["target_id"],),
+                ):
+                    if sr.get("record_id"):
+                        try:
+                            str_recs.append(self.r.record(sr["record_id"]))
+                        except SDKError:
+                            pass
+                view_texts = build_view_text_map(str_recs)
+            val_sum, _ = summarize_runtime_object(row, rec, view_texts=view_texts)
+            row["value_summary"] = val_sum
+            links = self.rows(
+                "SELECT * FROM evidence_links WHERE source_id=? OR target_id=? ORDER BY link_id",
+                (self.f.selector, self.f.selector),
+            )
+            return self.result(
+                "Objects",
+                [row],
+                total=1,
+                fields=["object_id", "process_label", "type_name", "value_summary", "address"],
+                payload={
+                    "links": links,
+                    "observations": [{"engine": "runtime", "data": rec}],
+                },
+            )
+
         clauses, args = ["engine='runtime'"], []
         if process is not None:
             clauses.append("target_id=?")
-            args.append(process["target_id"])
+            args.append(process["target_id"] or "")
         elif self.f.selector:
             clauses.append("object_id=?")
             args.append(self.f.selector)
         where = " WHERE " + " AND ".join(clauses)
-        total = self.db.execute("SELECT count(*) FROM runtime_objects" + where, args).fetchone()[0]
-        rows = self.rows(
-            "SELECT * FROM runtime_objects" + where + " ORDER BY object_id LIMIT ? OFFSET ?",
-            (*args, self.f.limit, self.f.offset),
-        )
-        for row in rows:
-            row["address"] = hex(int.from_bytes(row["address"], "big"))
-        if not total:
-            if self.f.selector and process is None:
-                raise SDKError("unknown_object", "Unknown saved object ID")
+        raw_total = self.db.execute("SELECT count(*) FROM runtime_objects" + where, args).fetchone()[0]
+        if not raw_total:
             return self.unavailable("objects")
-        links = (
-            self.rows(
-                "SELECT * FROM evidence_links WHERE source_id=? OR target_id=? ORDER BY link_id",
-                (self.f.selector, self.f.selector),
-            )
-            if self.r.version >= 2 and self.f.selector and process is None
-            else []
+        raw_rows = self.rows(
+            "SELECT * FROM runtime_objects" + where + " ORDER BY object_id LIMIT 5000",
+            args,
         )
-        if self.f.selector and process is None:
-            rows = [r for r in rows if r["object_id"] == self.f.selector]
-            for row in rows:
-                row["detail_payload"] = self.r.record(row["record_id"])
+        loaded_recs: list[tuple[dict, dict | None]] = []
+        for row in raw_rows:
+            rec = None
+            if row.get("record_id"):
+                try:
+                    rec = self.r.record(row["record_id"])
+                except SDKError:
+                    rec = None
+            loaded_recs.append((row, rec))
+        view_texts = build_view_text_map([rec for _, rec in loaded_recs])
+        filtered = []
+        hidden_boilerplate = 0
+        for row, rec in loaded_recs:
+            val_sum, is_bp = summarize_runtime_object(row, rec, view_texts=view_texts)
+            if not self.f.show_all and is_bp:
+                hidden_boilerplate += 1
+                continue
+            p = pmap.get(row.get("target_id"))
+            row["address"] = hex(int.from_bytes(row["address"], "big"))
+            row["process_label"] = f"{p['comm']} (pid={p['host_pid']})" if p else (row.get("target_id") or "-")
+            row["value_summary"] = val_sum
+            filtered.append(row)
+
+        paged = filtered[self.f.offset : self.f.offset + self.f.limit]
         return self.result(
             "Objects",
-            rows,
-            total=total,
-            fields=["object_id", "type_name", "address", "status", "target_id"],
-            payload={"links": links} if links else None,
+            paged,
+            total=len(filtered),
+            fields=["object_id", "process_label", "type_name", "value_summary", "address"],
+            payload={
+                **({"process": process} if process is not None else {}),
+                "hidden_boilerplate": hidden_boilerplate,
+                "show_all": self.f.show_all,
+            },
         )
 
     def objects(self):

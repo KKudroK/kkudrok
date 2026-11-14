@@ -10,8 +10,8 @@ from collections import Counter
 RUNTIMES = (
     ("go", "Go Runtime"),
     ("rust", "Rust Runtime"),
-    ("cpython", "CPython Runtime"),
     ("native", "Native (C/C++)"),
+    ("python", "Python (Unsupported)"),
     ("jvm", "JVM (Unsupported)"),
     ("nodejs", "Node.js (Unsupported)"),
     ("dotnet", ".NET (Unsupported)"),
@@ -45,14 +45,8 @@ def _skip_reason(identity):
     if profile in profile_reasons:
         return profile_reasons[profile]
     kind = _runtime_of(identity)
-    if kind in ("jvm", "nodejs", "dotnet", "pypy"):
+    if kind in ("python", "jvm", "nodejs", "dotnet", "pypy"):
         return identity.get("detail") or f"{kind} runtime analysis not supported"
-    if kind == "cpython":
-        return identity.get("detail") or {
-            "unsupported": "Unsupported CPython version",
-            "failed": "CPython runtime analysis failed",
-            "not_found": "CPython runtime symbols not found",
-        }.get(identity.get("status"), "CPython runtime analysis not run")
     return {
         "unsupported": f"Unsupported {kind or 'runtime'} profile",
         "failed": "Runtime analysis failed",
@@ -96,11 +90,9 @@ def _analyzed(kind, identity):
 def _version(kind, identity):
     if kind == "go":
         return identity.get("go_version")
-    if kind == "cpython":
-        return identity.get("python_version") or (identity.get("routing") or {}).get("version") or "unknown"
     if kind == "rust":
         return identity.get("rust_version") or "rustc version not identified"
-    if kind in ("jvm", "nodejs", "dotnet", "pypy"):
+    if kind in ("python", "jvm", "nodejs", "dotnet", "pypy"):
         return identity.get("version") or kind
     hint = identity.get("language_hint")
     return LANGUAGE_HINTS.get(hint, hint or "native")

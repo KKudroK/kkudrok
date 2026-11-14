@@ -12,6 +12,36 @@ TMPFS_MAGIC = 0x01021994
 RAMFS_MAGIC = 0x858458F6
 HUGETLBFS_MAGIC = 0x958458F6
 SHMFS_MAGICS = (TMPFS_MAGIC, RAMFS_MAGIC, HUGETLBFS_MAGIC)
+PSEUDO_FS_MAGICS = frozenset({
+    0x09041934,  # ANON_INODE_FS_MAGIC
+    0x534F434B,  # SOCKFS_MAGIC
+    0x50495045,  # PIPEFS_MAGIC
+    0x6E736673,  # NSFS_MAGIC
+    0x0027E0EB,  # CGROUP_SUPER_MAGIC
+    0x63677270,  # CGROUP2_SUPER_MAGIC
+    0x62656572,  # SYSFS_MAGIC
+    0x00009FA0,  # PROC_SUPER_MAGIC
+    0x00001CD1,  # DEVPTS_SUPER_MAGIC
+    0xCAFE4A11,  # BPF_FS_MAGIC
+    0x64626720,  # DEBUGFS_MAGIC
+    0x74726163,  # TRACEFS_MAGIC
+    0x73636673,  # SECURITYFS_MAGIC
+    0x6165676C,  # PSTOREFS_MAGIC
+    0x0BAD1DEA,  # FUTEXFS_SUPER_MAGIC
+    0x62646576,  # BDEVFS_MAGIC
+})
+
+
+def is_kernel_pseudo_vfs_path(path: str | None) -> bool:
+    """Filter internal kernel shmem/pseudo paths while preserving memfd: and real user paths."""
+    if not path:
+        return False
+    low = path.strip().lower()
+    if low.startswith(('/memfd:', 'memfd:')):
+        return False
+    if low in ('drm mm object', '/drm mm object'):
+        return True
+    return low.startswith(('anon_inode:', '/anon_inode:', 'pipe:[', 'socket:[', '/dev/pts/'))
 
 
 @dataclass
@@ -195,6 +225,8 @@ def scan_vfs_unlinked_and_tmpfs(
         cur_sb = nxt_sb
         try:
             s_magic = reader.value(sb, 'super_block', 's_magic') & 0xFFFFFFFF
+            if s_magic in PSEUDO_FS_MAGICS:
+                continue
             is_shm = s_magic in SHMFS_MAGICS
             s_inodes_head = sb + rl.off('super_block', 's_inodes')
         except Exception:
@@ -239,6 +271,8 @@ def scan_vfs_unlinked_and_tmpfs(
                             dentry_path = _walk_dentry_name(reader, rl, dentry_addr, direct_base)
                     except Exception:
                         dentry_path = None
+                if is_kernel_pseudo_vfs_path(dentry_path):
+                    continue
 
                 raw = _first_cached_page(reader, base_layout, rl, mapping, inode, direct_base) if nrpages > 0 else None
                 clipped = raw[: min(size, 4096)] if raw else b''

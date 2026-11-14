@@ -53,6 +53,8 @@ def reference(out, file, ptr):
 
 
 def socket_row(value, ref, owners=None):
+    from ..net import normalize_tcp_state
+
     local, remote = value.get("local") or {}, value.get("remote") or {}
     local = local if isinstance(local, dict) else {}
     remote = remote if isinstance(remote, dict) else {}
@@ -65,7 +67,7 @@ def socket_row(value, ref, owners=None):
         "protocol": text(
             value.get("protocol_name", {6: "TCP", 17: "UDP"}.get(value.get("protocol"), value.get("protocol")))
         ),
-        "state": text(value.get("state_name", value.get("state"))),
+        "state": normalize_tcp_state(value.get("state_name", value.get("state"))),
         "src_ip": value.get("local_ip", local.get("address", local.get("ip"))),
         "src_port": value.get("local_port", local.get("port")),
         "dst_ip": value.get("remote_ip", remote.get("address", remote.get("ip"))),
@@ -421,13 +423,15 @@ def index_kernel(out, context, reports, clock_ticks):
                 }
             )
         for i, tw in enumerate((net_env.get("tcp_ehash") or {}).get("timewait_sockets") or []):
+            from ..net import normalize_tcp_state
+
             local = tw.get("local") if isinstance(tw.get("local"), dict) else {}
             remote = tw.get("remote") if isinstance(tw.get("remote"), dict) else {}
             result["kernel_timewait_sockets"].append(
                 {
                     "sk_address": _norm_addr(tw.get("sk_address")) or "",
                     "family": text(tw.get("family_name", tw.get("family"))),
-                    "state": text(tw.get("state_name", tw.get("state"))),
+                    "state": normalize_tcp_state(tw.get("state_name", tw.get("state"))),
                     "src_ip": tw.get("local_ip", local.get("address", local.get("ip"))),
                     "src_port": tw.get("local_port", local.get("port")),
                     "dst_ip": tw.get("remote_ip", remote.get("address", remote.get("ip"))),
@@ -488,6 +492,8 @@ def index_kernel(out, context, reports, clock_ticks):
                     }
                 )
         if not result["kernel_timewait_sockets"]:
+            from ..net import normalize_tcp_state
+
             tw_list = (data.get("tcp_ehash") or {}).get("timewait_sockets") or data.get("timewait_sockets") or []
             for i, tw in enumerate(tw_list):
                 local = tw.get("local") if isinstance(tw.get("local"), dict) else {}
@@ -496,7 +502,7 @@ def index_kernel(out, context, reports, clock_ticks):
                     {
                         "sk_address": _norm_addr(tw.get("sk_address")) or "",
                         "family": text(tw.get("family_name", tw.get("family"))),
-                        "state": text(tw.get("state_name", tw.get("state"))),
+                        "state": normalize_tcp_state(tw.get("state_name", tw.get("state"))),
                         "src_ip": tw.get("local_ip", local.get("address", local.get("ip"))),
                         "src_port": tw.get("local_port", local.get("port")),
                         "dst_ip": tw.get("remote_ip", remote.get("address", remote.get("ip"))),

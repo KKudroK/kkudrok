@@ -3,8 +3,46 @@
 from __future__ import annotations
 
 import ipaddress
-from datetime import datetime
+import re
+from datetime import UTC, datetime
 from typing import Any
+
+LINUX_TCP_STATES: dict[str, str] = {
+    "1": "ESTABLISHED",
+    "2": "SYN_SENT",
+    "3": "SYN_RECV",
+    "4": "FIN_WAIT1",
+    "5": "FIN_WAIT2",
+    "6": "TIME_WAIT",
+    "7": "CLOSE",
+    "8": "CLOSE_WAIT",
+    "9": "LAST_ACK",
+    "10": "LISTEN",
+    "11": "CLOSING",
+    "12": "NEW_SYN_RECV",
+}
+
+_VAR_LOG_PODS_RE = re.compile(
+    r"/var/log/pods/([^/_]+)_([^/_]+)_([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(?:/([^/]+)(?:/|$))?"
+)
+_KUBELET_PODS_RE = re.compile(
+    r"/var/lib/kubelet/pods/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(?:/containers/([^/]+))?"
+)
+_PSEUDO_EXACT = {"drm mm object", "/drm mm object"}
+_PSEUDO_PREFIXES = (
+    "anon_inode:",
+    "/anon_inode:",
+    "pipe:[",
+    "socket:[",
+    "net:[",
+    "mnt:[",
+    "pid:[",
+    "uts:[",
+    "ipc:[",
+    "user:[",
+    "cgroup:[",
+    "/dev/pts/",
+)
 
 
 def normalize_ip(raw: str | None) -> str | None:
@@ -133,3 +171,80 @@ def merge_env_mapping(env_obj: Any) -> dict[str, Any]:
         elif not isinstance(val, list):
             merged[str(key)] = val
     return merged
+
+
+def normalize_tcp_state(raw_state: Any) -> str | None:
+    """Normalize Linux TCP sk_state numeric codes ('1'..'12') or strings to names."""
+    if raw_state is None:
+        return None
+    s = str(raw_state).strip()
+    if not s:
+        return None
+    if s in LINUX_TCP_STATES:
+        return LINUX_TCP_STATES[s]
+    up = s.upper()
+    if up.startswith("TCP_"):
+        return up[4:]
+    return up
+
+
+def parse_pod_log_or_kubelet_path(path: str | None) -> tuple[str | None, str | None, str | None, str | None]:
+    """Extract (pod_uid, pod_namespace, pod_name, container_name) from /var/log/pods or kubelet paths."""
+    if not path or not isinstance(path, str):
+        return None, None, None, None
+    m = _VAR_LOG_PODS_RE.search(path)
+    if m:
+        ns, name, uid, cname = m.groups()
+        if cname and cname.endswith(".log"):
+            cname = None
+        return uid.lower(), ns, name, cname
+    mk = _KUBELET_PODS_RE.search(path)
+    if mk:
+        uid, cname = mk.groups()
+        return uid.lower(), None, None, cname
+    return None, None, None, None
+
+
+def is_pseudo_fs_path(path: str | None) -> bool:
+    """Return True if path is a kernel internal/pseudo-FS object, preserving memfd:."""
+    if not path:
+        return False
+    low = path.strip().lower()
+    if low.startswith(("/memfd:", "memfd:")):
+        return False
+    if low in _PSEUDO_EXACT or low.startswith(_PSEUDO_PREFIXES):
+        return True
+    return low.startswith(("/sys/fs/cgroup", "/sys/kernel/", "/sys/devices/", "/proc/"))
+
+
+def format_capture_timestamp(raw_ts: Any) -> tuple[str, str | None]:
+    """Return (clock_domain, human_display) distinguishing boot-monotonic ns from UTC epoch/ISO."""
+    if raw_ts is None or raw_ts == "" or isinstance(raw_ts, bool):
+        return "UNKNOWN", None
+    s = str(raw_ts).strip()
+    if not s:
+        return "UNKNOWN", None
+    if s.lstrip("-").isdigit():
+        val = int(s)
+        # Values < 1e18 ns (~2001 epoch) represent Linux CLOCK_BOOTTIME / CLOCK_MONOTONIC ns.
+        if abs(val) < 1_000_000_000_000_000_000:
+            sec = val / 1_000_000_000.0
+            return "KERN_BOOT_NS", f"+{sec:.2f}s (boot_mono)"
+        dt = datetime.fromtimestamp(val / 1_000_000_000.0, tz=UTC)
+        return "CAPTURE_UTC", dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return "CAPTURE_UTC", s
+
+
+def format_capture_window(start_ts: Any, end_ts: Any) -> str:
+    """Format start/end capture timestamps cleanly without mislabeling boot_mono integers as UTC."""
+    d_start, s_disp = format_capture_timestamp(start_ts)
+    _, e_disp = format_capture_timestamp(end_ts)
+    if not s_disp and not e_disp:
+        return "-"
+    if d_start == "KERN_BOOT_NS":
+        s_sec = parse_timestamp_seconds(start_ts)
+        e_sec = parse_timestamp_seconds(end_ts)
+        if s_sec is not None and e_sec is not None:
+            return f"+{s_sec:.2f}s..+{e_sec:.2f}s (boot_mono, {max(0.0, e_sec - s_sec):.2f}s)"
+        return s_disp or e_disp or "-"
+    return f"{s_disp or '-'} .. {e_disp or '-'}"

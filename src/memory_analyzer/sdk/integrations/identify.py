@@ -1,22 +1,20 @@
-"""Decide which runtime analyzer reads one PodDump target: Go, Rust, CPython, managed, or native (C/C++).
+"""Decide which runtime analyzer reads one PodDump target: Go, Rust, managed, or native (C/C++).
 
 The decision uses only what the captured memory shows:
 
 * Go      a readable Go build-information record in the program;
 * Rust    rustc source paths or Rust runtime messages compiled into the program;
-* CPython resident libpython/python3 ELF image or _PyRuntime symbol;
-* Managed JVM / Node.js / .NET / PyPy shared libraries (identified; unsupported for deep analysis);
+* Managed Python / JVM / Node.js / .NET / PyPy shared libraries (identified; unsupported for deep analysis);
 * native  any other ELF program. Native is not a claim that the source is C or
           C++; the native analyzer reports the C++ evidence it finds.
 
-Identification and analysis support are separate. A Go or CPython program of a
-version without a profile is still routed to its runtime analyzer, which reports
-it as unsupported instead of analyzing it with the wrong rules.
+Identification and analysis support are separate. A Go or managed program
+without an analyzer profile is reported as unsupported instead of falling back
+to native heuristics.
 """
 
 from pathlib import PurePosixPath
 
-from cpython_runtime_analyzer import detect_cpython_from_prepared
 from go_runtime_analyzer.memory_input import prepare_input as prepare_go
 from rust_runtime_analyzer.memory_input import prepare_input as prepare_rust
 
@@ -24,6 +22,7 @@ from rust_runtime_analyzer.memory_input import prepare_input as prepare_rust
 def _detect_managed_runtime(images):
     names = [PurePosixPath(img.path.removesuffix(" (deleted)")).name.lower() for img in images.images]
     for lib_list, kind, label in (
+        (("libpython3", "libpython2", "python3", "python"), "python", "Python runtime (unsupported)"),
         (("libjvm.so",), "jvm", "Java Virtual Machine (libjvm.so)"),
         (("libnode.so", "node"), "nodejs", "Node.js / V8 runtime"),
         (("libcoreclr.so", "libclrjit.so"), "dotnet", ".NET CoreCLR"),
@@ -52,9 +51,6 @@ def identify_runtime(target):
                 "kind": "go", "version": go_routing.version, "routing_status": go_routing.status,
                 "basis": [f"Go build information at {c.address:#x}: {c.raw_version}" for c in valid[:4]],
             }
-        cpython = detect_cpython_from_prepared(prepared)
-        if cpython is not None:
-            return cpython
         managed = _detect_managed_runtime(prepared.images)
     with prepare_rust(target.core_path, target.manifest_path) as prepared:
         main = prepared.images.main_image_id
@@ -78,7 +74,7 @@ def identify_runtime(target):
         return managed
     return {
         "kind": "native", "version": None, "routing_status": "native_selected",
-        "basis": ["no Go, CPython, or Rust toolchain evidence in the program image",
+        "basis": ["no Go or Rust toolchain evidence in the program image",
                   f"C library: {libc}"],
         "go_search": go_routing.status, "go_search_reasons": list(go_routing.reasons),
     }

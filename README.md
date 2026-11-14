@@ -4,7 +4,7 @@ PodDump의 프로세스 메모리와 KernelDump의 커널 메모리를 함께 �
 
 Python에서 공통 기능을 호출하는 SDK와 명령줄 도구인 CLI를 제공합니다. 커널 분석기와 런타임 분석기 세 개(Go, Rust, C·C++)를 함께 포함합니다. 기본 `runtime`은 Core마다 어떤 런타임인지 먼저 식별하고 그에 맞는 분석기를 실행합니다. 함수·의사코드, 객체, 스택을 저장하며 Go는 고루틴, Rust는 tokio 작업도 저장합니다. 지원 범위와 검증 근거는 [Go 런타임 통합](docs/go_runtime_integration.md)과 [Rust·C·C++ 런타임 통합](docs/native_rust_runtime_integration.md)에 있습니다. 분석하지 않고 식별만 하려면 `kkudrok inspect --pod-manifest manifest.json`을 사용합니다.
 
-폴더 구조와 모든 구현 파일의 역할은 [구현 명세](docs/implementation_specification.md)에 있습니다. 외부 프로토콜 자료의 출처와 이용 조건은 [원래 고지](third_party_protocols.txt)와 `licenses/`에 보존합니다.
+폴더 구조와 모든 구현 파일·원리·유지보수 규칙은 [전체 코드베이스 가이드](docs/CODEBASE_GUIDE.md)와 [구현 명세](docs/implementation_specification.md)에 있습니다. 코드를 수정할 때는 [전체 코드베이스 가이드](docs/CODEBASE_GUIDE.md)도 함께 갱신합니다. 외부 프로토콜 자료의 출처와 이용 조건은 [원래 고지](third_party_protocols.txt)와 `licenses/`에 보존합니다.
 
 ## 설치
 
@@ -96,20 +96,22 @@ kkudrok analyze --kernel-dump inputs/kernel --isf inputs/symbols/isf.json --pod-
 
 ## 저장 결과 조회
 
-일반 `show`는 결과 폴더만 읽습니다. 원본 덤프를 제거하거나 결과 폴더를 옮겨도 저장 자료를 조회할 수 있습니다. 파일 본문을 새로 저장하는 `show files ID --save-to 폴더`만 원본 KernelDump를 다시 검증하고 읽습니다.
-
-처음에는 대상별 화면을 사용합니다. 출처를 따로 볼 때만 `--engine kernel|runtime|core`를 붙입니다.
+기본 `show --out <폴더>`는 쿠버네티스와 메모리 포렌식 종합 개요(`CLUSTER & MEMORY OVERVIEW`, `POD_OVERVIEW`)를 보여 줍니다. 먼저 파드·노드·네트워크·프로세스 트리 명령으로 전체 맥락을 본 뒤 세부 프로세스와 런타임 객체·코드를 좁혀 들어갑니다. 출처를 따로 볼 때만 `--engine kernel|runtime|core`를 붙입니다.
 
 ```powershell
 kkudrok show --out outputs/case_001
+kkudrok show pods --out outputs/case_001
+kkudrok show pods --state dead --out outputs/case_001
+kkudrok show pod <POD_UID> --out outputs/case_001
+kkudrok show processes --tree --out outputs/case_001
 kkudrok show process 19902 --out outputs/case_001
 kkudrok show process 19902 fd 3 --out outputs/case_001
-kkudrok show process 19902 memory --out outputs/case_001
-kkudrok show process 19902 execution --out outputs/case_001
 kkudrok show find stealth --out outputs/case_001
+kkudrok show objects --out outputs/case_001
 kkudrok show code --out outputs/case_001
-kkudrok show code --engine runtime --out outputs/case_001
 ```
+
+표준 라이브러리·보일러플레이트 함수/객체나 5초 내 연속 버스트 타임라인은 기본적으로 숨겨지며 `--all`을 붙이면 전체 목록을 볼 수 있습니다. `diagnostics`·`artifacts`·`capabilities` 같은 내부 점검 명령은 `show --help`에서 감추어져 있으나 필요 시 직접 호출할 수 있습니다.
 
 목록의 자원·코드 ID를 `show resource <ID>`, `show code <ID>`에 넣으면 근거를 봅니다. 긴 내용은 `--json`으로 전체를 받습니다. 런타임 결과는 실제 지원 여부와 복원 상태를 표시합니다. 새 저장 규격은 2이며 기존 규격 1 결과도 자동 변경 없이 조회합니다. 저장 방식과 선택 이유는 [조회·저장 구조](docs/query_storage_design.md), 연결 규약은 [런타임 전달 규약](docs/runtime_contract.md), 비교 결과는 [검증 문서](docs/storage_validation.md)에 있습니다.
 

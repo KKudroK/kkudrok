@@ -1,4 +1,4 @@
-"""Structured correlation interface between KernelDump analysis and user-space runtime (CPython/Native/Go) analyzers."""
+"""Structured correlation interface between KernelDump analysis and user-space runtime (Go/Rust/Native) analyzers."""
 from __future__ import annotations
 import argparse
 import json

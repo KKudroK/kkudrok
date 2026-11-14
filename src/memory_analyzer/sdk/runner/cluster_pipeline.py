@@ -163,6 +163,10 @@ def analyze_cluster(
                 sub_con = sqlite3.connect(node_out / "analysis.db")
                 sub_con.row_factory = sqlite3.Row
                 try:
+                    sub_tables = {
+                        row[0]
+                        for row in sub_con.execute("SELECT name FROM sqlite_master WHERE type='table'")
+                    }
                     summary = _load_node_from_db(sub_con, meta["node_name"], str(node_out))
                     if summary is not None:
                         node_summaries.append(summary)
@@ -237,10 +241,10 @@ def analyze_cluster(
                         pkey = f"{meta['slug']}:{r['process_key']}"
                         conn.execute(
                             "INSERT OR IGNORE INTO processes(process_key, target_id, host_pid, host_tgid, "
-                            "task_address, ppid, comm, starttime_ticks, pod_uid, container_id, cgroup_path, "
-                            "core_input_id, pod_name, pod_namespace, match_status, runtime_family, detail_file, "
-                            "json_pointer, node_name, runtime_kind, runtime_version) "
-                            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            "task_address, ppid, comm, starttime_ticks, pod_uid, container_id, container_name, "
+                            "cgroup_path, core_input_id, pod_name, pod_namespace, match_status, runtime_family, "
+                            "detail_file, json_pointer, node_name, runtime_kind, runtime_version) "
+                            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                             (
                                 pkey,
                                 f"{meta['slug']}:{r['target_id']}" if r["target_id"] else None,
@@ -252,6 +256,7 @@ def analyze_cluster(
                                 r["starttime_ticks"],
                                 r["pod_uid"],
                                 r["container_id"],
+                                r["container_name"],
                                 r["cgroup_path"],
                                 f"{meta['slug']}:{r['core_input_id']}" if r["core_input_id"] else None,
                                 r["pod_name"],
@@ -265,6 +270,19 @@ def analyze_cluster(
                                 r["runtime_version"],
                             ),
                         )
+                    if "process_sections" in sub_tables:
+                        for r in sub_con.execute("SELECT * FROM process_sections"):
+                            conn.execute(
+                                "INSERT OR IGNORE INTO process_sections(process_key, section, engine, record_id, status) "
+                                "VALUES(?,?,?,?,?)",
+                                (
+                                    f"{meta['slug']}:{r['process_key']}",
+                                    r["section"],
+                                    r["engine"],
+                                    f"{meta['slug']}:{r['record_id']}",
+                                    r["status"],
+                                ),
+                            )
                     for r in sub_con.execute("SELECT * FROM kernel_fds"):
                         conn.execute(
                             "INSERT INTO kernel_fds(process_key, host_pid, fd, file_address, kind, path, "
@@ -291,7 +309,7 @@ def analyze_cluster(
                             ),
                         )
                     for r in sub_con.execute("SELECT * FROM kernel_sockets"):
-                        conn.execute(
+                        cur = conn.execute(
                             "INSERT INTO kernel_sockets(sock_address, file_address, inode_number, netns_inum, "
                             "family, protocol, state, src_ip, src_port, dst_ip, dst_port, unix_path, "
                             "owner_pids_json, detail_file, json_pointer) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -313,6 +331,18 @@ def analyze_cluster(
                                 r["json_pointer"],
                             ),
                         )
+                        sock_id = cur.lastrowid
+                        try:
+                            owners = json.loads(r["owner_pids_json"] or "[]")
+                        except (ValueError, TypeError):
+                            owners = []
+                        if isinstance(owners, list):
+                            for pid in owners:
+                                if isinstance(pid, int):
+                                    conn.execute(
+                                        "INSERT OR IGNORE INTO socket_owners(socket_id, host_pid) VALUES(?,?)",
+                                        (sock_id, pid),
+                                    )
                     for r in sub_con.execute("SELECT * FROM kernel_socket_states"):
                         conn.execute(
                             "INSERT INTO kernel_socket_states(sock_address, file_address, protocol, state, netns_inum, "
@@ -421,6 +451,12 @@ def analyze_cluster(
                                 r["byte_length"],
                             ),
                         )
+                    if "file_records" in sub_tables:
+                        for r in sub_con.execute("SELECT * FROM file_records"):
+                            conn.execute(
+                                "INSERT OR IGNORE INTO file_records(file_id, record_id) VALUES(?,?)",
+                                (f"{meta['slug']}:{r['file_id']}", f"{meta['slug']}:{r['record_id']}"),
+                            )
                     for r in sub_con.execute("SELECT * FROM slab_dead_tasks"):
                         conn.execute("INSERT OR REPLACE INTO slab_dead_tasks VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", tuple(r))
                     for r in sub_con.execute("SELECT * FROM slab_namespaces"):
@@ -482,6 +518,19 @@ def analyze_cluster(
                                 f"{meta['slug']}:{r['record_id']}" if r["record_id"] else None,
                             ),
                         )
+                    if "code_ranges" in sub_tables:
+                        for r in sub_con.execute("SELECT * FROM code_ranges"):
+                            conn.execute(
+                                "INSERT OR IGNORE INTO code_ranges(unit_id, ordinal, address_space, start_addr, "
+                                "end_addr) VALUES(?,?,?,?,?)",
+                                (
+                                    f"{meta['slug']}:{r['unit_id']}",
+                                    r["ordinal"],
+                                    r["address_space"],
+                                    r["start_addr"],
+                                    r["end_addr"],
+                                ),
+                            )
                     for r in sub_con.execute("SELECT * FROM code_representations"):
                         conn.execute(
                             "INSERT OR IGNORE INTO code_representations(representation_id, unit_id, kind, producer, "

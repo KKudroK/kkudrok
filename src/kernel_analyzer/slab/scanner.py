@@ -15,7 +15,7 @@ from kernel_analyzer.common.isf import compile_isf
 from kernel_analyzer.forensics.shared import merge_fields
 from kernel_analyzer.relations.process_files import CONTENT_FIELDS
 
-from .vfs_residuals import inspect_capture_policy, scan_vfs_unlinked_and_tmpfs
+from .vfs_residuals import _walk_dentry_name, inspect_capture_policy, scan_vfs_unlinked_and_tmpfs
 
 EXIT_STATES = {
     16: 'EXIT_DEAD',
@@ -78,18 +78,30 @@ def _classify_role(comm: str, pod_uid: str | None) -> str:
     return 'host_process'
 
 
-def _scan_slab_head_pfns(
+_POD_LOG_DIR_RE = re.compile(
+    r'^([^/_]+)_([^/_]+)_([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$'
+)
+_UUID_ONLY_RE = re.compile(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
+
+
+def _scan_multi_slab_head_pfns(
     reader,
     mem,
     *,
     vmemmap_base: int,
-    slab_cache_ptr: int,
+    target_caches: dict[str, int],
     slab_cache_off: int,
     struct_slab_size: int = 64,
-) -> list[int]:
-    kc_bytes = struct.pack('<Q', slab_cache_ptr)
-    kc_pattern = re.compile(re.escape(kc_bytes))
-    head_pfns: list[int] = []
+) -> dict[str, list[int]]:
+    """Scan vmemmap once and collect head PFNs for every requested kmem_cache pointer."""
+    result: dict[str, list[int]] = {name: [] for name in target_caches}
+    pack_to_names: dict[bytes, list[str]] = defaultdict(list)
+    for name, ptr in target_caches.items():
+        if ptr:
+            pack_to_names[struct.pack('<Q', ptr)].append(name)
+    if not pack_to_names:
+        return result
+    kc_pattern = re.compile(b'|'.join(re.escape(k) for k in pack_to_names))
     for start, end, _ in mem.ranges:
         pfn0 = start >> 12
         pfn1 = end >> 12
@@ -104,8 +116,227 @@ def _scan_slab_head_pfns(
             for match in kc_pattern.finditer(buf):
                 pos = match.start()
                 if (pos % struct_slab_size) == slab_cache_off:
-                    head_pfns.append(pfn0 + base_idx + (pos // struct_slab_size))
-    return head_pfns
+                    hpfn = pfn0 + base_idx + (pos // struct_slab_size)
+                    for name in pack_to_names[match.group(0)]:
+                        result[name].append(hpfn)
+    return result
+
+
+def _scan_slab_head_pfns(
+    reader,
+    mem,
+    *,
+    vmemmap_base: int,
+    slab_cache_ptr: int,
+    slab_cache_off: int,
+    struct_slab_size: int = 64,
+) -> list[int]:
+    return _scan_multi_slab_head_pfns(
+        reader,
+        mem,
+        vmemmap_base=vmemmap_base,
+        target_caches={'target': slab_cache_ptr},
+        slab_cache_off=slab_cache_off,
+        struct_slab_size=struct_slab_size,
+    )['target']
+
+
+def _walk_kernfs_path(reader, direct_base: int, kn_va: int, parent_off: int, name_off: int) -> str | None:
+    parts: list[str] = []
+    cur = kn_va
+    for _ in range(12):
+        if cur < direct_base:
+            break
+        try:
+            parent_ptr = reader.uint(cur + parent_off)
+            name_ptr = reader.uint(cur + name_off)
+            if name_ptr >= direct_base:
+                seg = reader.cstring(name_ptr, 96).decode('utf-8', 'replace').strip('/')
+                if seg:
+                    parts.append(seg)
+            if parent_ptr == cur or parent_ptr < direct_base:
+                break
+            cur = parent_ptr
+        except Exception:
+            break
+    if not parts:
+        return None
+    return '/' + '/'.join(reversed(parts))
+
+
+def _scan_pod_slab_residuals(
+    reader,
+    rl,
+    direct_base: int,
+    *,
+    slab_caches: dict[str, int],
+    head_pfns: dict[str, list[int]],
+    kernfs_layout: dict[str, int],
+    pod_pattern,
+    container_pattern,
+    normalize_uid,
+) -> list[dict[str, Any]]:
+    """Recover deleted/residual Pod identities from dentry and kernfs_node_cache SLABs."""
+    by_uid: dict[str, dict[str, Any]] = {}
+
+    def _entry(uid: str) -> dict[str, Any]:
+        u = uid.lower()
+        row = by_uid.get(u)
+        if row is None:
+            row = {
+                'pod_uid': u,
+                'pod_namespace': None,
+                'pod_name': None,
+                'container_names': set(),
+                'container_ids': set(),
+                'paths': set(),
+                'sources': set(),
+            }
+            by_uid[u] = row
+        return row
+
+    if 'dentry' in slab_caches and head_pfns.get('dentry'):
+        dkc = slab_caches['dentry']
+        oo = reader.value(dkc, 'kmem_cache', 'oo') & 0xFFFFFFFF
+        objs_per_slab = oo & 0xFFFF
+        stride = reader.value(dkc, 'kmem_cache', 'size')
+        obj_sz = reader.value(dkc, 'kmem_cache', 'object_size')
+        slab_bytes = max(objs_per_slab * stride, obj_sz)
+        d_parent_off = rl.off('dentry', 'd_parent')
+        d_name_off = rl.off('dentry', 'd_name.name')
+        d_len_off = rl.off('dentry', 'd_name.len')
+        seen_dva: set[int] = set()
+        children_by_parent: dict[int, list[tuple[int, int]]] = defaultdict(list)
+        pod_log_vas: dict[int, str] = {}
+        for hpfn in head_pfns['dentry']:
+            slab_base = direct_base + (hpfn << 12)
+            try:
+                buf = reader.read(slab_base, slab_bytes)
+            except Exception:
+                continue
+            for idx in range(objs_per_slab):
+                off = idx * stride
+                dva = slab_base + off
+                if dva in seen_dva or off + d_len_off + 4 > len(buf):
+                    continue
+                seen_dva.add(dva)
+                length = struct.unpack_from('<I', buf, off + d_len_off)[0]
+                if not (1 <= length <= 255):
+                    continue
+                name_ptr = struct.unpack_from('<Q', buf, off + d_name_off)[0]
+                parent_ptr = struct.unpack_from('<Q', buf, off + d_parent_off)[0]
+                if name_ptr < direct_base:
+                    continue
+                if length < 36:
+                    if parent_ptr >= direct_base and parent_ptr != dva and not (name_ptr >= slab_base and name_ptr + length <= slab_base + slab_bytes):
+                        children_by_parent[parent_ptr].append((name_ptr, length))
+                    elif parent_ptr >= direct_base and parent_ptr != dva:
+                        children_by_parent[parent_ptr].append((name_ptr, length))
+                    continue
+                try:
+                    decoded = reader.read(name_ptr, length).split(b'\x00', 1)[0].decode('utf-8', 'replace')
+                except Exception:
+                    continue
+                if not decoded:
+                    continue
+                m_log = _POD_LOG_DIR_RE.match(decoded)
+                if m_log:
+                    ns, pname, uid = m_log.groups()
+                    item = _entry(uid)
+                    item['pod_namespace'] = item['pod_namespace'] or ns
+                    item['pod_name'] = item['pod_name'] or pname
+                    item['sources'].add('slab_dentry_pod_logs')
+                    full_path = _walk_dentry_name(reader, rl, dva, direct_base)
+                    item['paths'].add(full_path or f'/var/log/pods/{decoded}')
+                    pod_log_vas[dva] = uid.lower()
+                    continue
+                m_pod = pod_pattern.search(decoded)
+                if m_pod:
+                    uid = normalize_uid(m_pod.group(1))
+                    full_path = _walk_dentry_name(reader, rl, dva, direct_base) or decoded
+                    item = _entry(uid)
+                    item['paths'].add(full_path)
+                    item['sources'].add('slab_dentry_cgroup' if '.slice' in decoded else 'slab_dentry_vfs')
+                    continue
+                if _UUID_ONLY_RE.match(decoded):
+                    full_path = _walk_dentry_name(reader, rl, dva, direct_base)
+                    if full_path and '/kubelet/pods/' in full_path:
+                        item = _entry(decoded)
+                        item['paths'].add(full_path)
+                        item['sources'].add('slab_dentry_kubelet')
+        for parent_dva, uid in pod_log_vas.items():
+            for name_ptr, length in children_by_parent.get(parent_dva, ()):
+                try:
+                    cname = reader.read(name_ptr, length).split(b'\x00', 1)[0].decode('utf-8', 'replace').strip()
+                except Exception:
+                    continue
+                if cname and cname not in ('.', '..') and not cname.endswith('.log'):
+                    _entry(uid)['container_names'].add(cname)
+
+    if 'kernfs_node_cache' in slab_caches and head_pfns.get('kernfs_node_cache') and kernfs_layout:
+        kkc = slab_caches['kernfs_node_cache']
+        oo = reader.value(kkc, 'kmem_cache', 'oo') & 0xFFFFFFFF
+        objs_per_slab = oo & 0xFFFF
+        stride = reader.value(kkc, 'kmem_cache', 'size')
+        obj_sz = reader.value(kkc, 'kmem_cache', 'object_size')
+        slab_bytes = max(objs_per_slab * stride, obj_sz)
+        kn_parent_off = kernfs_layout['parent']
+        kn_name_off = kernfs_layout['name']
+        seen_kva: set[int] = set()
+        for hpfn in head_pfns['kernfs_node_cache']:
+            slab_base = direct_base + (hpfn << 12)
+            try:
+                buf = reader.read(slab_base, slab_bytes)
+            except Exception:
+                continue
+            for idx in range(objs_per_slab):
+                off = idx * stride
+                kva = slab_base + off
+                if kva in seen_kva or off + max(kn_parent_off, kn_name_off) + 8 > len(buf):
+                    continue
+                seen_kva.add(kva)
+                name_ptr = struct.unpack_from('<Q', buf, off + kn_name_off)[0]
+                if name_ptr < direct_base:
+                    continue
+                try:
+                    kname = reader.cstring(name_ptr, 96).decode('utf-8', 'replace')
+                except Exception:
+                    continue
+                if not kname:
+                    continue
+                m_pod = pod_pattern.search(kname)
+                if m_pod:
+                    uid = normalize_uid(m_pod.group(1))
+                    item = _entry(uid)
+                    item['sources'].add('slab_kernfs_cgroup')
+                    cpath = _walk_kernfs_path(reader, direct_base, kva, kn_parent_off, kn_name_off)
+                    item['paths'].add(cpath or f'/{kname}')
+                    continue
+                m_cid = container_pattern.match(kname)
+                if m_cid:
+                    parent_ptr = struct.unpack_from('<Q', buf, off + kn_parent_off)[0]
+                    cpath = _walk_kernfs_path(reader, direct_base, parent_ptr, kn_parent_off, kn_name_off)
+                    if cpath:
+                        pm = pod_pattern.search(cpath)
+                        if pm:
+                            uid = normalize_uid(pm.group(1))
+                            item = _entry(uid)
+                            item['container_ids'].add(m_cid.group(1))
+                            item['paths'].add(f'{cpath}/{kname}')
+                            item['sources'].add('slab_kernfs_cgroup')
+
+    return [
+        {
+            'pod_uid': row['pod_uid'],
+            'pod_namespace': row['pod_namespace'],
+            'pod_name': row['pod_name'],
+            'container_names': sorted(row['container_names']),
+            'container_ids': sorted(row['container_ids']),
+            'paths': sorted(row['paths'])[:8],
+            'sources': sorted(row['sources']),
+        }
+        for row in sorted(by_uid.values(), key=lambda r: r['pod_uid'])
+    ]
 
 
 def scan_slab_recovery(
@@ -120,6 +351,8 @@ def scan_slab_recovery(
 ) -> dict[str, Any]:
     """Scan a KernelDump (.lime + ISF) for live/dead Pod tasks, orphan netns, VFS residuals, and TIME_WAIT attribution."""
     from kernel_analyzer.relations.kernel_io import (
+        CONTAINER_PATTERN,
+        POD_PATTERN,
         Cache,
         Layout,
         Reader,
@@ -142,10 +375,20 @@ def scan_slab_recovery(
     if verify_hashes is None:
         verify_hashes = os.environ.get('KKUDROK_SKIP_HASH_VERIFY', '').strip().lower() not in ('1', 'true', 'yes')
 
-    rl = compile_isf(
-        isf,
-        lambda raw: RelationLayout.compile(raw, merge_fields(CONTENT_FIELDS, SLAB_FIELDS), SLAB_SYMBOLS),
-    )
+    kernfs_layout: dict[str, int] = {}
+
+    def _compile_slab(raw):
+        ut = raw.get('user_types') or {}
+        kn = ut.get('kernfs_node') or {}
+        kf = kn.get('fields') or {}
+        parent_key = 'parent' if 'parent' in kf else '__parent' if '__parent' in kf else None
+        if parent_key and 'name' in kf:
+            kernfs_layout['size'] = int(kn.get('size') or 136)
+            kernfs_layout['parent'] = int(kf[parent_key]['offset'])
+            kernfs_layout['name'] = int(kf['name']['offset'])
+        return RelationLayout.compile(raw, merge_fields(CONTENT_FIELDS, SLAB_FIELDS), SLAB_SYMBOLS)
+
+    rl = compile_isf(isf, _compile_slab)
     cache = Cache(None)
     base_layout, _ = Layout.load(isf, cache)
     mem = SparseLime(dump)
@@ -299,7 +542,7 @@ def scan_slab_recovery(
             kc = cur - list_off
             try:
                 cname = reader.cstring(reader.value(kc, 'kmem_cache', 'name'), 64).decode('utf-8', 'replace')
-                if cname in ('task_struct', 'nsproxy'):
+                if cname in ('task_struct', 'nsproxy', 'dentry', 'kernfs_node_cache'):
                     slab_caches[cname] = kc
             except Exception:
                 pass
@@ -308,6 +551,14 @@ def scan_slab_recovery(
         vmemmap_base = reader.uint(reader.symbol('vmemmap_base'))
         slab_cache_off = rl.off('slab', 'slab_cache')
         struct_slab_sz = rl.sizes.get('slab', 64)
+        head_pfns_map = _scan_multi_slab_head_pfns(
+            reader,
+            mem,
+            vmemmap_base=vmemmap_base,
+            target_caches=slab_caches,
+            slab_cache_off=slab_cache_off,
+            struct_slab_size=struct_slab_sz,
+        )
 
         dead_slab_tasks: list[dict[str, Any]] = []
         field_counters: Counter[str] = Counter()
@@ -317,14 +568,7 @@ def scan_slab_recovery(
             objs_per_slab = oo & 0xFFFF
             stride = reader.value(task_kc, 'kmem_cache', 'size')
             obj_sz = reader.value(task_kc, 'kmem_cache', 'object_size')
-            heads = _scan_slab_head_pfns(
-                reader,
-                mem,
-                vmemmap_base=vmemmap_base,
-                slab_cache_ptr=task_kc,
-                slab_cache_off=slab_cache_off,
-                struct_slab_size=struct_slab_sz,
-            )
+            heads = head_pfns_map.get('task_struct', [])
             pid_off = rl.off('task_struct', 'pid')
             tgid_off = rl.off('task_struct', 'tgid')
             comm_off = rl.off('task_struct', 'comm')
@@ -436,14 +680,7 @@ def scan_slab_recovery(
             oo = reader.value(ns_kc, 'kmem_cache', 'oo') & 0xFFFFFFFF
             objs_per_slab = oo & 0xFFFF
             stride = reader.value(ns_kc, 'kmem_cache', 'size')
-            heads = _scan_slab_head_pfns(
-                reader,
-                mem,
-                vmemmap_base=vmemmap_base,
-                slab_cache_ptr=ns_kc,
-                slab_cache_off=slab_cache_off,
-                struct_slab_size=struct_slab_sz,
-            )
+            heads = head_pfns_map.get('nsproxy', [])
             seen_ns_va: set[int] = set()
             seen_tuples: set[tuple[str, int | None, int | None]] = set()
             for hpfn in heads:
@@ -493,6 +730,36 @@ def scan_slab_recovery(
         for dead in dead_slab_tasks:
             if not dead.get('pod_name') and dead.get('pod_uid') in pod_sandboxes:
                 dead['pod_name'] = pod_sandboxes[dead['pod_uid']].get('pod_name')
+
+        # 3b. Scan dentry & kernfs_node_cache SLABs for dead/residual Pod log dentries & cgroup slices.
+        slab_pod_residuals: list[dict[str, Any]] = []
+        try:
+            slab_pod_residuals = _scan_pod_slab_residuals(
+                reader,
+                rl,
+                kernel.direct_base,
+                slab_caches=slab_caches,
+                head_pfns=head_pfns_map,
+                kernfs_layout=kernfs_layout,
+                pod_pattern=POD_PATTERN,
+                container_pattern=CONTAINER_PATTERN,
+                normalize_uid=CgroupReader._normalize_pod_uid,
+            )
+        except Exception as exc:
+            errors.append({'stage': 'slab_pod_residuals', 'error': str(exc)})
+
+        residual_by_uid = {r['pod_uid']: r for r in slab_pod_residuals}
+        for sb in pod_sandboxes.values():
+            res = residual_by_uid.get(sb.get('pod_uid'))
+            if res:
+                if res.get('pod_namespace') and not sb.get('pod_namespace'):
+                    sb['pod_namespace'] = res['pod_namespace']
+                if res.get('pod_name') and not sb.get('pod_name'):
+                    sb['pod_name'] = res['pod_name']
+        for dead in dead_slab_tasks:
+            res = residual_by_uid.get(dead.get('pod_uid'))
+            if res and res.get('pod_name') and not dead.get('pod_name'):
+                dead['pod_name'] = res['pod_name']
 
         # 4. Network TIME_WAIT / ARP without PodDump.
         timewait_rows: list[dict[str, Any]] = []
@@ -548,12 +815,12 @@ def scan_slab_recovery(
                 pk_layout, _ = PrintkLayout.load(isf, cache, RelationLayout)
                 pk_reader = Reader(kernel, pk_layout)
                 pk = PrintkAnalyzer(pk_reader, pk_layout)
-                pk_res = pk.extract_records()
+                pk_res = pk.run()
                 printk_total = len(pk_res.get('records') or [])
                 for r in pk_res.get('records') or []:
                     msg = str(r.get('message') or '')
                     low = msg.lower()
-                    if any(
+                    if r.get('alert_categories') or any(
                         tok in low
                         for tok in (
                             'oom-kill',
@@ -568,8 +835,8 @@ def scan_slab_recovery(
                         )
                     ):
                         printk_events.append({
-                            'seq': r.get('sequence'),
-                            'ts_ns': r.get('timestamp_ns'),
+                            'seq': r.get('seq') if r.get('seq') is not None else r.get('sequence'),
+                            'ts_ns': r.get('ts_nsec') if r.get('ts_nsec') is not None else r.get('timestamp_ns'),
                             'message': msg,
                         })
             except Exception as exc:
@@ -612,6 +879,7 @@ def scan_slab_recovery(
             'dead_slab_tasks': dead_slab_tasks,
             'field_survival_summary': dict(field_counters),
             'slab_pod_namespaces': slab_pod_namespaces,
+            'slab_pod_residuals': slab_pod_residuals,
             'vfs_residual_files': vfs_residuals,
             'timewait_sockets': timewait_rows,
             'arp_neighbors': arp_rows,

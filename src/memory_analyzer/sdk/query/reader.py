@@ -114,45 +114,185 @@ class ResultReader:
         if self.version >= 4 and "capture_nodes" in tables:
             payload["capture_nodes"] = [dict(r) for r in self.conn.execute("SELECT * FROM capture_nodes ORDER BY node_name")]
         if self.version >= 4 and "pod_inventory" in tables:
-            inv_rows = [dict(r) for r in self.conn.execute("SELECT * FROM pod_inventory ORDER BY node_name, state, pod_name, pod_uid")]
+            inv_rows = [
+                dict(r)
+                for r in self.conn.execute("SELECT * FROM pod_inventory ORDER BY node_name, state, pod_name, pod_uid")
+            ]
             proc_rows = [
                 dict(r)
                 for r in self.conn.execute(
-                    "SELECT node_name, pod_uid, pod_name, pod_namespace, container_id, host_pid, comm, "
-                    "target_id, core_input_id, runtime_family, runtime_kind, runtime_version, match_status "
+                    "SELECT node_name, pod_uid, pod_name, pod_namespace, container_id, container_name, "
+                    "host_pid, ppid, comm, target_id, core_input_id, runtime_family, runtime_kind, "
+                    "runtime_version, match_status "
                     "FROM processes ORDER BY node_name, pod_uid, container_id, host_pid"
                 )
             ]
+            # Preload per-target quick counts for analyze summary tree.
+            go_counts = (
+                dict(self.conn.execute("SELECT target_id, count(*) FROM goroutines GROUP BY target_id"))
+                if "goroutines" in tables
+                else {}
+            )
+            obj_counts = (
+                dict(self.conn.execute("SELECT target_id, count(*) FROM runtime_objects GROUP BY target_id"))
+                if "runtime_objects" in tables
+                else {}
+            )
+            fn_counts = (
+                dict(
+                    self.conn.execute(
+                        "SELECT target_id, count(*) FROM code_units WHERE kind='function' GROUP BY target_id"
+                    )
+                )
+                if "code_units" in tables
+                else {}
+            )
+            task_counts = (
+                dict(
+                    self.conn.execute(
+                        "SELECT target_id, count(*) FROM target_observations "
+                        "WHERE section='tasks' GROUP BY target_id"
+                    )
+                )
+                if "target_observations" in tables
+                else {}
+            )
+
+            # Load slab_pod_residuals container_names per (node_name, pod_uid) if slab.json exists.
+            slab_containers_by_pod = {}
+
+            def _load_slab_containers(node_key, slab_path):
+                if not slab_path.is_file():
+                    return
+                try:
+                    slab_doc = load_json(slab_path, 32 * 1024 * 1024)
+                except (OSError, ValueError):
+                    return
+                for item in slab_doc.get("slab_pod_residuals") or ():
+                    if isinstance(item, dict) and item.get("pod_uid"):
+                        cnames = [str(c) for c in (item.get("container_names") or ()) if c]
+                        if cnames:
+                            key = (node_key, item["pod_uid"].lower())
+                            bucket = slab_containers_by_pod.setdefault(key, [])
+                            for cn in cnames:
+                                if cn not in bucket:
+                                    bucket.append(cn)
+
+            for cnode in payload.get("capture_nodes") or ():
+                sub_dir = cnode.get("sub_output_dir")
+                base = (self.output_dir / sub_dir) if sub_dir else self.output_dir
+                _load_slab_containers(cnode.get("node_name"), base / "details/kernel/slab.json")
+            _load_slab_containers(None, self.output_dir / "details/kernel/slab.json")
+
+            dead_by_pod = {}
+            if "slab_dead_tasks" in tables:
+                for dt in self.conn.execute(
+                    "SELECT node_name, pod_uid, host_pid, comm, state, container_id FROM slab_dead_tasks "
+                    "WHERE pod_uid IS NOT NULL ORDER BY node_name, host_pid"
+                ):
+                    dead_by_pod.setdefault((dt["node_name"], dt["pod_uid"].lower()), []).append(dict(dt))
+
             procs_by_pod = {}
             for p in proc_rows:
                 uid = p.get("pod_uid")
                 if uid:
-                    procs_by_pod.setdefault(uid, []).append(p)
+                    procs_by_pod.setdefault((p.get("node_name"), uid.lower()), []).append(p)
+                    procs_by_pod.setdefault((None, uid.lower()), []).append(p)
+
             tree = []
             for inv in inv_rows:
                 uid = inv["pod_uid"]
-                pod_procs = procs_by_pod.get(uid, [])
+                nname = inv["node_name"]
+                pod_procs = procs_by_pod.get((nname, uid.lower())) or procs_by_pod.get((None, uid.lower()), [])
+                pause_pid = inv.get("pause_pid")
+                non_pause = [p for p in pod_procs if p.get("comm") != "pause"]
+                if pause_pid is None:
+                    for p in pod_procs:
+                        if p.get("comm") == "pause" and p.get("host_pid"):
+                            pause_pid = p.get("host_pid")
+                            break
+                work_procs = non_pause if non_pause else pod_procs
+
                 by_cid = {}
-                for p in pod_procs:
-                    cid = p.get("container_id") or "-"
-                    by_cid.setdefault(cid, []).append({
+                for p in work_procs:
+                    cname = p.get("container_name") or ""
+                    cid_pref = (p.get("container_id") or "-")[:12]
+                    tid = p.get("target_id")
+                    rk = p.get("runtime_kind") or p.get("runtime_family") or (
+                        "kernel_only" if not p.get("core_input_id") else "pending"
+                    )
+                    by_cid.setdefault((cname, cid_pref), []).append({
                         "host_pid": p.get("host_pid"),
                         "comm": p.get("comm"),
-                        "target_id": p.get("target_id"),
+                        "target_id": tid,
                         "has_core": bool(p.get("core_input_id")),
-                        "runtime_kind": p.get("runtime_kind") or p.get("runtime_family") or ("kernel_only" if not p.get("core_input_id") else "pending"),
+                        "runtime_kind": rk,
                         "runtime_version": p.get("runtime_version") or "-",
+                        "goroutines": go_counts.get(tid, 0) if tid else 0,
+                        "tokio_tasks": task_counts.get(tid, 0) if tid else 0,
+                        "objects": obj_counts.get(tid, 0) if tid else 0,
+                        "functions": fn_counts.get(tid, 0) if tid else 0,
                     })
-                if inv["state"] == "target" or by_cid or inv.get("dead_slab_count"):
-                    tree.append({
-                        "node_name": inv["node_name"],
-                        "pod_namespace": inv["pod_namespace"],
-                        "pod_name": inv["pod_name"],
-                        "pod_uid": uid,
-                        "state": inv["state"],
-                        "containers": [{"container_id": c, "processes": ps} for c, ps in by_cid.items()],
-                        "dead_slab_count": inv.get("dead_slab_count") or 0,
-                    })
+
+                containers = [
+                    {
+                        "container_name": cname or None,
+                        "container_id": cid_pref,
+                        "processes": ps,
+                    }
+                    for (cname, cid_pref), ps in by_cid.items()
+                ]
+                dead_tasks = dead_by_pod.get((nname, uid.lower()), [])
+                slab_cnames = (
+                    slab_containers_by_pod.get((nname, uid.lower()))
+                    or slab_containers_by_pod.get((None, uid.lower()))
+                    or []
+                )
+                if inv["state"] == "dead":
+                    existing_names = {c["container_name"] for c in containers if c.get("container_name")}
+                    for dt in dead_tasks:
+                        dt_cid = (dt.get("container_id") or "-")[:12]
+                        containers.append({
+                            "container_name": None,
+                            "container_id": dt_cid,
+                            "dead_task": True,
+                            "processes": [{
+                                "host_pid": dt.get("host_pid"),
+                                "comm": dt.get("comm"),
+                                "target_id": None,
+                                "has_core": False,
+                                "runtime_kind": dt.get("state") or "EXIT_DEAD",
+                                "runtime_version": "-",
+                                "goroutines": 0,
+                                "tokio_tasks": 0,
+                                "objects": 0,
+                                "functions": 0,
+                            }],
+                        })
+                    for scn in slab_cnames:
+                        if scn not in existing_names:
+                            containers.append({
+                                "container_name": scn,
+                                "container_id": "-",
+                                "slab_residual": True,
+                                "processes": [],
+                            })
+
+                tree.append({
+                    "node_name": nname,
+                    "pod_namespace": inv["pod_namespace"],
+                    "pod_name": inv["pod_name"],
+                    "pod_uid": uid,
+                    "pod_ip": inv.get("pod_ip"),
+                    "pause_pid": pause_pid,
+                    "state": inv["state"],
+                    "sandbox_status": inv.get("sandbox_status"),
+                    "death_cause": inv.get("death_cause"),
+                    "containers": containers,
+                    "dead_slab_count": inv.get("dead_slab_count") or 0,
+                    "slab_dead_tasks": dead_tasks,
+                    "recovered_containers": slab_cnames,
+                })
             payload["pod_runtime_tree"] = tree
             payload["k8s_counts"] = {
                 "pods_total": len(inv_rows),
@@ -417,13 +557,7 @@ class ResultReader:
         if f.include_related_resources:
             if f.category != "processes":
                 raise SDKError("unsupported_filter", "관계 원문은 processes에서 요청하세요.")
-            grouped = {}
-            for row in rows:
-                if row["detail_file"] != "details/core_metadata.json":
-                    grouped.setdefault(row["detail_file"], []).append(row["host_pid"])
-            related = {
-                "relation_documents": [{"data": self.detail(path), "host_pids": pids} for path, pids in grouped.items()]
-            }
+            related = {"process_tree": True}
         return QueryResult(
             f.category,
             run_status,
