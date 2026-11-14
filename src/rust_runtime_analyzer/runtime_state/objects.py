@@ -18,6 +18,7 @@ import codecs
 import struct
 from array import array
 from dataclasses import dataclass, field
+from rust_runtime_analyzer.code_reconstruction.observations import format_family, scan_format_objects
 
 
 ELEMENT_SIZES = (1, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 96, 128)
@@ -264,18 +265,99 @@ def infer_objects(reader, heap, regions, profile, functions, children=()):
                 pid = struct.unpack_from('<i', region.data, i + pid_off)[0]
                 if pid not in child_pids:
                     continue
+                fields = dict(pid=pid, argv=child_pids[pid].get('argv'))
                 if pidfd_off is not None:
                     pidfd = struct.unpack_from('<i', region.data, i + pidfd_off)[0]
                     if not (pidfd == -1 or 0 <= pidfd < 1048576):
                         continue
+                    fields['pidfd_raw'] = pidfd
+                else:
+                    fields['pidfd_raw'] = None
                 if stdin_off is not None:
                     stdin_fd = struct.unpack_from('<i', region.data, i + stdin_off)[0]
                     if not (stdin_fd == -1 or 0 <= stdin_fd < 1048576):
                         continue
+                    fields['stdin_raw'] = stdin_fd
+                else:
+                    fields['stdin_raw'] = None
+                fields['descriptor_interpretation'] = 'raw profiled fields; Option/FD identity not established'
                 add(kind='child', type_name='std::process::Child', location=region.start + i,
-                    holder=region.label, fields=dict(pid=pid, argv=child_pids[pid].get('argv')),
+                    holder=region.label, fields=fields,
                     rule='known child pid and validated pidfd/stdin fields')
+    _reference_wrappers(reader, heap, regions, objects, profile, add)
+    if format_family(profile):
+        for candidate in scan_format_objects(reader, regions, profile):
+            add(**candidate)
     return objects, vtables, issues
+
+
+def _reference_wrappers(reader, heap, regions, objects, profile, add):
+    """Use only the profiled Mutex<String> and ArcInner<Mutex<String>> shapes.
+
+    The profile does not locate the futex/poison fields. Preserve the header bytes
+    and mark those states unknown rather than guessing them from small integers.
+    """
+    if not profile:
+        return
+    L, sources = profile['layouts'], profile.get('layout_sources', {})
+    if ('Mutex<alloc::string::String>' not in sources.get('mutex.data', '') or
+            'ArcInner<std::sync::poison::mutex::Mutex<alloc::string::String>>' not in sources.get('arc.data', '') or
+            not all(k in L for k in ('mutex.data', 'string.vec', 'arc.data', 'arc.strong', 'arc.weak'))):
+        return
+    string_size = profile.get('sizes', {}).get('string')
+    if not string_size or not 0 <= L['mutex.data'] <= 256:
+        return
+    payloads = [o for o in objects if o.kind == 'string']
+    candidates = {}
+    for payload in payloads:
+        value = payload.location - L['string.vec']
+        mutex = value - L['mutex.data']
+        block = heap.find(mutex)
+        if block is None or value + string_size > block.address + block.size:
+            continue
+        # Requiring an allocation boundary and a surviving pointer reduces
+        # matches against arbitrary zero padding preceding an unrelated String.
+        if mutex == block.address:
+            candidates[block.address] = (payload, mutex, block, False)
+        elif mutex == block.address + L['arc.data']:
+            strong = reader.u64(block.address + L['arc.strong'])
+            weak = reader.u64(block.address + L['arc.weak'])
+            if strong is not None and weak is not None and 1 <= strong < 1 << 32 and 1 <= weak < 1 << 32:
+                candidates[block.address] = (payload, mutex, block, True)
+    if not candidates:
+        return
+    references = {}
+    for region in regions:
+        skip = (-region.start) % 8
+        view = Region(region.start + skip, memoryview(region.data)[skip:], region.kind, region.label)
+        for i, word in enumerate(_words(view)):
+            if word in candidates and word not in references:
+                references[word] = (view.start + i * 8, view.label)
+    for base, (payload, mutex, _block, is_arc) in candidates.items():
+        if base not in references:
+            continue
+        header = reader.read(mutex, L['mutex.data']) if L['mutex.data'] else b''
+        if header is None:
+            continue
+        item = add(kind='mutex_string', type_name='std::sync::Mutex<alloc::string::String>',
+                   location=mutex, holder=f'alloc:{base:#x}',
+                   fields=dict(data=mutex + L['mutex.data'], payload_object=payload.object_id,
+                               preview=payload.fields.get('value'),
+                               header_raw=header.hex(), lock_state='unknown', poisoned=None,
+                               panic_strategy='unknown',
+                               state_reason='profile has no futex/poison offsets or panic strategy'),
+                   alternatives=('user struct containing a String',),
+                   rule='referenced allocation + profiled Mutex<String>.data + String candidate')
+        if is_arc:
+            location, holder = references[base]
+            add(kind='arc_mutex_string', type_name='alloc::sync::Arc<std::sync::Mutex<alloc::string::String>>',
+                location=location, holder=holder, target=base,
+                fields=dict(strong=reader.u64(base + L['arc.strong']), weak=reader.u64(base + L['arc.weak']),
+                            value=mutex, payload_object=item.object_id,
+                            preview=payload.fields.get('value')),
+                alternatives=('alloc::rc::Rc<std::sync::Mutex<alloc::string::String>>',
+                              'user struct with reference-count-like header'),
+                rule='profiled ArcInner<Mutex<String>> fields + surviving pointer + payload candidate')
 
 
 def _fn(functions, address):

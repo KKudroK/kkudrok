@@ -21,7 +21,7 @@
 3. **수직·수평 연결 (`sdk/storage/pod_inventory.py`, `sdk/query/cluster.py`)**: 노드 → 파드 → 컨테이너 → 프로세스 → 자원/코드로 내려가는 수직 연결과, 같은 노드 안 또는 서로 다른 노드 사이의 파드 연결(`conntrack` NAT, 5-tuple, TCP 순서 번호)인 수평 연결을 계산한다.
 4. **결과 저장 (`sdk/storage/`, `schema*.sql`)**: 큰 JSON 원문과 바이트 조각은 `details/records/*.jsonl`에 쓰고, 그 위치와 SHA-256만 `record_refs` 표에 기록한 뒤 검색용 핵심 정보만 `analysis.db`(Schema v4)에 넣는다. 다중 노드 입력이면 노드별 결과를 각각 분석한 다음 루트 `analysis.db` 하나로 합친다.
 5. **질의 계층 (`sdk/query/`)**: 저장된 DB와 레코드에서 파드 목록·상세, 프로세스 트리, 네트워크, 파일, 타임라인, 런타임 객체·코드를 읽어 구조화된 `QueryResult`로 만든다.
-6. **화면 출력 (`presentation/`)**: 터미널 색 대비, `Node -> Pod -> Container -> Process` 계층 출력, 표준 라이브러리 노이즈 자동 숨김(`--all`로 해제), 제어 문자 이스케이프(`safe_text`)를 적용해 사람이 읽기 쉬운 표나 JSON(`--json`)으로 출력한다.
+6. **화면 출력 (`presentation/`)**: 4단계 실시간 진행 화면(`INPUT_VALIDATION` → `KERNEL_ANALYSIS` → `RUNTIME_ANALYSIS` → `INDEXING_AND_CORRELATION`), 완료 후 간결한 노드별 파드 요약, 터미널 색 대비, 표준 라이브러리 노이즈 자동 숨김(`--all`로 해제), 제어 문자 이스케이프(`safe_text`)를 적용해 사람이 읽기 쉬운 표나 JSON(`--json`)으로 출력한다.
 
 ---
 
@@ -46,22 +46,22 @@
 | 입력 검증 | `sdk/ingest/context.py`, `validate.py` | 입력 경로 확인, 노드·부팅 ID·프로세스 시작 시각 검사, 다중 노드 경로 묶음 검증 |
 | 메모리 읽기 | `sdk/memory/` (`native_backend.py`, `lime_reader.py`, `core_reader.py`, `elf_backend.py`, `kernel_translator.py`, `physical_io.py`, `read_api.py`, `saved_read.py`) | Rust `_native` 우선 로드(미설치 시 Python 대체 및 기록), Core 세그먼트 읽기, x86-64 커널/유저 페이지 테이블 변환, `read-memory` 추가 읽기 |
 | 런타임 연결 | `sdk/integrations/identify.py` | ELF Core 이미지 경로·심볼·문자열을 검사해 `go`, `rust`, `native`(C/C++)를 고르고, `python`·`nodejs`·`jvm`·`dotnet` 등 관리형 런타임은 `unsupported`로 분류 |
-| | `sdk/integrations/dispatch.py` | 식별 결과에 따라 `go_runtime`, `rust_runtime`, `native_runtime` 어댑터를 호출하고 `unsupported`는 `unsupported_runtime.py`로 라우팅 |
+| | `sdk/integrations/dispatch.py` | 식별 결과에 따라 `go_runtime`, `rust_runtime`, `native_runtime` 어댑터를 고르고, 대상이 여러 개이면 작업자 프로세스 풀(`ProcessPoolExecutor`)로 병렬 실행하며 `unsupported`는 `unsupported_runtime.py`로 라우팅 |
 | | `sdk/integrations/{go,rust,native}_runtime/` | 각 언어 분석기 실행, 결과 JSON/배치 변환(`projection.py`), Go 전달 규약(`delivery.py`) |
 | | `sdk/integrations/unsupported_runtime.py` | 미지원 런타임(Python 등)에 대해 `unsupported` 상태 기록만 남기고 C 인터프리터를 앱 코드로 잘못 분석하지 않게 차단 |
-| 실행 관리 | `sdk/runner/pipeline.py` | 단일 노드 전체 파이프라인 오케스트레이션 |
-| | `sdk/runner/cluster_pipeline.py` | 다중 노드(`--kernel-dump` 여러 개) 병렬/순차 분석 실행 후 각 노드 DB(`processes`, `process_sections`, `file_records`, `code_ranges`, `socket_owners`, K8s 표 등)를 루트 `analysis.db`로 병합하고 클러스터 수평 상관 호출 |
+| 실행 관리 | `sdk/runner/pipeline.py` | 단일 노드 전체 파이프라인 오케스트레이션 (입력 검증·커널·런타임·색인 단계 진행 이벤트 송출) |
+| | `sdk/runner/cluster_pipeline.py` | 다중 노드(`--kernel-dump` 여러 개) 병렬 노드 분석 실행 후 각 노드 DB(`processes`, `process_sections`, `file_records`, `code_ranges`, `socket_owners`, K8s 표 등)를 루트 `analysis.db`로 병합하고 클러스터 수평 상관 호출 |
 | | `sdk/runner/` (`kernel_worker.py`, `kernel_adapter.py`, `runtime_adapter.py`, `engine_worker.py`, `scheduler.py`, `process_control.py`, `windows_job.py`) | 커널·런타임 작업을 타임아웃(`--timeout`)과 함께 안전하게 별도 프로세스로 실행·모니터링 (Windows Job Object 지원) |
 | 저장소 | `sdk/storage/` (`schema.sql`, `schema_v2.sql`, `schema_v4.sql`, `writer.py`, `records.py`, `batch_validation.py`, `indexer.py`, `pod_inventory.py`, `cri.py`, `cri_mapping.py`, `catalog.py`) | SQLite v1/v2/v4 스키마 관리, 레코드 파일(JSONL) 저장과 검증, 커널/네트워크/VFS/SLAB 색인(`indexer.py`), 파드 상태(`target`/`active`/`dead`) 도출(`pod_inventory.py`) |
-| 질의 | `sdk/query/reader.py` | `ResultReader`: DB 열기, 스키마 버전 검사(v4/v2/v1), `summary()`의 `Node -> Pod -> Container -> Process` 트리 및 타깃 통계 생성 |
+| 질의 | `sdk/query/reader.py` | `ResultReader`: DB 열기, 스키마 버전 검사(v4/v2/v1), `summary()`의 파드 상태 집계(`k8s_counts`) 및 노드별 요약(`node_pod_overview`) 생성 |
 | | `sdk/query/pods.py` | `query_pods`, `query_pod_detail`: `--state`·`--node` 필터 상태 추적, `fields_json` SLAB 생존표·`slab.json` 잔존 경로·`in_memory_runtime` 하이라이트·수평 관계 집계 |
 | | `sdk/query/k8s_views.py` | `query_nodes`, `query_between`, `query_net`, `query_files`, `query_timeline` (`--limit`/`--offset`, 5초 버스트 접기·부팅 노이즈 필터링, Schema v2 열 호환 및 `--all` 지원) |
 | | `sdk/query/cluster.py` | 노드 간 3단계 네트워크 상관(`tier1_exact_5tuple`, `tier2_conntrack_dnat`, `tier3_timewait_seq_match`) |
 | | `sdk/query/browse.py` | 기본 `show`의 `k8s_overview`, Schema v1/v2/v4 호환 `processes`(`--tree`), `process`, `code`, `objects`(`view_id` 문자열 매핑 포함), `find`, `address` 조회 |
-| | `sdk/query/runtime_views.py` | Go/Rust/C++ 보일러플레이트(표준 라이브러리 트레이트·mangled `St*`·빈 문자열·Go 기본형/포인터·Go 비패키지 스텁) 판별, Go 구조체 멤버(`fields.members`) 및 C++ 힙 포인터 문자열(`contents.pointers[].text`) 인라인 요약, 파드 상세용 인메모리 하이라이트 추출 |
+| | `sdk/query/runtime_views.py` | Go/Rust/C++ 보일러플레이트(표준 라이브러리 트레이트·mangled `St*`·빈 문자열·Go 기본형/포인터·Go 비패키지 스텁) 판별, Go 구조체 멤버(`fields.members`), Rust `Child`/`Mutex<String>`/`fmt::Arguments`, C++ 힙 포인터 문자열(`contents.pointers[].text`) 인라인 요약, 파드 상세용 인메모리 하이라이트 추출 |
 | | `sdk/query/` (`goroutines.py`, `cri.py`, `cri_summary.py`, `recovery.py`, `runtime_summary.py`) | 고루틴 상세 조회, CRI 기록 조회, 파일 저장 미리보기, 런타임 요약 |
-| 화면 출력 | `presentation/terminal.py` | 색상 팔레트(`section_title` bold `1;97`, 상태 배지), 터미널 제어 문자 이스케이프(`safe_text`), 단일 줄 스피너/5초 간격 진행 표시(`ProgressDisplay`) |
-| | `presentation/renderers.py` | `analyze` 완료 요약(`WORKLOAD_HIERARCHY`), `table`(하늘색 `cyan` 열 제목), `render_process_tree`, 일반 조회 디스패치 |
+| 화면 출력 | `presentation/terminal.py` | 색상 팔레트(`section_title` bold `1;97`, 상태 배지), 터미널 제어 문자 이스케이프(`safe_text`), 4단계 라이브 진행 표시(`ProgressDisplay`: TTY 다중 줄 갱신 / 비TTY 마일스톤·10초 주기 요약) |
+| | `presentation/renderers.py` | `analyze` 완료 요약(`ANALYSIS FINISHED`, 노드별 `[TARGET]`/`[ACTIVE]`/`[DEAD]` 파드 요약), `table`(하늘색 `cyan` 열 제목), `render_process_tree`, 일반 조회 디스패치 |
 | | `presentation/pods.py`, `cluster.py`, `browse.py`, `inspect.py`, `recovery.py` | 파드 목록·상세(`IN_MEMORY_RUNTIME`, `SLAB_RESIDUAL_PATHS`), 클러스터 표, `k8s_overview`, 파일 복원, `inspect` 출력 |
 
 ### 2.3 커널 분석기 (`src/kernel_analyzer/`)
@@ -87,9 +87,9 @@
   - `artifact_extraction/`: URL·환경변수·문자열 등 포렌식 단서 추출.
 - **Rust (`src/rust_runtime_analyzer/`)**:
   - `memory_input/`: `rustc` 툴체인·커밋·릴리스 버전 판별(`toolchain.py`, `releases.py`), Core 세그먼트 세션.
-  - `runtime_metadata/`: 프로파일 데이터·심볼 복원.
-  - `runtime_state/`: 힙·전역·스택에서 `alloc::string::String`(포인터+용량+길이 검증 뒤 UTF-8 원문 디코딩), `Vec`, `Option`/`Result` 객체(`objects.py`)와 `Tokio` 비동기 태스크(`tasks.py`: `task_id`, 상태 플래그, `poll` 함수 이름, 미래 구조체 바이트·포함 문자열)를 추출.
-  - `code_reconstruction/`, `artifact_extraction/`: Rust 코드 관측치 및 문자열/환경변수 단서 추출.
+  - `runtime_metadata/`: 프로파일 데이터·심볼·타입 적용 범위(`type_scope`) 메타데이터 관리.
+  - `runtime_state/`: 힙·전역·스택에서 `alloc::string::String`(포인터+용량+길이 검증 뒤 UTF-8 원문 디코딩), `Vec`, `Option`/`Result`, `std::process::Child`(범위 검증된 FD와 `pidfd_raw`/`stdin_raw` 원시값 보존), `Mutex<String>`·`Arc<Mutex<String>>`(잠금/오염 상태를 단정하지 않고 `unknown`으로 기록), 버전별 `core::fmt::Arguments`(`scan_format_objects`, `allow_static_only=False`로 0-인자 정적 조각 오탐 차단) 객체(`objects.py`)와 `Tokio` 비동기 태스크(`tasks.py`: `task_id`, 상태 플래그, `poll` 함수 이름, 미래 구조체 바이트·포함 문자열)를 추출.
+  - `code_reconstruction/`, `artifact_extraction/`: `rustc` 릴리스별 `format_family`(`1.88.0..1.92.0` `pieces` vs `1.93.1..1.99.1` 압축 `template`)에 맞춘 `_decode_template`·UTF-8 문자열 리터럴 복원 및 환경변수 단서 추출.
 - **Native C·C++ (`src/native_runtime_analyzer/`)**:
   - `runtime_metadata/`: `ELF` `.dynsym`/`.eh_frame`/`RTTI` 심볼·C++/Rust 이름 복원(`demangle.py`), 스택 되감기(`unwind.py`).
   - `runtime_state/`: 스레드별 레지스터·콜스택·시스템 콜(`threads.py`), glibc `tcache`/chunk 힙 탐색(`heap_glibc.py`: 리눅스 glibc Safe-Linking `ptr ^ (addr >> 12)` 복호화), C++ 가상 함수 표(`vtable`)와 `RTTI` 기반 객체 후보 식별(`native_state.py`).
@@ -127,11 +127,14 @@
 
 이렇게 구분한 이유는 **정확성** 때문이다. `python3` 프로세스를 `native` 분석기로 넘기면 파이썬 스크립트 변수나 호출이 아니라 파이썬 C 인터프리터 자체 함수(`PyEval_EvalFrameDefault` 등)만 잔뜩 출력되어 분석가가 실제 실행 내용을 오해하기 쉽다. 지원 범위를 **Go**, **Rust**, **Native(C·C++)**로 명확히 제한하고 미지원은 `unsupported`로 정직하게 표시한다.
 
-### 3.5 Go SSA 성능 최적화와 표준 라이브러리 노이즈 분리
+### 3.5 무손실 분석 성능·용량 최적화와 표준 라이브러리 노이즈 분리
 
-Go 바이너리는 함수 수천 개와 고루틴 수십 개가 기본 런타임(`runtime.*`, `net/http.*`, `sync.*`)과 함께 들어 있고, Rust·C++ 바이너리도 `core::*`, `alloc::*`, `std::*`, `tokio::runtime::*` 코드가 대부분을 차지한다.
+Go 바이너리는 함수 수천 개와 고루틴 수십 개가 기본 런타임(`runtime.*`, `net/http.*`, `sync.*`)과 함께 들어 있고, Rust·C++ 바이너리도 `core::*`, `alloc::*`, `std::*`, `tokio::runtime::*` 코드가 대부분을 차지한다. 또한 커널 메모리에서 수많은 매핑/페이지 캐시 파일을 검사하거나 여러 대상·노드를 순차 처리하면 시간과 중간 JSON 출력량이 급격히 늘어난다.
 
-- **분석 속도 최적화**: `src/go_runtime_analyzer/code_reconstruction/data_flow/ssa.py`는 값 ID 생성 시 반복 문자열 조립 대신 모듈-함수 바이트 접두사(`_id_prefix`)를 한 번만 만들어 쓰고, `solver.py`는 전체 그래프를 매번 다시 풀지 않고 변경된 블록의 호출자(`dirty`)만 재계산한다.
+- **분석 속도 및 디스크 사용량 최적화 (SQLite 포렌식 근거 무손실)**:
+  - **런타임·병렬화**: Go SSA 값 ID 접두사 재사용(`_id_prefix`) 및 변경 블록 호출자(`dirty`)만 재계산(`solver.py`), Native Capstone 레지스터 이름·정규화 캐시(`decode.py`), 다중 런타임 대상 `ProcessPoolExecutor` 병렬 실행(`dispatch.py`), 다중 노드 병렬 분석(`cluster_pipeline.py`)으로 CPU 유휴 시간을 줄였다.
+  - **메모리·심볼 재사용**: `DumpCase`·`SparseLime`·`ISF` 파싱 결과의 프로세스 내 캐시 재사용과 커널 `relations.json`·캐시 디렉터리(`KERNEL_ANALYZER_CACHE_DIR`) 공유로 동일 덤프의 중복 검증·스캔을 없앴다.
+  - **커널 파일 카탈로그 `scan_only` 최적화**: 기본 `analyze` 실행에서는 비어 있는 inode별 JSON(`report.json`), 거대한 `pte-evidence.jsonl`, 미내보내기 `folios` 상세 목록을 디스크에 쏟지 않고, 상위 페이지 테이블 미매핑(`_NonPresentUpperPTE`) 구간은 하위 4KiB 루프 없이 건너뛰며 `PageWalker` 16 MiB LRU 캐시로 공유 물리 페이지를 재사용한다. SQLite `file_records`·`kernel_files_dcache`·`vfs_residual_files`와 `recovery` 본문 메타데이터는 그대로 남으므로 `show files <ID> --save-to` 복구는 똑같이 동작한다.
 - **표준 라이브러리 필터링과 구버전 스키마 호환 (`sdk/query/runtime_views.py`, `browse.py`, `k8s_views.py`)**: `is_boilerplate_symbol()`과 `summarize_runtime_object()`는 기본 조회(`show code`, `show objects`, `show pod`)에서 표준 라이브러리 보일러플레이트(Go 스텁·빈 문자열·기본형 포인터, Rust `core::`/`alloc::` 트레이트 구현체, C++ mangled `St*` 표준 객체)를 숨기고 사용자 코드와 의미 있는 값만 우선 보여 준다. 반면 `fields.value`/`fields.text` 문자열, `build_view_text_map()`으로 연결한 Go 구조체 멤버(`fields.members`), C++ 객체 포인터가 가리키는 힙 문자열(`contents.pointers[].text`)처럼 복원 가치가 큰 값은 숨기지 않고 `VALUE / SUMMARY` 열에 바로 표시한다. 숨겨진 개수는 화면에 함께 알리며 `--all` 옵션으로 전체를 다시 볼 수 있다. 또한 Schema v1·v2 번들에서도 `processes`·`kernel_fds` 컬럼 유무를 확인해 `show objects`, `show code`, `show files`, `show timeline`, `show processes --tree`가 오류 없이 동작한다.
 
 ### 3.6 쿠버네티스 파드 상태 판정·오귀속 방지·다중 노드 연결 규칙
@@ -152,7 +155,7 @@ Go 바이너리는 함수 수천 개와 고루틴 수십 개가 기본 런타임
 
 - **기본 `show --out <DIR>`**: 단순 프로세스 목록(`pslist`) 대신 클러스터 노드 요약, 파드 인벤토리(`target`/`active`/`dead`), 각 파드의 워크로드와 메모리 전용 신호(`PodDump`, `unread_sock`, `unlinked/memfd`, `SLAB_RESIDUAL`), 수평 네트워크 연결 요약(`k8s_overview`)을 먼저 보여 준다.
 - **필터 상태 표시와 제목 대비**: `show pods --state dead`처럼 필터를 줬을 때는 무의미한 `target=0 · active=0`을 찍지 않고 `matched=N (state=dead)`만 보여 준다. 섹션 제목(`[...]`)은 굵은 밝은 흰색(`1;97`), 표 열 제목은 청록색(`cyan`)으로 구분한다.
-- **`analyze` 완료 출력**: 진행 중에는 한 줄 스피너(비대화형 출력에서는 5초 간격 단계 표기)만 내보내고, 끝나면 `[WORKLOAD_HIERARCHY]`를 통해 `Node -> Pod -> Container -> Process` 순서와 런타임·고루틴/Tokio/객체 개수를 정리해 보여 준다.
+- **`analyze` 진행 및 완료 출력**: 실행 중에는 `[INPUT_VALIDATION]` → `[KERNEL_ANALYSIS]`(7개 서브모드 진행 상태) → `[RUNTIME_ANALYSIS]`(`Node -> Pod -> Container -> Process` 런타임 식별·진행) → `[INDEXING_AND_CORRELATION]` 4단계로 현재 작업을 실시간 표시한다(비TTY 환경에서는 단계별 마일스톤과 10초 주기 요약 출력). 분석이 끝나면 긴 상세 트리 대신 전체 소요 시간, 결과 폴더, 파드 상태 합계(`Pods: target=... · active=... · dead=...`), 노드별 `[TARGET]`(전체)과 `[ACTIVE]`/`[DEAD]`(최대 4개 + 초과 개수) 요약만 간결하게 보여 준다. 세부 정보는 `show`, `show pods`, `show pod <UID>`로 이어서 조회한다.
 - **프로세스 트리 (`show processes --tree`)**: `reader.py`와 `renderers.py`의 `render_process_tree`가 v4 `analysis.db`에서 직접 `Node -> Pod` 묶음과 `ppid` 부모-자식 연결을 계산해 그린다.
 - **타임라인 (`show timeline`)**: 노드별 `KERN_BOOT_NS(<node>)`와 `CAPTURE_UTC`를 섞지 않는다. 기본 모드에서는 의미 없는 부팅 시점 잡음을 거르고 5초 안에 같은 종류가 몰린 이벤트를 묶어 핵심 흐름만 보여 주며, `--all`로 전체 원본 이벤트를 볼 수 있다.
 - **원문 무마스킹 + 제어 문자 안전 출력**: 포렌식 분석가가 환경변수(`environ`), 실행 인자(`argv`), 소켓/파일 복구 바이트 안의 비밀키·토큰·명령 문자열을 그대로 읽어야 하므로 값을 가리지 않고 원문 그대로 출력한다. 다만 터미널 화면을 깨뜨리거나 속일 수 있는 제어 문자(`\x1b`, `\r`, `\n`, 방향 제어 문자 등)는 `safe_text()`가 `\x1b` 형태 문자열로 바꿔 출력한다.

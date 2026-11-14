@@ -60,12 +60,39 @@ def missing_ranges(size, intervals):
     return result
 
 
+class _NonPresentUpperPTE(EvidenceError):
+    def __init__(self, message, shift):
+        super().__init__(message)
+        self.shift = shift
+
+
 class PageWalker:
     """Present four-level PTE walker over verified physical bytes, with raw evidence."""
     def __init__(self, case, evidence_stream):
         self.case, self.stream, self.entries = case, evidence_stream, {}
         self.table_pages = OrderedDict()
         self.max_table_pages = 4096  # At most 16 MiB, separate from evidence IDs.
+        self.data_pages = OrderedDict()
+        self.max_data_pages = 4096  # At most 16 MiB LRU for repeated shared physical pages.
+
+    def read_page(self, physical, length):
+        if length > PAGE:
+            spans = self.case.spans(physical, length)
+            data = self.case.read_physical(physical, length)
+            return spans, data, hashlib.sha256(data).hexdigest()
+        key = (physical, length)
+        cached = self.data_pages.get(key)
+        if cached is not None:
+            self.data_pages.move_to_end(key)
+            spans, data, digest = cached
+            return [dict(s) for s in spans], data, digest
+        spans = self.case.spans(physical, length)
+        data = self.case.read_physical(physical, length)
+        digest = hashlib.sha256(data).hexdigest()
+        self.data_pages[key] = (tuple(spans), data, digest)
+        if len(self.data_pages) > self.max_data_pages:
+            self.data_pages.popitem(last=False)
+        return [dict(s) for s in spans], data, digest
 
     def entry_bytes(self, address):
         base = address & ~(PAGE - 1)
@@ -90,9 +117,10 @@ class PageWalker:
             raw = self.entry_bytes(address)
             value = struct.unpack("<Q", raw)[0]
             identifier = len(self.entries)
-            record = {"id": identifier, "physical_address": hex(address), "bytes": 8,
-                      "raw_hex": raw.hex(), "physical_spans": self.case.spans(address, 8)}
-            self.stream.write(json.dumps(record) + "\n")
+            if self.stream is not None:
+                record = {"id": identifier, "physical_address": hex(address), "bytes": 8,
+                          "raw_hex": raw.hex(), "physical_spans": self.case.spans(address, 8)}
+                self.stream.write(json.dumps(record) + "\n")
             self.entries[address] = (value, identifier)
         return self.entries[address]
 
@@ -104,7 +132,11 @@ class PageWalker:
         for shift in (39, 30, 21, 12):
             entry, identifier = self.entry(table + ((virtual >> shift) & 511) * 8)
             proof.append(identifier)
-            require(entry & 1, f"Non-present PTE at level shift {shift}; evidence {identifier}")
+            if not (entry & 1):
+                msg = f"Non-present PTE at level shift {shift}; evidence {identifier}"
+                if shift > 12 and self.stream is None:
+                    raise _NonPresentUpperPTE(msg, shift)
+                raise EvidenceError(msg)
             require(entry & 4, f"Supervisor-only entry in user mapping; evidence {identifier}")
             require(shift != 39 or not entry & 128, "Reserved PML4 large-page bit")
             table = entry & 0x000FFFFFFFFFF000
@@ -293,10 +325,13 @@ def recover_group(group, walker, output, directory, budget, max_file_bytes, *, s
     # A large file can still have small, useful resident mapped ranges.
     remaining = max_file_bytes
     limited = False
+    has_unrecovered = False
     for mapping in group["mappings"]:
         start, end = int(mapping["start"], 16), int(mapping["end"], 16)
         base = mapping["file_offset_bytes"]
-        for displacement in range(0, max(0, min(end - start, group["size"] - base)), PAGE):
+        limit_disp = max(0, min(end - start, group["size"] - base))
+        displacement = 0
+        while displacement < limit_disp:
             offset, virtual = base + displacement, start + displacement
             length = min(PAGE, group["size"] - offset)
             if length > remaining:
@@ -310,23 +345,48 @@ def recover_group(group, walker, output, directory, budget, max_file_bytes, *, s
             budget["read_remaining"] -= length
             page = {"file_offset": offset, "virtual_address": hex(virtual), "bytes": length,
                     "vma_address": mapping["vma_address"], "status": "unavailable"}
+            physical = None
             try:
                 physical, trace = walker.walk(group["page_table_root_physical"], virtual)
-                page.update(physical_address=hex(physical), pte_evidence=trace,
-                            physical_spans=walker.case.spans(physical, length))
-                data = walker.case.read_physical(physical, length)
-                page.update(status="recovered", sha256=hashlib.sha256(data).hexdigest())
+                page.update(physical_address=hex(physical), pte_evidence=trace)
+                spans, data, digest = walker.read_page(physical, length)
+                page.update(physical_spans=spans, status="recovered", sha256=digest)
                 if offset not in blocks:
                     blocks[offset] = data
                 elif blocks[offset] != data:
                     variants = conflicts.setdefault(offset, [blocks[offset]])
                     if data not in variants:
                         variants.append(data)
-            except (EvidenceError, OSError) as exc:
+            except _NonPresentUpperPTE as exc:
+                has_unrecovered = True
+                if scan_only:
+                    next_va = ((virtual >> exc.shift) + 1) << exc.shift
+                    max_skip_disp = min(limit_disp, displacement + (next_va - virtual))
+                    if max_skip_disp < limit_disp:
+                        max_skip_disp = displacement + ((max_skip_disp - displacement) // PAGE) * PAGE
+                    extra_start = displacement + PAGE
+                    if extra_start < max_skip_disp:
+                        extra_bytes = max_skip_disp - extra_start
+                        if extra_bytes <= remaining and extra_bytes <= budget["read_remaining"]:
+                            remaining -= extra_bytes
+                            budget["read_remaining"] -= extra_bytes
+                            displacement = max_skip_disp
+                            continue
                 page["error"] = str(exc)
-            group["pages"].append(page)
+            except (EvidenceError, OSError) as exc:
+                has_unrecovered = True
+                if physical is not None and "physical_spans" not in page:
+                    try:
+                        page["physical_spans"] = walker.case.spans(physical, length)
+                    except (EvidenceError, OSError):
+                        pass
+                page["error"] = str(exc)
+            if not scan_only or page["status"] == "recovered":
+                group["pages"].append(page)
+            displacement += PAGE
         if limited:
             break
+    group["_has_unrecovered"] = has_unrecovered
     group["per_file_read_limit_reached"] = limited
     group["examined_bytes"] = max_file_bytes - remaining
     export_group(group, blocks, conflicts, output, directory, budget["output_remaining"], scan_only=scan_only)
@@ -346,18 +406,34 @@ def recover_all(backend, output, *, max_tasks=200000, max_vmas=1000000,
     counts, summaries = Counter(), []
     # Generic small-file-first ordering keeps small files reachable under a bounded export budget.
     groups.sort(key=lambda g: (g["size"], g["host_pid"], g["inode_address"]))
-    with (output / "pte-evidence.jsonl").open("x", encoding="utf-8", buffering=1024 * 1024) as evidence:
+    any_group_partial = False
+    with (nullcontext(None) if scan_only else (output / "pte-evidence.jsonl").open("x", encoding="utf-8", buffering=1024 * 1024)) as evidence:
         walker = PageWalker(backend.case, evidence)
         for index, group in enumerate(groups):
             directory = Path("files") / f"file-{index:06d}"
-            (output / directory).mkdir()
+            if not scan_only:
+                (output / directory).mkdir()
             recover_group(group, walker, output, directory, budget, max_file_bytes, scan_only=scan_only)
-            relative = directory / "report.json"
-            save_json(output / relative, group)
+            has_unrecovered = bool(group.pop("_has_unrecovered", False))
+            if (
+                group["status"] in ("output_limit", "file_size_limit", "conflicting_mapped_content")
+                or group["issues"]
+                or has_unrecovered
+                or any(p["status"] != "recovered" for p in group["pages"])
+            ):
+                any_group_partial = True
+            write_detail = (not scan_only) or bool(group["exports"])
+            if write_detail:
+                (output / directory).mkdir(exist_ok=True)
+                relative = directory / "report.json"
+                save_json(output / relative, group)
+                report_ref = relative.as_posix()
+            else:
+                report_ref = "files.jsonl"
             summary = {key: group[key] for key in ("host_pid", "comm", "inode_address", "inode", "device", "paths",
                 "unlinked_inode", "size", "status", "recovered_bytes", "output_bytes", "complete_file",
-                "examined_bytes", "per_file_read_limit_reached")}
-            summary["report"] = relative.as_posix()
+                "examined_bytes", "per_file_read_limit_reached", "missing_file_ranges", "exports")}
+            summary["report"] = report_ref
             summary["file_identity"] = group.get("file_identity")
             summaries.append(summary)
             counts[group["status"]] += 1
@@ -367,9 +443,7 @@ def recover_all(backend, output, *, max_tasks=200000, max_vmas=1000000,
         pte_count = len(walker.entries)
     partial = bool(backend.case.manifest["status"] != "complete_for_policy"
                    or traversal["task_walk_issues"] or any(p["status"] == "partial" for p in processes)
-                   or any(g["status"] in ("output_limit", "file_size_limit", "conflicting_mapped_content")
-                          or g["issues"] or any(p["status"] != "recovered" for p in g["pages"])
-                          for g in groups))
+                   or any_group_partial)
     report = {"schema": 1, "tool": "mapped_file_recovery", "status": "partial_scan" if partial else "scan_completed",
         "input": backend.case.provenance(), "decoder": backend.provenance(), "pid_input": None,
         "mode": "scan_only" if scan_only else "export", "content_saved": not scan_only,

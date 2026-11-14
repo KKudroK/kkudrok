@@ -105,6 +105,13 @@ def runtime_document(state):
     unreachable = set(state.graph['unreachable'])
     return dict(
         status=state.status, profile=state.profile, layers=state.layers, issues=state.issues,
+        type_scope=dict(
+            format_family=getattr(state.functions, 'format_family', None),
+            fmt_arguments='layout candidates; erased values and rendered output unresolved',
+            mutex='profiled Mutex<String> payload candidates; lock and poison state unknown',
+            arc_rc='reference-count candidates; Arc versus Rc not established',
+            hashmap='RawTable candidates in recognized allocations; arbitrary allocators not established',
+            child='pid correlation and raw profiled descriptor fields; FD identity not established'),
         threads=[dict(tid=t.tid, name=t.name, leader=t.leader, syscall=t.syscall,
                       syscall_args=[hex(a) for a in t.syscall_args],
                       stack=dict(start=hex(t.stack[0]), end=hex(t.stack[1]), path=t.stack[2]) if t.stack else None,

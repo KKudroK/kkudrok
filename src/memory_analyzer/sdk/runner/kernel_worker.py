@@ -34,9 +34,14 @@ def _run(config_path):
     cfg["poddump_core_dirs"] = list(dict.fromkeys([*manifests, *cfg["poddump_core_dirs"]]))
     pids = cfg["pids"]
 
+    import os
+
+    progress_path = root / "cache/kernel_progress.json"
+    os.environ["KKUDROK_KERNEL_PROGRESS_FILE"] = str(progress_path)
+
     # Worker's only writable roots are supplied output paths; inputs stay read-only.
     def run(mode, output, extra):
-        atomic_json(root / "cache/kernel_progress.json", {"stage": mode, "status": "running", "updated_at": now()})
+        atomic_json(progress_path, {"stage": mode, "status": "running", "updated_at": now()})
         try:
             rc = kernel_main([mode, *common, "-o", str(output), *extra])
             envelope = load_json(output / "result.json") if (output / "result.json").is_file() else None
@@ -108,12 +113,22 @@ def _run(config_path):
     if "forensics" in selected and pids:
         from kernel_analyzer.forensics.shared import preparation_scope
 
-        with preparation_scope():
-            run(
-                "forensics",
-                root / "details/kernel_forensics",
-                [*manifest_flags, *pid_flags, *core_flags],
-            )
+        rel_report = reports.get("relations") or reports.get("identity")
+        prev_rel_env = os.environ.get("KKUDROK_RELATIONS_REPORT")
+        if rel_report:
+            os.environ["KKUDROK_RELATIONS_REPORT"] = str(rel_report)
+        try:
+            with preparation_scope():
+                run(
+                    "forensics",
+                    root / "details/kernel_forensics",
+                    [*manifest_flags, *pid_flags, *core_flags],
+                )
+        finally:
+            if prev_rel_env is None:
+                os.environ.pop("KKUDROK_RELATIONS_REPORT", None)
+            else:
+                os.environ["KKUDROK_RELATIONS_REPORT"] = prev_rel_env
     atomic_json(root / "details/kernel_worker_result.json", {
         "modules": modules, "reports": reports, "acceleration": backend_info(),
     })

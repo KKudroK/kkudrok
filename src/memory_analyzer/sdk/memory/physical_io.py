@@ -2,9 +2,13 @@
 from __future__ import annotations
 import bisect
 import mmap
+import os
 import struct
+import threading
 from pathlib import Path
 LIME_HEADER = struct.Struct("<IIQQQ")
+_SPARSE_CACHE_LOCK = threading.RLock()
+_SPARSE_INDEX_CACHE: dict[tuple, tuple[int, tuple, tuple, tuple]] = {}
 
 class AnalysisError(RuntimeError):
     """An unavailable byte, unsupported layout, or inconsistent structure."""
@@ -18,7 +22,8 @@ class SparseLime:
     """Read-only mmap plus physical extent index; omitted pages stay missing."""
 
     def __init__(self, path: Path):
-        self.file = path.open('rb')
+        resolved = Path(path).resolve()
+        self.file = resolved.open('rb')
         self.mem: mmap.mmap | None = None
         self.ranges: list[tuple[int, int, int]] = []
         self.starts: list[int] = []
@@ -29,7 +34,17 @@ class SparseLime:
                       'string_search_bytes': 0, 'bootstrap_scan_bytes': 0,
                       'bootstrap_candidates_checked': 0}
         try:
+            st = os.fstat(self.file.fileno())
+            cache_key = (str(resolved), st.st_size, st.st_mtime_ns)
             self.mem = mmap.mmap(self.file.fileno(), 0, access=mmap.ACCESS_READ)
+            with _SPARSE_CACHE_LOCK:
+                cached = _SPARSE_INDEX_CACHE.get(cache_key)
+            if cached is not None and cached[0] == len(self.mem):
+                _, c_ranges, c_starts, c_file_starts = cached
+                self.ranges = list(c_ranges)
+                self.starts = list(c_starts)
+                self.file_starts = list(c_file_starts)
+                return
             offset = 0
             while offset < len(self.mem):
                 if offset + LIME_HEADER.size > len(self.mem):
@@ -49,6 +64,15 @@ class SparseLime:
                 offset = next_offset
             if not self.ranges:
                 raise AnalysisError('Empty LiME image')
+            with _SPARSE_CACHE_LOCK:
+                if len(_SPARSE_INDEX_CACHE) >= 8:
+                    _SPARSE_INDEX_CACHE.pop(next(iter(_SPARSE_INDEX_CACHE)), None)
+                _SPARSE_INDEX_CACHE[cache_key] = (
+                    len(self.mem),
+                    tuple(self.ranges),
+                    tuple(self.starts),
+                    tuple(self.file_starts),
+                )
         except BaseException:
             self.close()
             raise

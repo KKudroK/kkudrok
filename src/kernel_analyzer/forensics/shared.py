@@ -205,14 +205,51 @@ def preparation_cache():
     return _preparation.get()
 
 
+class _BorrowedMemory:
+    def __init__(self, inner):
+        self._inner = inner
+
+    def close(self):
+        return None
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
+_FILE_HASH_CACHE: dict[tuple, str] = {}
+
+
+def _cached_sha256(path: Path) -> str:
+    path = Path(path).resolve()
+    ident = file_identity(path)
+    key = (
+        str(path),
+        ident.get("size"),
+        ident.get("mtime_ns"),
+        ident.get("ctime_ns"),
+    )
+    digest = _FILE_HASH_CACHE.get(key)
+    if digest is None:
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if len(_FILE_HASH_CACHE) >= 32:
+            _FILE_HASH_CACHE.clear()
+        _FILE_HASH_CACHE[key] = digest
+    return digest
+
+
 @contextmanager
 def preparation_scope():
-    """Reuse ISF decoding within one worker only; never share mutable readers."""
-    state = {}
+    """Reuse ISF decoding and bootstrapped capture state within one worker."""
+    state = {"captures": {}}
     token = _preparation.set(state)
     try:
         yield
     finally:
+        for cap in state.get("captures", {}).values():
+            try:
+                cap["memory"].close()
+            except Exception:  # noqa: BLE001 -- best-effort scope teardown
+                pass
         state.clear()
         _preparation.reset(token)
 
@@ -252,17 +289,45 @@ def open_capture(dump_path,isf_path,fields,symbols=SYMBOLS):
     dump_path=Path(dump_path);isf_path=Path(isf_path)
     base_layout,layout=_capture_layouts(isf_path, fields, symbols)
     cache=Cache(None)
+    state=_preparation.get()
+    dump_ident=file_identity(dump_path)
+    isf_ident=file_identity(isf_path)
+    if state is not None:
+        captures = state.setdefault("captures", {})
+        cap_key = (
+            str(dump_path.resolve()),
+            dump_ident.get("size"),
+            dump_ident.get("mtime_ns"),
+            str(isf_path.resolve()),
+            isf_ident.get("size"),
+            isf_ident.get("mtime_ns"),
+        )
+        cap = captures.get(cap_key)
+        if cap is None:
+            memory = SparseLime(dump_path)
+            try:
+                kernel, _ = bootstrap(memory, base_layout, cache, {"dump": dump_ident, "isf": isf_ident})
+            except BaseException:
+                memory.close()
+                raise
+            cap = {"memory": memory, "kernel": kernel}
+            captures[cap_key] = cap
+        return _BorrowedMemory(cap["memory"]), base_layout, layout, Reader(cap["kernel"], layout)
     memory=SparseLime(dump_path)
     try:
-        kernel,_=bootstrap(memory,base_layout,cache,{'dump':file_identity(dump_path),'isf':file_identity(isf_path)})
+        kernel,_=bootstrap(memory,base_layout,cache,{'dump':dump_ident,'isf':isf_ident})
         return memory,base_layout,layout,Reader(kernel,layout)
     except BaseException:memory.close();raise
 
 def source_metadata(dump_path,isf_path,reader,script):
     dump_path=Path(dump_path);isf_path=Path(isf_path)
+    dep_paths = [
+        Path(__file__),
+        *[Path(__file__).parent.parent/'relations'/name
+          for name in ['kernel_io.py','memory_context.py','process_files.py','process_activity.py']],
+    ]
     return {'dump':file_identity(dump_path),'isf':file_identity(isf_path),'analyzer':str(Path(script).resolve()),
-            'analyzer_sha256':hashlib.sha256(Path(script).read_bytes()).hexdigest(),'kernel_slide':hex(reader.base.slide),
-            'dependency_sha256':{str(path.relative_to(Path(__file__).parent.parent)):hashlib.sha256(path.read_bytes()).hexdigest()
-                                 for path in [Path(__file__),*[Path(__file__).parent.parent/'relations'/name
-                                                               for name in ['kernel_io.py','memory_context.py','process_files.py','process_activity.py']]]},
+            'analyzer_sha256':_cached_sha256(Path(script)),'kernel_slide':hex(reader.base.slide),
+            'dependency_sha256':{str(path.relative_to(Path(__file__).parent.parent)):_cached_sha256(path)
+                                 for path in dep_paths},
             'scope':'Captured current state; no live reads, external baseline replacement, or attack attribution.'}

@@ -6,11 +6,13 @@ one backend. A failure in one target is recorded for that target and the
 others continue.
 """
 
-from concurrent.futures import ThreadPoolExecutor
+import os
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from pathlib import Path
 
 from ..contracts import EngineResult
 from ..engine_contracts import EvidenceRecord, ResultBatch
-from ..util import SDKError, now
+from ..util import SDKError, atomic_json, now
 from .go_runtime.adapter import GoBackend
 from .identify import identify_runtime
 from .native_runtime.adapter import NativeBackend
@@ -18,45 +20,167 @@ from .rust_runtime.adapter import RustBackend
 from .target_backend import failed_outcome, join_outcomes
 from .unsupported_runtime import UnsupportedManagedBackend
 
+_BUILTIN_BACKEND_TYPES = (GoBackend, RustBackend, NativeBackend, UnsupportedManagedBackend)
+
+
+def _build_backends():
+    return {
+        backend.runtime: backend
+        for backend in (
+            GoBackend(),
+            RustBackend(),
+            NativeBackend(),
+            UnsupportedManagedBackend("python"),
+            UnsupportedManagedBackend("jvm"),
+            UnsupportedManagedBackend("nodejs"),
+            UnsupportedManagedBackend("dotnet"),
+            UnsupportedManagedBackend("pypy"),
+        )
+    }
+
+
+def _write_target_progress(progress_dir, **event):
+    if not progress_dir:
+        return
+    pdir = Path(progress_dir)
+    tid = event.get("target_id") or "engine"
+    safe_tid = "".join(c if c.isalnum() or c in "-_." else "_" for c in str(tid))
+    atomic_json(pdir / f"{safe_tid}.json", {**event, "updated_at": now()})
+
+
+def _analyze_target_worker(target, folder, progress_dir=None):
+    folder = Path(folder)
+    if folder.exists():
+        raise SDKError("output_exists", f"Runtime target output already exists: {folder}")
+    _write_target_progress(
+        progress_dir,
+        stage="runtime_target_started",
+        target_id=target.target_id,
+        host_pid=target.host_pid,
+        pod_uid=target.pod_uid,
+        pod_name=target.pod_name,
+        pod_namespace=target.pod_namespace,
+        container_id=target.container_id,
+        container_name=target.container_name,
+    )
+    try:
+        identity = identify_runtime(target)
+    except Exception as exc:  # noqa: BLE001 -- isolate target failures; preserve traceback and peers
+        outcome = failed_outcome(target, exc, None, "runtime_identification")
+        _write_target_progress(
+            progress_dir,
+            stage="runtime_target_finished",
+            target_id=target.target_id,
+            host_pid=target.host_pid,
+            pod_uid=target.pod_uid,
+            pod_name=target.pod_name,
+            pod_namespace=target.pod_namespace,
+            container_id=target.container_id,
+            container_name=target.container_name,
+            status=outcome.status,
+        )
+        return outcome
+    kind = identity["kind"]
+    version = identity.get("version")
+    _write_target_progress(
+        progress_dir,
+        stage="runtime_identified",
+        target_id=target.target_id,
+        host_pid=target.host_pid,
+        pod_uid=target.pod_uid,
+        pod_name=target.pod_name,
+        pod_namespace=target.pod_namespace,
+        container_id=target.container_id,
+        container_name=target.container_name,
+        runtime=kind,
+        version=version,
+    )
+    backends = _build_backends()
+    backend = backends.get(kind) or UnsupportedManagedBackend(kind)
+    outcome = backend.analyze_target(target, folder, identity)
+    outcome.errors = [{**error, "runtime": kind} for error in outcome.errors]
+    _write_target_progress(
+        progress_dir,
+        stage="runtime_target_finished",
+        target_id=target.target_id,
+        host_pid=target.host_pid,
+        pod_uid=target.pod_uid,
+        pod_name=target.pod_name,
+        pod_namespace=target.pod_namespace,
+        container_id=target.container_id,
+        container_name=target.container_name,
+        runtime=kind,
+        version=version,
+        status=outcome.status,
+    )
+    return outcome
+
 
 class RuntimeDispatchAdapter:
     name = "runtime"
 
     def __init__(self):
-        self.backends = {
-            backend.runtime: backend
-            for backend in (
-                GoBackend(),
-                RustBackend(),
-                NativeBackend(),
-                UnsupportedManagedBackend("python"),
-                UnsupportedManagedBackend("jvm"),
-                UnsupportedManagedBackend("nodejs"),
-                UnsupportedManagedBackend("dotnet"),
-                UnsupportedManagedBackend("pypy"),
-            )
-        }
+        self.backends = _build_backends()
 
     def _run_one(self, target, folder, memory):
         if folder.exists():
             raise SDKError("output_exists", f"Runtime target output already exists: {folder}")
+        memory.report_progress(
+            stage="runtime_target_started",
+            target_id=target.target_id,
+            host_pid=target.host_pid,
+            pod_uid=target.pod_uid,
+            pod_name=target.pod_name,
+            pod_namespace=target.pod_namespace,
+            container_id=target.container_id,
+            container_name=target.container_name,
+        )
         try:
             identity = identify_runtime(target)
         except Exception as exc:  # noqa: BLE001 -- isolate target failures; preserve traceback and peers
-            return failed_outcome(target, exc, None, "runtime_identification")
+            outcome = failed_outcome(target, exc, None, "runtime_identification")
+            memory.report_progress(
+                stage="runtime_target_finished",
+                target_id=target.target_id,
+                host_pid=target.host_pid,
+                pod_uid=target.pod_uid,
+                pod_name=target.pod_name,
+                pod_namespace=target.pod_namespace,
+                container_id=target.container_id,
+                container_name=target.container_name,
+                status=outcome.status,
+            )
+            return outcome
         kind = identity["kind"]
+        version = identity.get("version")
         memory.report_progress(
             stage="runtime_identified",
             target_id=target.target_id,
             host_pid=target.host_pid,
             pod_uid=target.pod_uid,
+            pod_name=target.pod_name,
+            pod_namespace=target.pod_namespace,
             container_id=target.container_id,
+            container_name=target.container_name,
             runtime=kind,
-            version=identity.get("version"),
+            version=version,
         )
         backend = self.backends.get(kind) or UnsupportedManagedBackend(kind)
         outcome = backend.analyze_target(target, folder, identity)
         outcome.errors = [{**error, "runtime": kind} for error in outcome.errors]
+        memory.report_progress(
+            stage="runtime_target_finished",
+            target_id=target.target_id,
+            host_pid=target.host_pid,
+            pod_uid=target.pod_uid,
+            pod_name=target.pod_name,
+            pod_namespace=target.pod_namespace,
+            container_id=target.container_id,
+            container_name=target.container_name,
+            runtime=kind,
+            version=version,
+            status=outcome.status,
+        )
         return outcome
 
     def run(self, context, memory, request):
@@ -78,17 +202,39 @@ class RuntimeDispatchAdapter:
             t = targets[0]
             outcomes = [self._run_one(t, request.output_dir / f"p{t.host_pid}_s{t.starttime_ticks}", memory)]
         else:
-            with ThreadPoolExecutor(max_workers=min(4, len(targets)), thread_name_prefix="rt_target") as pool:
-                futures = [
-                    pool.submit(
-                        self._run_one,
-                        target,
-                        request.output_dir / f"p{target.host_pid}_s{target.starttime_ticks}",
-                        memory,
-                    )
-                    for target in targets
-                ]
-                outcomes = [fut.result() for fut in futures]
+            progress_dir = getattr(memory, "progress_dir", None)
+            use_processes = (
+                type(self) is RuntimeDispatchAdapter
+                and all(isinstance(b, _BUILTIN_BACKEND_TYPES) for b in self.backends.values())
+            )
+            if use_processes:
+                workers = min(len(targets), max(2, min(4, os.cpu_count() or 4)))
+                try:
+                    with ProcessPoolExecutor(max_workers=workers) as pool:
+                        futures = [
+                            pool.submit(
+                                _analyze_target_worker,
+                                target,
+                                request.output_dir / f"p{target.host_pid}_s{target.starttime_ticks}",
+                                progress_dir,
+                            )
+                            for target in targets
+                        ]
+                        outcomes = [fut.result() for fut in futures]
+                except (OSError, PermissionError):
+                    use_processes = False
+            if not use_processes:
+                with ThreadPoolExecutor(max_workers=min(4, len(targets)), thread_name_prefix="rt_target") as pool:
+                    futures = [
+                        pool.submit(
+                            self._run_one,
+                            target,
+                            request.output_dir / f"p{target.host_pid}_s{target.starttime_ticks}",
+                            memory,
+                        )
+                        for target in targets
+                    ]
+                    outcomes = [fut.result() for fut in futures]
         return join_outcomes(self.name, started, outcomes)
 
     def link_results(self, context, reader, request):

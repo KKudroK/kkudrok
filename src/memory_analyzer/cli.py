@@ -323,12 +323,13 @@ def main(argv=None):
             else:
                 raise SDKError("invalid_argument", "--isf count must be 1 or match the number of --kernel-dump flags.")
 
-            progress = ProgressDisplay(color=args.color, quiet=args.quiet)
+            progress = ProgressDisplay(color=args.color, quiet=args.quiet or args.json)
             try:
+                progress.start(("runtime", "kernel"), header=not args.json)
+                progress({"stage": "validating_inputs", "node_count": len(kernel_dumps)})
                 if len(kernel_dumps) >= 2:
                     from .sdk.runner.cluster_pipeline import analyze_cluster
 
-                    progress.start(("runtime", "kernel"), header=not args.json)
                     result = analyze_cluster(
                         list(zip(kernel_dumps, isf_per_kernel)),
                         list(args.pod_manifest),
@@ -359,8 +360,10 @@ def main(argv=None):
                         timeout_seconds=args.timeout,
                         allow_empty_pods=True,
                     )
-                    progress.start(req.engines, header=not args.json)
                     result = sdk.analyze(req, progress=progress)
+            except BaseException as exc:
+                progress({"stage": "failed", "code": getattr(exc, "code", type(exc).__name__)})
+                raise
             finally:
                 progress.close()
             summary = None if args.json else sdk.get_run_status(result.output_dir)

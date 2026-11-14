@@ -9,7 +9,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
-from kernel_analyzer.common.capture import DumpCase
 from kernel_analyzer.relations.kernel_io import choose_isf
 
 from ..contracts import AnalysisRequest, AnalysisResult
@@ -49,35 +48,79 @@ def analyze_cluster(
     if out.exists():
         raise SDKError("output_exists", "결과 폴더가 이미 있습니다. 새 경로를 지정하세요.")
 
+    if progress:
+        progress({
+            "stage": "cluster_validating_inputs",
+            "node_count": len(kernel_specs),
+            "updated_at": now(),
+        })
+
     # 1. Inspect each KernelDump's (node, boot_id) and resolve its ISF before writing anything.
+    def _inspect_node(idx: int, kdir: Path, sym: Path) -> dict[str, Any]:
+        p = Path(kdir).resolve(strict=True)
+        directory = p.parent if p.is_file() else p
+        manifest_path = directory / "manifest.json"
+        if not manifest_path.is_file() or manifest_path.stat().st_size > 16 * 1024 * 1024:
+            raise SDKError("invalid_kernel_capture", f"KernelDump manifest가 없거나 크기가 잘못되었습니다: {kdir}")
+        km = load_json(manifest_path, 16 * 1024 * 1024)
+        if not isinstance(km, dict) or km.get("schema") != 2 or km.get("tool") != "kerneldump":
+            raise SDKError("invalid_kernel_capture", f"유효한 KernelDump schema 2 manifest가 아닙니다: {kdir}")
+        if km.get("scope") not in ("kernel-focused", "full-ram"):
+            raise SDKError("invalid_kernel_capture", f"지원하지 않는 KernelDump scope입니다: {kdir}")
+        status = km.get("status")
+        if status == "failed":
+            raise SDKError("failed_kernel_capture", f"실패한 KernelDump 수집본입니다: {kdir}")
+        if status not in ("complete_for_policy", "partial"):
+            raise SDKError("invalid_kernel_capture", f"KernelDump status가 잘못되었습니다: {kdir}")
+        artifact = km.get("artifact")
+        if artifact not in ("memory.lime", "memory.lime.partial"):
+            raise SDKError("invalid_kernel_capture", f"KernelDump artifact 이름이 잘못되었습니다: {kdir}")
+        image = (directory / artifact).resolve(strict=True)
+        if p.is_file() and p != image:
+            raise SDKError("invalid_kernel_capture", f"요청한 파일이 manifest의 LiME artifact가 아닙니다: {kdir}")
+        ledger = (directory / "ranges.jsonl").resolve(strict=True)
+        if image.parent != directory or ledger.parent != directory:
+            raise SDKError("invalid_kernel_capture", f"KernelDump 입력 파일은 수집 폴더 안에 있어야 합니다: {kdir}")
+        src = km.get("source") or {}
+        node, boot = src.get("node"), src.get("boot_id")
+        if not isinstance(node, str) or not node or not isinstance(boot, str) or not boot:
+            raise SDKError("missing_capture_identity", f"KernelDump의 node/boot_id가 없습니다: {kdir}")
+        isf = choose_isf(Path(sym).resolve(strict=True), km)
+        return {
+            "index": idx,
+            "node_name": node,
+            "boot_id": boot,
+            "kernel_dump_dir": p,
+            "isf_path": isf.resolve(),
+            "manifests": [],
+            "started_at": km.get("start_ns"),
+            "ended_at": km.get("end_ns"),
+            "scope": km.get("scope") or "unknown",
+        }
+
+    inspected: list[dict[str, Any] | None] = [None] * len(kernel_specs)
+    with ThreadPoolExecutor(max_workers=min(4, len(kernel_specs)), thread_name_prefix="kk_validate") as pool:
+        futs = [pool.submit(_inspect_node, idx, kdir, sym) for idx, (kdir, sym) in enumerate(kernel_specs)]
+        for fut in as_completed(futs):
+            rec = fut.result()
+            inspected[rec["index"]] = rec
+            if progress:
+                progress({
+                    "stage": "cluster_validating_node",
+                    "node_name": rec["node_name"],
+                    "boot_id": rec["boot_id"],
+                    "isf_name": rec["isf_path"].name,
+                    "updated_at": now(),
+                })
+
     nodes_meta: list[dict[str, Any]] = []
     slugs: set[str] = set()
     by_identity: dict[tuple[str, str], int] = {}
-    for idx, (kdir, sym) in enumerate(kernel_specs):
-        case = DumpCase(Path(kdir), verify_hashes=verify_hashes)
-        try:
-            km = case.manifest
-            src = km.get("source") or {}
-            node, boot = src.get("node"), src.get("boot_id")
-            if not node or not boot:
-                raise SDKError("missing_capture_identity", f"KernelDump의 node/boot_id가 없습니다: {kdir}")
-            isf = choose_isf(Path(sym).resolve(strict=True), km)
-            slug = _safe_slug(node, slugs)
-            by_identity[(node, boot)] = idx
-            nodes_meta.append({
-                "index": idx,
-                "node_name": node,
-                "boot_id": boot,
-                "slug": slug,
-                "kernel_dump_dir": Path(kdir).resolve(),
-                "isf_path": isf.resolve(),
-                "manifests": [],
-                "started_at": km.get("start_ns"),
-                "ended_at": km.get("end_ns"),
-                "scope": km.get("scope") or "unknown",
-            })
-        finally:
-            case.close()
+    for rec in inspected:
+        assert rec is not None
+        rec["slug"] = _safe_slug(rec["node_name"], slugs)
+        by_identity[(rec["node_name"], rec["boot_id"])] = rec["index"]
+        nodes_meta.append(rec)
 
     # 2. Match every supplied PodDump manifest strictly by (node, boot_id).
     for mp in poddump_manifests:
@@ -89,6 +132,21 @@ def analyze_cluster(
                 f"PodDump manifest의 node/boot_id ({ident[0]}, {ident[1]})와 일치하는 KernelDump가 없습니다: {mp}",
             )
         nodes_meta[by_identity[ident]]["manifests"].append(Path(mp).resolve())
+
+    if progress:
+        progress({
+            "stage": "cluster_inputs_validated",
+            "nodes": [
+                {
+                    "node_name": m["node_name"],
+                    "boot_id": m["boot_id"],
+                    "isf_name": m["isf_path"].name,
+                    "manifest_count": len(m["manifests"]),
+                }
+                for m in nodes_meta
+            ],
+            "updated_at": now(),
+        })
 
     out.mkdir(parents=True)
     nodes_root = out / "nodes"
@@ -143,6 +201,8 @@ def analyze_cluster(
             node_durations[idx] = elapsed_s
 
     # 4. Aggregate into unified root Schema v4 analysis.db.
+    if progress:
+        progress({"stage": "cluster_merging", "node_count": len(nodes_meta), "updated_at": now()})
     from importlib.resources import files
 
     root_db = out / "analysis.db"
@@ -159,7 +219,8 @@ def analyze_cluster(
             )
             node_summaries = []
             for meta in nodes_meta:
-                node_out = nodes_root / meta["slug"]
+                slug = meta["slug"]
+                node_out = nodes_root / slug
                 sub_con = sqlite3.connect(node_out / "analysis.db")
                 sub_con.row_factory = sqlite3.Row
                 try:
@@ -172,13 +233,13 @@ def analyze_cluster(
                         node_summaries.append(summary)
 
                     # Copy inputs, artifacts, and record_refs first to satisfy foreign keys.
-                    for r in sub_con.execute("SELECT * FROM inputs"):
-                        conn.execute(
-                            "INSERT OR IGNORE INTO inputs(input_id, run_id, input_kind, file_path, sha256, "
-                            "size_bytes, captured_started_at, captured_ended_at, capture_status) "
-                            "VALUES(?,?,?,?,?,?,?,?,?)",
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO inputs(input_id, run_id, input_kind, file_path, sha256, "
+                        "size_bytes, captured_started_at, captured_ended_at, capture_status) "
+                        "VALUES(?,?,?,?,?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['input_id']}",
+                                f"{slug}:{r['input_id']}",
                                 run_id,
                                 r["input_kind"],
                                 r["file_path"],
@@ -187,38 +248,44 @@ def analyze_cluster(
                                 r["captured_started_at"],
                                 r["captured_ended_at"],
                                 r["capture_status"],
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM artifacts"):
-                        conn.execute(
-                            "INSERT OR IGNORE INTO artifacts(path, kind, sha256, size_bytes) VALUES(?,?,?,?)",
-                            (f"nodes/{meta['slug']}/{r['path']}", r["kind"], r["sha256"], r["size_bytes"]),
-                        )
-                    for r in sub_con.execute("SELECT * FROM record_refs"):
-                        conn.execute(
-                            "INSERT OR IGNORE INTO record_refs(record_id, kind, engine, target_id, input_id, "
-                            "path, byte_offset, byte_length, sha256, source_file, source_pointer, schema_version) "
-                            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                            )
+                            for r in sub_con.execute("SELECT * FROM inputs")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO artifacts(path, kind, sha256, size_bytes) VALUES(?,?,?,?)",
+                        [
+                            (f"nodes/{slug}/{r['path']}", r["kind"], r["sha256"], r["size_bytes"])
+                            for r in sub_con.execute("SELECT * FROM artifacts")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO record_refs(record_id, kind, engine, target_id, input_id, "
+                        "path, byte_offset, byte_length, sha256, source_file, source_pointer, schema_version) "
+                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['record_id']}",
+                                f"{slug}:{r['record_id']}",
                                 r["kind"],
                                 r["engine"],
-                                f"{meta['slug']}:{r['target_id']}" if r["target_id"] else None,
-                                f"{meta['slug']}:{r['input_id']}" if r["input_id"] else None,
-                                f"nodes/{meta['slug']}/{r['path']}",
+                                f"{slug}:{r['target_id']}" if r["target_id"] else None,
+                                f"{slug}:{r['input_id']}" if r["input_id"] else None,
+                                f"nodes/{slug}/{r['path']}",
                                 r["byte_offset"],
                                 r["byte_length"],
                                 r["sha256"],
                                 r["source_file"],
                                 r["source_pointer"],
                                 r["schema_version"],
-                            ),
-                        )
+                            )
+                            for r in sub_con.execute("SELECT * FROM record_refs")
+                        ],
+                    )
 
                     # Copy key indexed tables into cluster root with unique prefixes.
-                    for r in sub_con.execute("SELECT * FROM capture_nodes"):
-                        conn.execute(
-                            "INSERT OR REPLACE INTO capture_nodes VALUES(?,?,?,?,?,?,?,?,?,?)",
+                    conn.executemany(
+                        "INSERT OR REPLACE INTO capture_nodes VALUES(?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
                                 r["node_id"],
                                 r["node_name"],
@@ -229,25 +296,25 @@ def analyze_cluster(
                                 r["capture_policy"],
                                 r["atomic"],
                                 r["poddump_count"],
-                                f"nodes/{meta['slug']}",
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM pod_inventory"):
-                        conn.execute(
-                            "INSERT OR REPLACE INTO pod_inventory VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                            tuple(r),
-                        )
-                    for r in sub_con.execute("SELECT * FROM processes"):
-                        pkey = f"{meta['slug']}:{r['process_key']}"
-                        conn.execute(
-                            "INSERT OR IGNORE INTO processes(process_key, target_id, host_pid, host_tgid, "
-                            "task_address, ppid, comm, starttime_ticks, pod_uid, container_id, container_name, "
-                            "cgroup_path, core_input_id, pod_name, pod_namespace, match_status, runtime_family, "
-                            "detail_file, json_pointer, node_name, runtime_kind, runtime_version) "
-                            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                f"nodes/{slug}",
+                            )
+                            for r in sub_con.execute("SELECT * FROM capture_nodes")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT OR REPLACE INTO pod_inventory VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [tuple(r) for r in sub_con.execute("SELECT * FROM pod_inventory")],
+                    )
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO processes(process_key, target_id, host_pid, host_tgid, "
+                        "task_address, ppid, comm, starttime_ticks, pod_uid, container_id, container_name, "
+                        "cgroup_path, core_input_id, pod_name, pod_namespace, match_status, runtime_family, "
+                        "detail_file, json_pointer, node_name, runtime_kind, runtime_version) "
+                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
-                                pkey,
-                                f"{meta['slug']}:{r['target_id']}" if r["target_id"] else None,
+                                f"{slug}:{r['process_key']}",
+                                f"{slug}:{r['target_id']}" if r["target_id"] else None,
                                 r["host_pid"],
                                 r["host_tgid"],
                                 r["task_address"],
@@ -258,39 +325,43 @@ def analyze_cluster(
                                 r["container_id"],
                                 r["container_name"],
                                 r["cgroup_path"],
-                                f"{meta['slug']}:{r['core_input_id']}" if r["core_input_id"] else None,
+                                f"{slug}:{r['core_input_id']}" if r["core_input_id"] else None,
                                 r["pod_name"],
                                 r["pod_namespace"],
                                 r["match_status"],
                                 r["runtime_family"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["json_pointer"],
                                 meta["node_name"],
                                 r["runtime_kind"],
                                 r["runtime_version"],
-                            ),
-                        )
+                            )
+                            for r in sub_con.execute("SELECT * FROM processes")
+                        ],
+                    )
                     if "process_sections" in sub_tables:
-                        for r in sub_con.execute("SELECT * FROM process_sections"):
-                            conn.execute(
-                                "INSERT OR IGNORE INTO process_sections(process_key, section, engine, record_id, status) "
-                                "VALUES(?,?,?,?,?)",
+                        conn.executemany(
+                            "INSERT OR IGNORE INTO process_sections(process_key, section, engine, record_id, status) "
+                            "VALUES(?,?,?,?,?)",
+                            [
                                 (
-                                    f"{meta['slug']}:{r['process_key']}",
+                                    f"{slug}:{r['process_key']}",
                                     r["section"],
                                     r["engine"],
-                                    f"{meta['slug']}:{r['record_id']}",
+                                    f"{slug}:{r['record_id']}",
                                     r["status"],
-                                ),
-                            )
-                    for r in sub_con.execute("SELECT * FROM kernel_fds"):
-                        conn.execute(
-                            "INSERT INTO kernel_fds(process_key, host_pid, fd, file_address, kind, path, "
-                            "inode_address, inode_number, sk_address, binding_pointer, detail_file, json_pointer, "
-                            "filesystem_magic, unlinked, superblock_address, mapping_address) "
-                            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                )
+                                for r in sub_con.execute("SELECT * FROM process_sections")
+                            ],
+                        )
+                    conn.executemany(
+                        "INSERT INTO kernel_fds(process_key, host_pid, fd, file_address, kind, path, "
+                        "inode_address, inode_number, sk_address, binding_pointer, detail_file, json_pointer, "
+                        "filesystem_magic, unlinked, superblock_address, mapping_address) "
+                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['process_key']}",
+                                f"{slug}:{r['process_key']}",
                                 r["host_pid"],
                                 r["fd"],
                                 r["file_address"],
@@ -300,14 +371,17 @@ def analyze_cluster(
                                 r["inode_number"],
                                 r["sk_address"],
                                 r["binding_pointer"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["json_pointer"],
                                 r["filesystem_magic"],
                                 r["unlinked"],
                                 r["superblock_address"],
                                 r["mapping_address"],
-                            ),
-                        )
+                            )
+                            for r in sub_con.execute("SELECT * FROM kernel_fds")
+                        ],
+                    )
+                    owner_rows: list[tuple[int, int]] = []
                     for r in sub_con.execute("SELECT * FROM kernel_sockets"):
                         cur = conn.execute(
                             "INSERT INTO kernel_sockets(sock_address, file_address, inode_number, netns_inum, "
@@ -327,7 +401,7 @@ def analyze_cluster(
                                 r["dst_port"],
                                 r["unix_path"],
                                 r["owner_pids_json"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["json_pointer"],
                             ),
                         )
@@ -339,18 +413,20 @@ def analyze_cluster(
                         if isinstance(owners, list):
                             for pid in owners:
                                 if isinstance(pid, int):
-                                    conn.execute(
-                                        "INSERT OR IGNORE INTO socket_owners(socket_id, host_pid) VALUES(?,?)",
-                                        (sock_id, pid),
-                                    )
-                    for r in sub_con.execute("SELECT * FROM kernel_socket_states"):
-                        conn.execute(
-                            "INSERT INTO kernel_socket_states(sock_address, file_address, protocol, state, netns_inum, "
-                            "src_ip, src_port, dst_ip, dst_port, receive_unread_bytes, send_not_sent_bytes, "
-                            "send_unacknowledged_bytes, peer_receive_window_bytes, queued_bytes, copied_seq, rcv_nxt, "
-                            "write_seq, snd_nxt, snd_una, snd_wnd, packets_out, payload_recovered_bytes, "
-                            "payload_status, payload_preview_utf8, payload_preview_hex, detail_file, json_pointer) "
-                            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                    owner_rows.append((sock_id, pid))
+                    if owner_rows:
+                        conn.executemany(
+                            "INSERT OR IGNORE INTO socket_owners(socket_id, host_pid) VALUES(?,?)",
+                            owner_rows,
+                        )
+                    conn.executemany(
+                        "INSERT INTO kernel_socket_states(sock_address, file_address, protocol, state, netns_inum, "
+                        "src_ip, src_port, dst_ip, dst_port, receive_unread_bytes, send_not_sent_bytes, "
+                        "send_unacknowledged_bytes, peer_receive_window_bytes, queued_bytes, copied_seq, rcv_nxt, "
+                        "write_seq, snd_nxt, snd_una, snd_wnd, packets_out, payload_recovered_bytes, "
+                        "payload_status, payload_preview_utf8, payload_preview_hex, detail_file, json_pointer) "
+                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
                                 r["sock_address"],
                                 r["file_address"],
@@ -377,16 +453,18 @@ def analyze_cluster(
                                 r["payload_status"],
                                 r["payload_preview_utf8"],
                                 r["payload_preview_hex"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["json_pointer"],
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM kernel_conntrack"):
-                        conn.execute(
-                            "INSERT INTO kernel_conntrack(sock_address, file_address, ct_address, netns_address, "
-                            "zone, status_bits, protocol, orig_src_ip, orig_src_port, orig_dst_ip, orig_dst_port, "
-                            "reply_src_ip, reply_src_port, reply_dst_ip, reply_dst_port, owner_pids_json, "
-                            "peer_sk_addresses_json, detail_file, json_pointer) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            )
+                            for r in sub_con.execute("SELECT * FROM kernel_socket_states")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT INTO kernel_conntrack(sock_address, file_address, ct_address, netns_address, "
+                        "zone, status_bits, protocol, orig_src_ip, orig_src_port, orig_dst_ip, orig_dst_port, "
+                        "reply_src_ip, reply_src_port, reply_dst_ip, reply_dst_port, owner_pids_json, "
+                        "peer_sk_addresses_json, detail_file, json_pointer) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
                                 r["sock_address"],
                                 r["file_address"],
@@ -405,15 +483,17 @@ def analyze_cluster(
                                 r["reply_dst_port"],
                                 r["owner_pids_json"],
                                 r["peer_sk_addresses_json"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["json_pointer"],
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM kernel_timewait_sockets"):
-                        conn.execute(
-                            "INSERT INTO kernel_timewait_sockets(sk_address, family, state, src_ip, src_port, "
-                            "dst_ip, dst_port, netns_address, netns_inum, tw_substate, tw_rcv_nxt, tw_snd_nxt, "
-                            "detail_file, json_pointer) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            )
+                            for r in sub_con.execute("SELECT * FROM kernel_conntrack")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT INTO kernel_timewait_sockets(sk_address, family, state, src_ip, src_port, "
+                        "dst_ip, dst_port, netns_address, netns_inum, tw_substate, tw_rcv_nxt, tw_snd_nxt, "
+                        "detail_file, json_pointer) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
                                 r["sk_address"],
                                 r["family"],
@@ -427,17 +507,19 @@ def analyze_cluster(
                                 r["tw_substate"],
                                 r["tw_rcv_nxt"],
                                 r["tw_snd_nxt"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["json_pointer"],
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM kernel_files_dcache"):
-                        conn.execute(
-                            "INSERT INTO kernel_files_dcache(file_id, path, inode_address, inode_number, "
-                            "size_bytes, cached_pages, cached_bytes, status, detail_file, line_number, "
-                            "byte_offset, byte_length) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                            )
+                            for r in sub_con.execute("SELECT * FROM kernel_timewait_sockets")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT INTO kernel_files_dcache(file_id, path, inode_address, inode_number, "
+                        "size_bytes, cached_pages, cached_bytes, status, detail_file, line_number, "
+                        "byte_offset, byte_length) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['file_id']}",
+                                f"{slug}:{r['file_id']}",
                                 r["path"],
                                 r["inode_address"],
                                 r["inode_number"],
@@ -445,32 +527,44 @@ def analyze_cluster(
                                 r["cached_pages"],
                                 r["cached_bytes"],
                                 r["status"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["line_number"],
                                 r["byte_offset"],
                                 r["byte_length"],
-                            ),
-                        )
-                    if "file_records" in sub_tables:
-                        for r in sub_con.execute("SELECT * FROM file_records"):
-                            conn.execute(
-                                "INSERT OR IGNORE INTO file_records(file_id, record_id) VALUES(?,?)",
-                                (f"{meta['slug']}:{r['file_id']}", f"{meta['slug']}:{r['record_id']}"),
                             )
-                    for r in sub_con.execute("SELECT * FROM slab_dead_tasks"):
-                        conn.execute("INSERT OR REPLACE INTO slab_dead_tasks VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", tuple(r))
-                    for r in sub_con.execute("SELECT * FROM slab_namespaces"):
-                        conn.execute("INSERT OR REPLACE INTO slab_namespaces VALUES(?,?,?,?,?,?,?)", tuple(r))
-                    for r in sub_con.execute("SELECT * FROM vfs_residual_files"):
-                        conn.execute("INSERT OR REPLACE INTO vfs_residual_files VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", tuple(r))
-                    for r in sub_con.execute("SELECT * FROM horizontal_relations"):
-                        conn.execute("INSERT OR REPLACE INTO horizontal_relations VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", tuple(r))
-                    for r in sub_con.execute("SELECT * FROM kernel_threads"):
-                        conn.execute(
-                            "INSERT INTO kernel_threads(process_key, tid, task_address, comm, rip, rsp, rbp, "
-                            "source, detail_file, json_pointer) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                            for r in sub_con.execute("SELECT * FROM kernel_files_dcache")
+                        ],
+                    )
+                    if "file_records" in sub_tables:
+                        conn.executemany(
+                            "INSERT OR IGNORE INTO file_records(file_id, record_id) VALUES(?,?)",
+                            [
+                                (f"{slug}:{r['file_id']}", f"{slug}:{r['record_id']}")
+                                for r in sub_con.execute("SELECT * FROM file_records")
+                            ],
+                        )
+                    conn.executemany(
+                        "INSERT OR REPLACE INTO slab_dead_tasks VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [tuple(r) for r in sub_con.execute("SELECT * FROM slab_dead_tasks")],
+                    )
+                    conn.executemany(
+                        "INSERT OR REPLACE INTO slab_namespaces VALUES(?,?,?,?,?,?,?)",
+                        [tuple(r) for r in sub_con.execute("SELECT * FROM slab_namespaces")],
+                    )
+                    conn.executemany(
+                        "INSERT OR REPLACE INTO vfs_residual_files VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [tuple(r) for r in sub_con.execute("SELECT * FROM vfs_residual_files")],
+                    )
+                    conn.executemany(
+                        "INSERT OR REPLACE INTO horizontal_relations VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [tuple(r) for r in sub_con.execute("SELECT * FROM horizontal_relations")],
+                    )
+                    conn.executemany(
+                        "INSERT INTO kernel_threads(process_key, tid, task_address, comm, rip, rsp, rbp, "
+                        "source, detail_file, json_pointer) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['process_key']}",
+                                f"{slug}:{r['process_key']}",
                                 r["tid"],
                                 r["task_address"],
                                 r["comm"],
@@ -478,17 +572,19 @@ def analyze_cluster(
                                 r["rsp"],
                                 r["rbp"],
                                 r["source"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["json_pointer"],
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM goroutines"):
-                        conn.execute(
-                            "INSERT INTO goroutines(target_id, goid, g_address, atomicstatus, status_label, "
-                            "waitreason, top_func_name, top_pc, stack_lo, stack_hi, frame_count, detail_file, json_pointer) "
-                            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            )
+                            for r in sub_con.execute("SELECT * FROM kernel_threads")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT INTO goroutines(target_id, goid, g_address, atomicstatus, status_label, "
+                        "waitreason, top_func_name, top_pc, stack_lo, stack_hi, frame_count, detail_file, json_pointer) "
+                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['target_id']}",
+                                f"{slug}:{r['target_id']}",
                                 r["goid"],
                                 r["g_address"],
                                 r["atomicstatus"],
@@ -499,98 +595,112 @@ def analyze_cluster(
                                 r["stack_lo"],
                                 r["stack_hi"],
                                 r["frame_count"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["json_pointer"],
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM code_units"):
-                        conn.execute(
-                            "INSERT OR IGNORE INTO code_units(unit_id, engine, target_id, input_id, module_id, "
-                            "name, kind, record_id) VALUES(?,?,?,?,?,?,?,?)",
+                            )
+                            for r in sub_con.execute("SELECT * FROM goroutines")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO code_units(unit_id, engine, target_id, input_id, module_id, "
+                        "name, kind, record_id) VALUES(?,?,?,?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['unit_id']}",
+                                f"{slug}:{r['unit_id']}",
                                 r["engine"],
-                                f"{meta['slug']}:{r['target_id']}",
-                                f"{meta['slug']}:{r['input_id']}",
+                                f"{slug}:{r['target_id']}",
+                                f"{slug}:{r['input_id']}",
                                 r["module_id"],
                                 r["name"],
                                 r["kind"],
-                                f"{meta['slug']}:{r['record_id']}" if r["record_id"] else None,
-                            ),
-                        )
+                                f"{slug}:{r['record_id']}" if r["record_id"] else None,
+                            )
+                            for r in sub_con.execute("SELECT * FROM code_units")
+                        ],
+                    )
                     if "code_ranges" in sub_tables:
-                        for r in sub_con.execute("SELECT * FROM code_ranges"):
-                            conn.execute(
-                                "INSERT OR IGNORE INTO code_ranges(unit_id, ordinal, address_space, start_addr, "
-                                "end_addr) VALUES(?,?,?,?,?)",
+                        conn.executemany(
+                            "INSERT OR IGNORE INTO code_ranges(unit_id, ordinal, address_space, start_addr, "
+                            "end_addr) VALUES(?,?,?,?,?)",
+                            [
                                 (
-                                    f"{meta['slug']}:{r['unit_id']}",
+                                    f"{slug}:{r['unit_id']}",
                                     r["ordinal"],
                                     r["address_space"],
                                     r["start_addr"],
                                     r["end_addr"],
-                                ),
-                            )
-                    for r in sub_con.execute("SELECT * FROM code_representations"):
-                        conn.execute(
-                            "INSERT OR IGNORE INTO code_representations(representation_id, unit_id, kind, producer, "
-                            "producer_version, status, record_id) VALUES(?,?,?,?,?,?,?)",
+                                )
+                                for r in sub_con.execute("SELECT * FROM code_ranges")
+                            ],
+                        )
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO code_representations(representation_id, unit_id, kind, producer, "
+                        "producer_version, status, record_id) VALUES(?,?,?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['representation_id']}",
-                                f"{meta['slug']}:{r['unit_id']}",
+                                f"{slug}:{r['representation_id']}",
+                                f"{slug}:{r['unit_id']}",
                                 r["kind"],
                                 r["producer"],
                                 r["producer_version"],
                                 r["status"],
-                                f"{meta['slug']}:{r['record_id']}",
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM runtime_objects"):
-                        conn.execute(
-                            "INSERT OR IGNORE INTO runtime_objects(object_id, engine, target_id, input_id, address, "
-                            "type_name, object_kind, status, record_id) VALUES(?,?,?,?,?,?,?,?,?)",
+                                f"{slug}:{r['record_id']}",
+                            )
+                            for r in sub_con.execute("SELECT * FROM code_representations")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO runtime_objects(object_id, engine, target_id, input_id, address, "
+                        "type_name, object_kind, status, record_id) VALUES(?,?,?,?,?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['object_id']}",
+                                f"{slug}:{r['object_id']}",
                                 r["engine"],
-                                f"{meta['slug']}:{r['target_id']}",
-                                f"{meta['slug']}:{r['input_id']}",
+                                f"{slug}:{r['target_id']}",
+                                f"{slug}:{r['input_id']}",
                                 r["address"],
                                 r["type_name"],
                                 r["object_kind"],
                                 r["status"],
-                                f"{meta['slug']}:{r['record_id']}",
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM target_observations"):
-                        conn.execute(
-                            "INSERT OR IGNORE INTO target_observations(target_id, section, engine, record_id, status) "
-                            "VALUES(?,?,?,?,?)",
+                                f"{slug}:{r['record_id']}",
+                            )
+                            for r in sub_con.execute("SELECT * FROM runtime_objects")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO target_observations(target_id, section, engine, record_id, status) "
+                        "VALUES(?,?,?,?,?)",
+                        [
                             (
-                                f"{meta['slug']}:{r['target_id']}",
+                                f"{slug}:{r['target_id']}",
                                 r["section"],
                                 r["engine"],
-                                f"{meta['slug']}:{r['record_id']}",
+                                f"{slug}:{r['record_id']}",
                                 r["status"],
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM diagnostics"):
-                        conn.execute(
-                            "INSERT INTO diagnostics(engine_name, severity, code, target_id, address, message, detail_json) "
-                            "VALUES(?,?,?,?,?,?,?)",
+                            )
+                            for r in sub_con.execute("SELECT * FROM target_observations")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT INTO diagnostics(engine_name, severity, code, target_id, address, message, detail_json) "
+                        "VALUES(?,?,?,?,?,?,?)",
+                        [
                             (
                                 f"{meta['node_name']}:{r['engine_name']}",
                                 r["severity"],
                                 r["code"],
-                                f"{meta['slug']}:{r['target_id']}" if r["target_id"] else None,
+                                f"{slug}:{r['target_id']}" if r["target_id"] else None,
                                 r["address"],
                                 r["message"],
                                 r["detail_json"],
-                            ),
-                        )
-                    for r in sub_con.execute("SELECT * FROM printk_events"):
-                        conn.execute(
-                            "INSERT INTO printk_events(seq, ts_nsec, level, facility, caller, message, detail_file, json_pointer) "
-                            "VALUES(?,?,?,?,?,?,?,?)",
+                            )
+                            for r in sub_con.execute("SELECT * FROM diagnostics")
+                        ],
+                    )
+                    conn.executemany(
+                        "INSERT INTO printk_events(seq, ts_nsec, level, facility, caller, message, detail_file, json_pointer) "
+                        "VALUES(?,?,?,?,?,?,?,?)",
+                        [
                             (
                                 r["seq"],
                                 r["ts_nsec"],
@@ -598,18 +708,22 @@ def analyze_cluster(
                                 r["facility"],
                                 f"{meta['node_name']}:{r['caller'] or ''}",
                                 r["message"],
-                                f"nodes/{meta['slug']}/{r['detail_file']}",
+                                f"nodes/{slug}/{r['detail_file']}",
                                 r["json_pointer"],
-                            ),
-                        )
+                            )
+                            for r in sub_con.execute("SELECT * FROM printk_events")
+                        ],
+                    )
                 finally:
                     sub_con.close()
 
             # Compute cross-node horizontal relations and save into unified root DB.
+            if progress:
+                progress({"stage": "cluster_correlating", "updated_at": now()})
             cross_links, _, _ = correlate_horizontal_relations(node_summaries)
-            for idx, lnk in enumerate(cross_links, 1):
-                conn.execute(
-                    "INSERT OR REPLACE INTO horizontal_relations VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            conn.executemany(
+                "INSERT OR REPLACE INTO horizontal_relations VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                [
                     (
                         f"xnode:{idx}",
                         "cross_node_network",
@@ -629,8 +743,10 @@ def analyze_cluster(
                         None,
                         lnk.confidence,
                         json.dumps([lnk.evidence], ensure_ascii=False),
-                    ),
-                )
+                    )
+                    for idx, lnk in enumerate(cross_links, 1)
+                ],
+            )
 
             statuses = [node_results[m["index"]].status for m in nodes_meta]
             overall = (
@@ -711,4 +827,10 @@ def analyze_cluster(
                 )
     finally:
         reg_con.close()
+    if progress:
+        progress({
+            "stage": "finished",
+            "status": overall,
+            "updated_at": now(),
+        })
     return cluster_res

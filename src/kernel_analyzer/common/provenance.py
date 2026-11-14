@@ -21,12 +21,18 @@ def cache_directory() -> Path:
     return Path(tempfile.gettempdir()) / "kernel_analyzer_cache"
 
 
+_SOURCE_HASHES_CACHE: dict[str, str] | None = None
+
+
 def source_hashes() -> dict[str, str]:
-    return {
-        str(path.relative_to(PACKAGE_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in sorted(PACKAGE_ROOT.rglob("*"))
-        if path.is_file() and path.suffix in (".py", ".json")
-    }
+    global _SOURCE_HASHES_CACHE
+    if _SOURCE_HASHES_CACHE is None:
+        _SOURCE_HASHES_CACHE = {
+            str(path.relative_to(PACKAGE_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted(PACKAGE_ROOT.rglob("*"))
+            if path.is_file() and path.suffix in (".py", ".json")
+        }
+    return dict(_SOURCE_HASHES_CACHE)
 
 
 def resolve_case_paths(*, case: Path | None = None, symbols: Path | None = None,

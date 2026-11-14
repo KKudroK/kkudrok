@@ -15,7 +15,6 @@ from .terminal import (
     paint,
     rule,
     safe_text,
-    section_title,
 )
 
 
@@ -130,27 +129,6 @@ def engine_rows(payload):
     return rows
 
 
-def _format_proc_runtime(proc: dict, *, dead_task: bool = False, color: bool = False) -> str:
-    if dead_task:
-        return paint(f"{safe_text(proc.get('runtime_kind') or 'EXIT_DEAD')} · SLAB", "red", color)
-    if proc.get("has_core"):
-        rk = str(proc.get("runtime_kind") or "-").lower()
-        ver = proc.get("runtime_version")
-        rt_head = f"{rk} ({ver})" if ver and ver != "-" else rk
-        parts = [rt_head, "PodDump"]
-        if proc.get("goroutines"):
-            parts.append(f"{proc['goroutines']} goroutines")
-        if proc.get("tokio_tasks"):
-            parts.append(f"{proc['tokio_tasks']} tokio tasks")
-        if proc.get("objects"):
-            parts.append(f"{proc['objects']} objs")
-        if proc.get("functions"):
-            parts.append(f"{proc['functions']} funcs")
-        tone = "bright_yellow" if rk == "unsupported" else "bright_green"
-        return paint(" · ".join(safe_text(p) for p in parts), tone, color)
-    return paint("kernel-only", "muted", color)
-
-
 def render_analysis(data, color=False, summary=None, elapsed=None):
     payload = (summary or {}).get("detail_payload", {})
     errors = sum(e.get("error_count", 0) for e in payload.get("engines", []))
@@ -175,94 +153,40 @@ def render_analysis(data, color=False, summary=None, elapsed=None):
         if row["status"] not in ("FINISHED", "NOT REQUESTED"):
             lines.append("  " + safe_text(row["engine_name"]) + "  " + badge(row["status"], color))
 
-    cnodes = payload.get("capture_nodes") or []
-    cman = payload.get("cluster_manifest") or {}
-    dur_by_node = {
-        n.get("node_name"): n.get("elapsed_seconds")
-        for n in cman.get("nodes", [])
-        if isinstance(n, dict)
-    }
-    node_meta = {n.get("node_name"): n for n in cnodes if n.get("node_name")}
-    pod_tree = payload.get("pod_runtime_tree") or []
+    k8s = payload.get("k8s_counts") or {}
+    if k8s.get("pods_total"):
+        lines.append(
+            "  "
+            + paint("Pods: ", "muted", color)
+            + paint(f"target={k8s.get('pods_target', 0)}", "bright_cyan", color)
+            + paint(" · ", "muted", color)
+            + paint(f"active={k8s.get('pods_active', 0)}", "bright_green", color)
+            + paint(" · ", "muted", color)
+            + paint(f"dead={k8s.get('pods_dead', 0)}", "red", color)
+        )
 
-    pods_by_node = {}
-    for pod in pod_tree:
-        pods_by_node.setdefault(pod.get("node_name") or "-", []).append(pod)
-    for nname in node_meta:
-        pods_by_node.setdefault(nname, [])
-
-    state_rank = {"target": 0, "active": 1, "dead": 2}
-    if pods_by_node:
-        lines.extend(["", section_title("WORKLOAD_HIERARCHY", "", color)])
-        for nname in sorted(pods_by_node):
-            meta = node_meta.get(nname) or {}
-            krel = meta.get("kernel_release") or "-"
-            pol = meta.get("capture_policy") or "-"
-            dur = dur_by_node.get(nname)
-            dur_txt = f" · {dur:.1f}s" if dur is not None else ""
-            node_pods = sorted(
-                pods_by_node[nname],
-                key=lambda p: (
-                    state_rank.get(str(p.get("state") or "active"), 3),
-                    str(p.get("pod_namespace") or ""),
-                    str(p.get("pod_name") or ""),
-                    str(p.get("pod_uid") or ""),
-                ),
-            )
-            lines.append(
-                f"  {paint('Node ' + safe_text(nname), 'bold', color)}"
-                + paint(f"  kernel={safe_text(krel)} · policy={safe_text(pol)}{dur_txt}", "muted", color)
-            )
-            if not node_pods:
-                lines.append("    └─ (no pods discovered)")
-                continue
-            for p_idx, pod in enumerate(node_pods):
-                p_last = p_idx == len(node_pods) - 1
-                p_conn = "└─ " if p_last else "├─ "
-                p_indent = "       " if p_last else "    │  "
-                ns = pod.get("pod_namespace") or ""
-                pname = pod.get("pod_name") or "(unnamed)"
-                plabel = f"{ns}/{pname}" if ns else pname
-                st_badge = badge(str(pod.get("state") or "active").upper(), color)
-                extras = [f"uid={safe_text(pod.get('pod_uid'))}"]
-                if pod.get("pod_ip"):
-                    extras.append(f"ip={safe_text(pod['pod_ip'])}")
-                if pod.get("pause_pid"):
-                    extras.append(f"pause_pid={pod['pause_pid']}")
-                if pod.get("death_cause"):
-                    extras.append(f"cause={safe_text(pod['death_cause'])}")
-                lines.append(
-                    f"    {p_conn}Pod {paint(safe_text(plabel), 'bright_white', color)}  [{st_badge}]  "
-                    + paint(" · ".join(extras), "muted", color)
-                )
-                conts = pod.get("containers") or []
-                for c_idx, cont in enumerate(conts):
-                    c_last = c_idx == len(conts) - 1
-                    c_conn = "└─ " if c_last else "├─ "
-                    c_indent = "   " if c_last else "│  "
-                    cname = cont.get("container_name")
-                    cid = cont.get("container_id")
-                    if cname and cid and cid != "-":
-                        clabel = f"{cname} ({cid})"
-                    else:
-                        clabel = cname or (cid if cid not in (None, "-") else "sandbox")
-                    if cont.get("slab_residual") and not cont.get("processes"):
-                        lines.append(
-                            f"{p_indent}{c_conn}Container {safe_text(clabel)}  "
-                            + paint("terminated · SLAB residual", "red", color)
-                        )
-                        continue
-                    lines.append(f"{p_indent}{c_conn}Container {safe_text(clabel)}")
-                    procs = cont.get("processes") or []
-                    for pr_idx, proc in enumerate(procs):
-                        pr_conn = "└─ " if pr_idx == len(procs) - 1 else "├─ "
-                        rt_txt = _format_proc_runtime(
-                            proc, dead_task=bool(cont.get("dead_task")), color=color
-                        )
-                        lines.append(
-                            f"{p_indent}{c_indent}{pr_conn}PID {proc.get('host_pid')}  "
-                            f"{safe_text(proc.get('comm'))}  {rt_txt}"
-                        )
+    nodes = payload.get("node_pod_overview") or []
+    if nodes:
+        state_colors = {
+            "target": "bright_cyan",
+            "active": "bright_green",
+            "dead": "red",
+        }
+        for node in nodes:
+            node_name = safe_text(node.get("node_name") or "node")
+            lines.append("  " + node_name)
+            for state_key, limit in (("target", None), ("active", 4), ("dead", 4)):
+                items = node.get(state_key) or []
+                shown = items if limit is None else items[:limit]
+                tag = paint(f"[{state_key.upper()}]", state_colors[state_key], color)
+                for pod in shown:
+                    ns = pod.get("pod_namespace") or ""
+                    name = pod.get("pod_name") or "-"
+                    label = f"{ns}/{name}" if ns else name
+                    lines.append(f"    {tag} {safe_text(label)}")
+                if limit is not None and len(items) > limit:
+                    more = len(items) - limit
+                    lines.append("    " + paint(f"... (+{more} more {state_key})", "muted", color))
 
     return "\n".join(lines)
 

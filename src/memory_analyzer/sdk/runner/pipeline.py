@@ -43,7 +43,7 @@ def analyze(request, *, registry=None, progress=None):
             progress(value)
 
     try:
-        emit("validating_inputs")
+        emit("validating_inputs", kernel_dump=Path(request.kernel_dump_dir).name)
         context, case, entries = build_target_context(request)
         writer = StorageWriter(out, context)
         memory = MemoryRouter(context, case, entries)
@@ -75,13 +75,42 @@ def analyze(request, *, registry=None, progress=None):
         with writer.conn:
             for name in ("request", "context", "core_metadata"):
                 writer.register_artifact(out / f"details/{name}.json", name)
+        source = case.manifest.get("source") or {}
+        kernel_banner = source.get("kernel_banner") or ""
+        banner_parts = str(kernel_banner).split()
+        kernel_release = (
+            banner_parts[2]
+            if len(banner_parts) >= 3 and banner_parts[0].lower() == "linux" and banner_parts[1].lower() == "version"
+            else str(kernel_banner)[:48]
+        )
+        pod_targets = []
+        for key, target in context.processes.items():
+            prps = core_details["processes"][key]["notes"].get("prpsinfo") or {}
+            comm = str(prps.get("fname") or "").rstrip("\x00").strip() or "-"
+            pod_targets.append(
+                {
+                    "target_id": target.target_id,
+                    "host_pid": target.host_pid,
+                    "comm": comm,
+                    "pod_namespace": target.pod_namespace,
+                    "pod_name": target.pod_name,
+                    "pod_uid": target.pod_uid,
+                    "container_name": target.container_name,
+                    "container_id": target.container_id,
+                }
+            )
         emit(
             "inputs_validated",
             target_count=len(context.processes),
             input_count=len(context.inputs),
             pids=[target.host_pid for target in context.processes.values()],
             kernel_bytes=next(r.size_bytes for r in context.inputs if r.input_kind == "kernel_lime"),
-            kernel_banner=case.manifest.get("source", {}).get("kernel_banner"),
+            kernel_banner=kernel_banner,
+            display_node=source.get("node") or "node",
+            boot_id=source.get("boot_id") or "",
+            kernel_release=kernel_release,
+            isf_name=Path(context.isf_path).name,
+            pod_targets=pod_targets,
         )
         results_by_name = {}
         for name in request.engines:
@@ -108,6 +137,7 @@ def analyze(request, *, registry=None, progress=None):
             execution.close()
         # Cancellation here stops workers, not later source verification.
         interrupted = scheduler.interrupted
+        emit("indexing_results")
         with writer.conn:
             if (out / "details/translation.json").is_file():
                 writer.register_artifact(out / "details/translation.json", "translation")
@@ -117,6 +147,7 @@ def analyze(request, *, registry=None, progress=None):
         # Optional links run only after both observations and kernel resource IDs
         # are committed. Link errors preserve all already committed observations.
         if not interrupted:
+            emit("linking_results")
             scheduler.cancel_event.clear()
             for name in request.engines:
                 adapter, original = registry.get(name), results_by_name[name]
@@ -167,6 +198,7 @@ def analyze(request, *, registry=None, progress=None):
                     "limitation",
                     {"code": "post_hash_skipped", "message": "실행 후 입력 해시 검증을 생략했습니다."},
                 )
+        emit("deriving_pod_inventory")
         with writer.conn:
             for error in integrity_errors:
                 writer.diagnostic("pipeline", "error", error)

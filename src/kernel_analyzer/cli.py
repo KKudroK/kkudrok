@@ -1,6 +1,7 @@
 """Common offline entry point with explicit analysis scopes and result envelopes."""
 import argparse
 import contextlib
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,22 @@ import traceback
 from .common.limits import CODE_LIMITS, PEEK_LIMITS, add_limits
 from .common.capture import DumpCase, EvidenceError, require, sha256_file
 from .common.provenance import source_hashes
+
+
+def _emit_kernel_progress(progress_file, **payload):
+    if not progress_file:
+        return
+    try:
+        path = Path(progress_file)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+        tmp.write_text(
+            json.dumps({**payload, "updated_at": datetime.now(timezone.utc).isoformat()}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        os.replace(tmp, path)
+    except OSError:
+        pass
 
 
 def save(path, value):
@@ -91,6 +108,9 @@ def main(argv=None):
             inputs.append(path.resolve() if path.is_dir() else path.resolve().parent)
         require(not any(out == p or out.is_relative_to(p) for p in inputs), 'Output must be outside input directories')
         out.mkdir(parents=True)
+        cache_dir = Path(os.environ.get('KERNEL_ANALYZER_CACHE_DIR') or (out / 'cache'))
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        progress_file = os.environ.get('KKUDROK_KERNEL_PROGRESS_FILE')
         if args.mode == 'all':
             modes = ('relations', 'network', 'files', 'terminal', 'printk', 'slab') if (args.pid or args.manifest) else ('network', 'files', 'terminal', 'printk', 'slab')
         else:
@@ -99,13 +119,14 @@ def main(argv=None):
                     'capture': capture, 'status': 'complete', 'modules': {}, 'errors': [],
                     'source_sha256': source_hashes()}
         for mode in modes:
+            _emit_kernel_progress(progress_file, stage=args.mode, submode=mode, status='running')
             try:
                 with (out/(mode+'.log')).open('w', encoding='utf-8') as log, \
                         contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
                     if mode == 'relations':
                         from .relations.process_relations import main as run
                         options = ['-f',str(image),'-s',str(symbols),'-o',str(out/'relations.json'),
-                                   '--cache-dir',str(out/'cache'),'--feature',args.feature]
+                                   '--cache-dir',str(cache_dir),'--feature',args.feature]
                         if args.pid: options += ['--pid', *map(str,args.pid)]
                         if args.manifest: options += ['-m', *map(str,args.manifest)]
                         if args.no_contents: options += ['--no-contents']
@@ -122,7 +143,7 @@ def main(argv=None):
                             selected_pids = [pid for pid in targets.get('target_pids',[]) if pid not in excluded]
                             require(bool(selected_pids), 'No verified manifest targets; network scope was not expanded')
                         options = ['--case',str(args.case),'--symbols',str(symbols),'--output',str(out/'network'),
-                                   '--cache-dir',str(out/'cache'),'--max-carve-bytes',str(args.max_carve_bytes),'--limit','1','--body-lines','1']
+                                   '--cache-dir',str(cache_dir),'--max-carve-bytes',str(args.max_carve_bytes),'--limit','1','--body-lines','1']
                         if not args.carve_tls: options += ['--no-carve']
                         for pid in selected_pids or []: options += ['--pid',str(pid)]
                         code = run(options)
@@ -137,7 +158,7 @@ def main(argv=None):
                                 target_path = out/'terminal_targets.json'
                                 select_targets(['-f',str(image),'-s',str(symbols),'-o',str(target_path),
                                                 '-m',*map(str,args.manifest),'--feature','identity',
-                                                '--cache-dir',str(out/'cache')])
+                                                '--cache-dir',str(cache_dir)])
                             require(target_path.is_file(), 'Target identity report unavailable')
                             targets = json.loads(target_path.read_text(encoding='utf-8'))
                             excluded = set(targets.get('coverage',{}).get('identity_rejected_pids',[]))
@@ -153,7 +174,7 @@ def main(argv=None):
                     elif mode == 'printk':
                         from .system.printk import main as run
                         options = ['-f', str(image), '-s', str(symbols), '-o', str(out/'system/printk.json'),
-                                   '--cache-dir', str(out/'cache')]
+                                   '--cache-dir', str(cache_dir)]
                         code = run(options)
                         report = 'system/printk.json'
                     elif mode == 'slab':
@@ -177,11 +198,42 @@ def main(argv=None):
                         require(bool(target_pids), 'No process targets in supplied PodDump manifests')
                         manifest_validation = None
                         if args.manifest:
-                            from .relations.analysis_pipeline import analyze_dump as analyze_relations
-                            identity_result = analyze_relations(
-                                image, symbols, args.manifest, target_pids,
-                                out / 'cache', feature='identity')
-                            scope = identity_result['scope']
+                            identity_result = None
+                            rel_candidates = [
+                                os.environ.get('KKUDROK_RELATIONS_REPORT'),
+                                out.parent / 'kernel/relations.json',
+                                out.parent / 'kernel/identity/relations.json',
+                                out.parent / 'kernel/relations/relations.json',
+                            ]
+                            for cand in rel_candidates:
+                                if not cand:
+                                    continue
+                                cp = Path(cand)
+                                if not cp.is_file():
+                                    continue
+                                try:
+                                    parsed = json.loads(cp.read_text(encoding='utf-8'))
+                                except (OSError, ValueError):
+                                    continue
+                                cov = parsed.get('coverage') if isinstance(parsed, dict) else None
+                                rel_cap = parsed.get('capture') if isinstance(parsed, dict) else None
+                                if (
+                                    isinstance(cov, dict)
+                                    and (not rel_cap or not capture.get('lime_sha256') or rel_cap.get('lime_sha256') == capture.get('lime_sha256'))
+                                    and set(target_pids) <= (
+                                        set(parsed.get('target_pids') or [])
+                                        | set(cov.get('missing_pids') or [])
+                                        | set(cov.get('identity_rejected_pids') or [])
+                                    )
+                                ):
+                                    identity_result = parsed
+                                    break
+                            if identity_result is None:
+                                from .relations.analysis_pipeline import analyze_dump as analyze_relations
+                                identity_result = analyze_relations(
+                                    image, symbols, args.manifest, target_pids,
+                                    cache_dir, feature='identity')
+                            scope = identity_result['scope'] if 'scope' in identity_result else identity_result['coverage']
                             skipped = sorted(set(scope['missing_pids']) |
                                              set(scope['identity_rejected_pids']))
                             manifest_validation = {'requested_pids': target_pids,
@@ -194,7 +246,16 @@ def main(argv=None):
                         sub_results = {}
                         worst = 2 if manifest_validation and manifest_validation['skipped_pids'] else 0
                         (out / mode).mkdir(parents=True, exist_ok=True)
-                        for pid in target_pids:
+                        for idx, pid in enumerate(target_pids, 1):
+                            _emit_kernel_progress(
+                                progress_file,
+                                stage=args.mode,
+                                submode=mode,
+                                pid=pid,
+                                pid_index=idx,
+                                pid_total=len(target_pids),
+                                status='running',
+                            )
                             pid_dir = out / mode / f'pid_{pid}'
                             pid_dir.mkdir(parents=True, exist_ok=True)
                             checks_to_run = (('peek', run_peek, True),) if mode == 'peek' else (
@@ -230,7 +291,7 @@ def main(argv=None):
                     else:
                         from .recovery.file_selection import cli as run
                         code = run(['--case',str(args.case),'--symbols',str(symbols),'--output',str(out/'files'),
-                                    '--cache-dir',str(out/'cache'),'--no-interactive',
+                                    '--cache-dir',str(cache_dir),'--no-interactive',
                                     '--max-mapped-file-bytes',str(args.max_mapped_file_bytes),
                                     '--max-mapped-bytes',str(args.max_mapped_bytes)])
                         report = 'files/report.json'
@@ -240,11 +301,18 @@ def main(argv=None):
                     'report': report if (out/report).is_file() else None,
                     'log': mode+'.log',
                     'scope': 'global_file_catalog' if mode == 'files' else 'global_printk_ringbuffer' if mode == 'printk' else 'selected_processes' if args.pid or args.manifest or mode == 'relations' else 'reachable_processes'}
+                _emit_kernel_progress(
+                    progress_file,
+                    stage=args.mode,
+                    submode=mode,
+                    status=envelope['modules'][mode]['status'],
+                )
             except Exception as exc:
                 with (out/(mode+'.log')).open('a', encoding='utf-8') as log:
                     traceback.print_exc(file=log)
                 envelope['modules'][mode] = {'status':'failed','report':None,'error':str(exc),
                                             'error_type':type(exc).__name__,'log':mode+'.log'}
+                _emit_kernel_progress(progress_file, stage=args.mode, submode=mode, status='failed')
         if args.mode in ('relations', 'all') and (out/'relations.json').is_file() and args.feature == 'all':
             from .runtime_bridge import build_runtime_bridge_bundle
             try:
@@ -257,7 +325,11 @@ def main(argv=None):
             try:
                 relations = json.loads((out/'relations.json').read_text(encoding='utf-8'))
                 network = json.loads((out/'network/evidence.json').read_text(encoding='utf-8')) if (out/'network/evidence.json').is_file() else None
-                catalog = [json.loads(line) for line in (out/'files/files.jsonl').read_text(encoding='utf-8').splitlines() if line] if (out/'files/files.jsonl').is_file() else []
+                files_jsonl = out / 'files/files.jsonl'
+                catalog = []
+                if files_jsonl.is_file():
+                    with files_jsonl.open(encoding='utf-8') as stream:
+                        catalog = [json.loads(line) for line in stream if line.strip()]
                 save(out/'links.json',join_results(relations,network,catalog,capture['lime_sha256']))
                 envelope['links'] = 'links.json'
             except Exception as exc:

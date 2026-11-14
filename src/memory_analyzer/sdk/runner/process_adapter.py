@@ -37,24 +37,43 @@ class ProcessAdapter:
         roots = [str(Path(__file__).resolve().parents[3]), *[p for p in sys.path if p]]
         env.update(PYTHONPATH=os.pathsep.join(dict.fromkeys(roots)), PYTHONUTF8="1")
         (out / "logs").mkdir(exist_ok=True)
+        from ..util import load_json
+
         with (out / "logs" / f"{self.name}_{phase}_worker.log").open("wb") as log:
             process = spawn([sys.executable, "-m", "memory_analyzer.sdk.runner.engine_worker",
                              str(directory / "request.json")], stdout=log, stderr=log, env=env, cwd=out,
                             owner_ready=directory / "owner_ready.json")
+            seen_targets = {}
+            progress_dir = directory / "progress_targets"
 
             def poll():
                 if (directory / "translation_needed.json").is_file() and not (directory / "translation.json").exists():
                     future = memory.kernel_future()
-                    if not future.done():
-                        return
-                    try:
-                        atomic_json(directory / "translation.json", {"config": future.result()})
-                    except Exception as exc:  # noqa: BLE001 -- analyzer boundary; failure and traceback remain visible
-                        atomic_json(directory / "translation.json", {
-                            "error": {"code": getattr(exc, "code", "kernel_preparation_failed"), "message": str(exc)},
-                        })
+                    if future.done():
+                        try:
+                            atomic_json(directory / "translation.json", {"config": future.result()})
+                        except Exception as exc:  # noqa: BLE001 -- analyzer boundary; failure and traceback remain visible
+                            atomic_json(directory / "translation.json", {
+                                "error": {"code": getattr(exc, "code", "kernel_preparation_failed"), "message": str(exc)},
+                            })
+                if phase == "analyze" and progress_dir.is_dir():
+                    for pfile in sorted(progress_dir.glob("*.json")):
+                        if pfile.name.startswith("."):
+                            continue
+                        try:
+                            event = load_json(pfile)
+                        except (OSError, ValueError, SDKError):
+                            continue
+                        if not isinstance(event, dict):
+                            continue
+                        if event != seen_targets.get(pfile.name):
+                            seen_targets[pfile.name] = event
+                            payload = dict(event)
+                            ev_stage = payload.pop("stage", "engine_progress")
+                            memory.report_progress(stage=ev_stage, **payload)
 
             code = wait(process, memory, request.timeout_seconds, poll)
+            poll()
         if code != 0 or not (directory / "result.json").is_file():
             raise SDKError("engine_worker_failed", f"{self.name} worker exited without a complete result (exit={code})")
         return read_result(directory, artifact_root)

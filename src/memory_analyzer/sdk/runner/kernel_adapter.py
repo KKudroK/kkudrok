@@ -6,7 +6,7 @@ from pathlib import Path
 from ..contracts import EngineResult
 from ..engine_contracts import EvidenceRecord, ResultBatch
 from ..storage.indexer import index_kernel
-from ..util import atomic_json, load_json, now
+from ..util import SDKError, atomic_json, load_json, now
 from .process_control import spawn, wait
 
 ANON_INODE_FS_MAGIC = 0x09041934
@@ -71,12 +71,16 @@ class KernelAdapter:
                 nonlocal seen
                 path = out / "cache/kernel_progress.json"
                 if path.is_file():
-                    event = load_json(path)
+                    try:
+                        event = load_json(path)
+                    except (OSError, ValueError, SDKError):
+                        return
                     if event != seen:
                         memory.report_progress(stage="engine_progress", detail=event)
                         seen = event
 
             code = wait(process, memory, request.timeout_seconds, poll)
+            poll()
         manifest = out / "details/kernel_worker_result.json"
         if code != 0 or not manifest.is_file():
             return EngineResult(

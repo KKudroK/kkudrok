@@ -15,6 +15,7 @@ from native_runtime_analyzer.runtime_state.reader import StateReader
 from native_runtime_analyzer.runtime_metadata.functions import FunctionIndex
 from native_runtime_analyzer.runtime_state.threads import recover_threads
 from native_runtime_analyzer.runtime_state.heap_glibc import recover_heap
+from rust_runtime_analyzer.code_reconstruction.observations import format_family
 from rust_runtime_analyzer.runtime_state.objects import build_graph, collect_regions, infer_objects
 from rust_runtime_analyzer.runtime_state.tasks import recover_tasks
 from rust_runtime_analyzer.runtime_metadata.profile_data import _embedded_profiles
@@ -97,6 +98,7 @@ def recover_runtime_state(prepared, profile=None):
     comms = {t['tid']: t['comm'] for t in details.get('threads', ()) if 'tid' in t}
     issues, layers = [], {}
     functions = FunctionIndex(reader, profile)
+    functions.format_family = format_family(profile)
     issues += functions.issues
     threads = recover_threads(reader, functions, comms)
     ends = ('outermost frame',)

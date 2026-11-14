@@ -1,4 +1,7 @@
 Source: Rust_Analyzer, revision 50238d749c76417c9173a78f0342806c89798b5b
+        (plus selective version-specific format/wrapper updates from revision
+        be033ee678cd481ee48c12bea819f75595a4a01f applied modularly without overwriting
+        kkudrok's package split, Windows compatibility, or heap safe-linking improvements)
 File:   rust_analyzer.py, sha256 faaa1ffb5b8489e04187030f62bad9632734cc5dc59722fde69d9883c89247b8
 
 The upstream analyzer is one Python file. kkudrok splits it by its own section banners so that it

@@ -34,6 +34,7 @@ def iter_target_batches(target, prepared, metadata, runtime, code, artifacts, *,
             "profile": metadata["profile"], "layers": runtime["layers"],
             "toolchains": metadata["toolchains"], "crates": metadata["crates"][:200],
             "libc": metadata["libc"], "function_names": metadata["functions"],
+            "type_scope": runtime.get("type_scope"),
             "issues": list(dict.fromkeys([*metadata["issues"], *runtime["issues"], *code.issues])),
             "execution_history": False,
         }, "metadata.json", "")

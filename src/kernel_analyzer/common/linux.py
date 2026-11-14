@@ -10,8 +10,27 @@ import lzma
 from pathlib import Path
 import re
 import struct
+import threading
 from types import SimpleNamespace
 from kernel_analyzer.common.capture import DumpCase, EvidenceError, require, sha256_file
+from kernel_analyzer.common.isf import compile_isf
+
+_ISF_SHA_CACHE: dict[tuple[str, int, int], str] = {}
+_ROOT_LOCK = threading.RLock()
+_ROOT_CACHE: dict[tuple, tuple[tuple[int, int, str], int]] = {}
+
+
+def _cached_sha256_file(path: Path) -> str:
+    st = path.stat()
+    key = (str(path), st.st_size, st.st_mtime_ns)
+    digest = _ISF_SHA_CACHE.get(key)
+    if digest is None:
+        digest = sha256_file(path)
+        if len(_ISF_SHA_CACHE) >= 8:
+            _ISF_SHA_CACHE.clear()
+        _ISF_SHA_CACHE[key] = digest
+    return digest
+
 
 def file_mode_profile(banner: str) -> dict:
     """Select reviewed upstream f_mode constants using the captured kernel banner.
@@ -393,7 +412,11 @@ class KernelSymbols:
 
 
 def read_isf(path):
-    opener = lzma.open if path.suffix == '.xz' else gzip.open if path.suffix == '.gz' else open
+    path = Path(path)
+    if path.suffix not in ('.xz', '.gz'):
+        require(path.stat().st_size <= 256 * 1024**2, 'ISF exceeds 256 MiB')
+        return compile_isf(path, lambda raw: raw)
+    opener = lzma.open if path.suffix == '.xz' else gzip.open
     with opener(path, 'rb') as stream:
         raw = stream.read(256 * 1024**2 + 1)
     require(len(raw) <= 256 * 1024**2, 'ISF exceeds 256 MiB')
@@ -436,50 +459,92 @@ def find_kernel_roots(case, types, relocation, banner):
     banner_symbol = symbols['linux_banner']['address']
     root_symbol = symbols[root_name]['address']
     needle = banner + b'\0'
+    nlen = len(needle)
+    img_st = case.image.stat()
+    cache_key = (
+        str(case.directory),
+        case.manifest_sha256,
+        img_st.st_size,
+        img_st.st_mtime_ns,
+        root_name,
+        banner_symbol,
+        root_symbol,
+        relocation,
+        banner,
+    )
+    with _ROOT_LOCK:
+        cached = _ROOT_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
     seen, accepted, attempted = set(), [], 0
-    for base, data, overlap, fresh in physical_chunks(case, case.manifest['payload_bytes']):
-        start = 0
-        while (at := data.find(needle, start)) >= 0:
-            start = at + 1
-            if at + len(needle) <= overlap:
-                continue
-            physical = base + at
-            root = physical + root_symbol - banner_symbol
-            if root in seen or root <= 0 or root % 4096:
-                continue
-            seen.add(root)
-            attempted += 1
-            require(attempted <= 128, 'Too many page-table candidates; evidence is ambiguous')
-            layer = None
-            try:
-                layer = X64Memory(case, root)
-                kernel = KernelSymbols(types, layer, relocation)
-                banner_va = banner_symbol + relocation
-                require(layer.translate(banner_va) == physical, 'Banner physical mapping mismatch')
-                require(layer.read(banner_va, len(needle)) == needle, 'Kernel banner bytes mismatch')
-                require(layer.translate(root_symbol + relocation) == root, 'Page-table self mapping mismatch')
-                task = kernel.object('task_struct', symbols['init_task']['address'] + relocation)
-                require(int(task.pid) == int(task.tgid) == 0, 'init_task identity mismatch')
-                comm = layer.read(task.comm.location.offset, task.comm.location.size).split(b'\0', 1)[0]
-                require(comm in (b'swapper', b'swapper/0'), 'init_task comm mismatch')
-                direct = case.manifest['source'].get('page_offset_base')
-                require(type(direct) is int and direct >= 0xffff800000000000, 'Missing captured direct-map base')
-                actual = int.from_bytes(layer.read(symbols['page_offset_base']['address'] + relocation, 8), 'little')
-                require(actual == direct, 'Direct-map base mismatch')
-                require(layer.translate(direct + root) == root, 'Direct-map page-table mismatch')
-                for mode_symbol in ('pgtable_l5_enabled', '__pgtable_l5_enabled'):
-                    if mode_symbol in symbols:
-                        require(layer.read(symbols[mode_symbol]['address'] + relocation, 4) == b'\0'*4,
-                                'Five-level page tables are unsupported')
-                accepted.append((root, physical, root_name))
-            except (EvidenceError, KeyError, AttributeError, ValueError):
-                pass
-            finally:
-                if layer is not None:
-                    layer.close()
+
+    def _check_at(physical: int) -> None:
+        nonlocal attempted
+        root = physical + root_symbol - banner_symbol
+        if root in seen or root <= 0 or root % 4096:
+            return
+        seen.add(root)
+        attempted += 1
+        require(attempted <= 128, 'Too many page-table candidates; evidence is ambiguous')
+        layer = None
+        try:
+            layer = X64Memory(case, root)
+            kernel = KernelSymbols(types, layer, relocation)
+            banner_va = banner_symbol + relocation
+            require(layer.translate(banner_va) == physical, 'Banner physical mapping mismatch')
+            require(layer.read(banner_va, nlen) == needle, 'Kernel banner bytes mismatch')
+            require(layer.translate(root_symbol + relocation) == root, 'Page-table self mapping mismatch')
+            task = kernel.object('task_struct', symbols['init_task']['address'] + relocation)
+            require(int(task.pid) == int(task.tgid) == 0, 'init_task identity mismatch')
+            comm = layer.read(task.comm.location.offset, task.comm.location.size).split(b'\0', 1)[0]
+            require(comm in (b'swapper', b'swapper/0'), 'init_task comm mismatch')
+            direct = case.manifest['source'].get('page_offset_base')
+            require(type(direct) is int and direct >= 0xffff800000000000, 'Missing captured direct-map base')
+            actual = int.from_bytes(layer.read(symbols['page_offset_base']['address'] + relocation, 8), 'little')
+            require(actual == direct, 'Direct-map base mismatch')
+            require(layer.translate(direct + root) == root, 'Direct-map page-table mismatch')
+            for mode_symbol in ('pgtable_l5_enabled', '__pgtable_l5_enabled'):
+                if mode_symbol in symbols:
+                    require(layer.read(symbols[mode_symbol]['address'] + relocation, 4) == b'\0'*4,
+                            'Five-level page tables are unsupported')
+            accepted.append((root, physical, root_name))
+        except (EvidenceError, KeyError, AttributeError, ValueError):
+            pass
+        finally:
+            if layer is not None:
+                layer.close()
+
+    alignment = 0x200000
+    residue = (banner_symbol - 0xFFFFFFFF80000000) % alignment
+    for r in case.ranges:
+        if r.status != 'selected':
+            continue
+        pos = r.start + (residue - r.start) % alignment
+        while pos + nlen <= r.end:
+            if case.read_physical(pos, nlen) == needle:
+                _check_at(pos)
+            pos += alignment
+
+    if len(accepted) != 1:
+        seen.clear()
+        accepted.clear()
+        attempted = 0
+        for base, data, overlap, fresh in physical_chunks(case, case.manifest['payload_bytes']):
+            start = 0
+            while (at := data.find(needle, start)) >= 0:
+                start = at + 1
+                if at + nlen <= overlap:
+                    continue
+                _check_at(base + at)
+
     require(len(accepted) == 1, 'Cannot uniquely validate a four-level kernel page table: '
             + str(len(accepted)) + ' matches. Required kernel-image pages may be absent.')
-    return accepted[0], attempted
+    result = (accepted[0], attempted)
+    with _ROOT_LOCK:
+        if len(_ROOT_CACHE) >= 16:
+            _ROOT_CACHE.pop(next(iter(_ROOT_CACHE)), None)
+        _ROOT_CACHE[cache_key] = result
+    return result
 
 
 class LinuxBackend:
@@ -832,7 +897,7 @@ class LinuxBackend:
     def provenance(self) -> dict:
         return {'engine': 'stdlib_x86_64_isf', 'version': '1', 'offline': True,
                 'external_runtime_dependencies': [], 'isf_url': self.isf_path.as_uri(),
-                'isf_sha256': sha256_file(self.isf_path),
+                'isf_sha256': _cached_sha256_file(self.isf_path),
                 'kernel_virtual_offset': hex(self.kernel.offset),
                 'page_table_root_physical': hex(self.layer.root),
                 'identity_check': 'captured_symbols_banner_init_task_and_page_table_mapping',

@@ -7,8 +7,9 @@ import json
 from pathlib import Path
 import sys
 
-from kernel_analyzer.common.capture import DumpCase, require, sha256_file
+from kernel_analyzer.common.capture import DumpCase, require
 from kernel_analyzer.common.fd_records import FdBackend, list_process_fds
+from kernel_analyzer.common.linux import _cached_sha256_file
 from kernel_analyzer.network.socket_queues import FragmentInspector, export_bytes, inspect_socket
 from kernel_analyzer.network.text import ENCODINGS
 
@@ -116,7 +117,7 @@ def analyze_network(args, postprocess=None, console_summary=True, progress_strea
     try:
         isf = load_selected_isf(backend)
         if args.symbols.is_file():
-            require(sha256_file(args.symbols) == backend.provenance().get('isf_sha256'),
+            require(_cached_sha256_file(args.symbols) == backend.provenance().get('isf_sha256'),
                     'Translator selected an ISF different from --symbols')
         args.output.mkdir(parents=True, exist_ok=False)
         for name in ('payloads', 'streams', 'processes'):

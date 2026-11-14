@@ -111,7 +111,7 @@ class Probe:
         require(max(self.evidence_sizes['folio'], self.evidence_sizes['page']) <= self.page_size,
                 'Required folio metadata is outside the first struct page')
         try:
-            self.evf = (output / 'evidence.jsonl').open('x', encoding='utf-8', buffering=1024 * 1024)
+            self.evf = None if self.scan_only else (output / 'evidence.jsonl').open('x', encoding='utf-8', buffering=1024 * 1024)
             self.image = self.case.image.open('rb')
             self.constants_evidence = [self.ev(self.vmemmap_obj), self.ev(self.direct_obj)]
         except Exception:
@@ -151,7 +151,8 @@ class Probe:
                 raise EvidenceError(f"Unavailable evidence: {item}")
             self.evidence_count += 1
             self.evidence_bytes += size
-            self.evf.write(line)
+            if self.evf is not None:
+                self.evf.write(line)
             self.last_evidence = item
             return self.evidence_count
         item = self.b.evidence_at(address, size)
@@ -161,17 +162,30 @@ class Probe:
         self.evidence_count += 1
         self.evidence_bytes += size
         item["id"] = self.evidence_count
-        self.evf.write(json.dumps(item, separators=(",", ":")) + "\n")
+        if self.evf is not None:
+            self.evf.write(json.dumps(item, separators=(",", ":")) + "\n")
         self.last_evidence = item
         return self.evidence_count
 
     def cstring(self, address, limit=128):
         raw = bytearray()
-        for i in range(limit):
-            byte = self.b.bytes_at(address + i, 1)
-            if byte == b"\0":
-                return raw.decode("utf-8", "backslashreplace"), self.ev(address, i + 1)
-            raw.extend(byte)
+        pos = 0
+        while pos < limit:
+            take = min(limit - pos, 4096 - ((address + pos) & 4095))
+            if take <= 0:
+                take = 1
+            try:
+                chunk = self.b.bytes_at(address + pos, take)
+            except Exception:
+                chunk = self.b.bytes_at(address + pos, 1)
+            if not chunk:
+                break
+            nul = chunk.find(b"\0")
+            if nul != -1:
+                raw.extend(chunk[:nul])
+                return raw.decode("utf-8", "backslashreplace"), self.ev(address, len(raw) + 1)
+            raw.extend(chunk)
+            pos += len(chunk)
         raise ValueError("String not terminated within bound")
 
     def walk_list(self, head, kind, member, limit, label, *, link_issues=None, direction="next"):
@@ -381,8 +395,8 @@ class Probe:
         return result
 
     def recover(self, row):
-        # Keep payload bytes on bounded disk scratch, not two growing RAM copies.
-        with tempfile.TemporaryFile(dir=self.output) as spool:
+        # Keep payload bytes in RAM up to 16 MiB and spill larger files to disk.
+        with tempfile.SpooledTemporaryFile(max_size=16 * 1024 * 1024, dir=self.output) as spool:
             return self._recover(row, spool)
 
     def _recover(self, row, spool):
@@ -513,7 +527,7 @@ class Probe:
         record["content_saved"] = not self.scan_only
         self.counters["files_analyzed"] += 1
         target = self.output / "files" / ("inode-" + row["inode"][2:] + ".json")
-        should_write = (not self.scan_only) or bool(record.get("extents")) or bool(record.get("issues"))
+        should_write = (not self.scan_only) or bool(record.get("extents"))
         if should_write:
             target.write_text(json.dumps(record, ensure_ascii=True, separators=(",", ":")) + "\n", encoding="utf-8")
         brief = {k: record[k] for k in ("inode", "inode_number", "superblock", "fs_type", "fs_id", "size", "nlink", "nrpages", "status", "recovered_bytes", "path_hint", "extents")}

@@ -56,10 +56,28 @@ class Decoder:
         self.engine = Cs(CS_ARCH_X86, CS_MODE_64)
         self.engine.detail = True
         self.groups = (CS_GRP_CALL, CS_GRP_JUMP, CS_GRP_RET, CS_GRP_INT)
+        self._reg_names = {}
+        self._canon_regs = {}
+
+    def _reg_name(self, insn, reg_id):
+        name = self._reg_names.get(reg_id)
+        if name is None and reg_id not in self._reg_names:
+            name = insn.reg_name(reg_id)
+            self._reg_names[reg_id] = name
+        return name
+
+    def _canon_reg(self, insn, reg_id):
+        name = self._canon_regs.get(reg_id)
+        if name is None and reg_id not in self._canon_regs:
+            name = canonical(self._reg_name(insn, reg_id))
+            self._canon_regs[reg_id] = name
+        return name
 
     def decode(self, data, address, file_offset=None):
         """Yield instructions for one contiguous captured span."""
         call_group, jump_group, ret_group, int_group = self.groups
+        reg_name = self._reg_name
+        canon_reg = self._canon_reg
         for insn in self.engine.disasm(data, address):
             words = insn.mnemonic.split()
             mnemonic = words[-1] if words else ''
@@ -72,14 +90,14 @@ class Decoder:
             for operand in operands:
                 bits = operand.size * 8
                 if operand.type == 1:
-                    ops.append(('reg', insn.reg_name(operand.reg), bits))
+                    ops.append(('reg', reg_name(insn, operand.reg), bits))
                 elif operand.type == 2:
                     ops.append(('imm', operand.imm, bits))
                 elif operand.type == 3:
                     mem = operand.mem
-                    base = insn.reg_name(mem.base) if mem.base else None
-                    index = insn.reg_name(mem.index) if mem.index else None
-                    segment = insn.reg_name(mem.segment) if mem.segment else None
+                    base = reg_name(insn, mem.base) if mem.base else None
+                    index = reg_name(insn, mem.index) if mem.index else None
+                    segment = reg_name(insn, mem.segment) if mem.segment else None
                     if base == 'rip':
                         absolute = (insn.address + insn.size + mem.disp) & MASK64
                         ops.append(('mem', None, index, mem.scale, absolute, bits, segment, True))
@@ -111,8 +129,8 @@ class Decoder:
                 read, written = insn.regs_access()
             except Exception:  # noqa: BLE001 -- details unavailable: no modelled register is touched
                 read, written = (), ()
-            reads = frozenset(filter(None, (canonical(insn.reg_name(r)) for r in read)))
-            writes = frozenset(filter(None, (canonical(insn.reg_name(r)) for r in written)))
+            reads = frozenset(filter(None, (canon_reg(insn, r) for r in read)))
+            writes = frozenset(filter(None, (canon_reg(insn, r) for r in written)))
             yield Instruction(insn.address, insn.size, bytes(insn.bytes), mnemonic, insn.op_str, tuple(ops),
                               control, target, cc, reads, writes,
                               None if file_offset is None else file_offset + insn.address - address,

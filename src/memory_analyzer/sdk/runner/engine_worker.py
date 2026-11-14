@@ -34,6 +34,17 @@ def main(config_path):
                 write_result(directory, result)
         else:
             with DumpCase(context.kernel_dump_dir, verify_hashes=False) as case, MemoryRouter(context, case, entries) as memory:
+                progress_dir = directory / "progress_targets"
+                progress_dir.mkdir(parents=True, exist_ok=True)
+                memory.progress_dir = progress_dir
+
+                def _report_progress(**event):
+                    tid = event.get("target_id") or "engine"
+                    safe_tid = "".join(c if c.isalnum() or c in "-_." else "_" for c in str(tid))
+                    atomic_json(progress_dir / f"{safe_tid}.json", {**event, "updated_at": now()})
+
+                memory.report_progress = _report_progress
+
                 def translation():
                     atomic_json(directory / "translation_needed.json", {})
                     while not (directory / "translation.json").exists():

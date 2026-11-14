@@ -140,16 +140,16 @@ class RecoveryProbe(Probe):
         if record is None and brief.get("report"):
             record = read_json(self.output / brief["report"])
         if record is not None:
-            if brief.get("report") is None:
-                # The scan-only fast path omits empty per-inode files. Keep the
-                # complete record in JSONL so missing ranges and provenance survive.
-                brief["record"] = record
             # Missing capture bytes alone cannot be recovered by retrying another label.
             rejected = any(f.get("status") in ("error", "not_uptodate_not_exported") for f in record["folios"])
             if rejected and record["status"] != "complete_observed_size":
                 folder = self.candidate_output / ("inode-" + row["inode"][2:])
                 export_candidates(self.case, record, self.tree_proofs, self.offsets["xa_node"],
                                   self.vmemmap, self.b.layer.address_mask, self.page_size, folder, scan_only=self.scan_only)
+            if brief.get("report") is None:
+                # The scan-only fast path omits empty per-inode files. Keep the
+                # compact record in JSONL (dropping large unexported folio lists).
+                brief["record"] = {k: v for k, v in record.items() if k != "folios"} if self.scan_only else record
         return brief
 
 
@@ -159,16 +159,19 @@ def page_cache_route(backend, output, candidates, *, scan_only=False):
     probe = RecoveryProbe(backend, output, candidates, scan_only=scan_only)
     try:
         probe.inventory()
+        has_file_issues = False
         with (output / "files.jsonl").open("x", encoding="utf-8", buffering=1024 * 1024) as stream:
             for i, row in enumerate(sorted(probe.files, key=lambda r: (r["nrpages"], r["inode"]))):
                 brief = probe.recover(row)
+                if brief.get("issue_count"):
+                    has_file_issues = True
                 stream.write(json.dumps(brief, ensure_ascii=True) + "\n")
                 if i % 1000 == 0:
                     stream.flush()
                 probe.progress("recovery")
         partial = (probe.issues or any(sb["issues"] for sb in probe.sbs)
                    or probe.counters["inode_metadata_errors"] or probe.counters["unresolved"]
-                   or any(r["issue_count"] for r in rows(output / "files.jsonl")))
+                   or has_file_issues)
         report = {"status": "partial_scan" if partial else "scan_completed", "provenance": backend.case.provenance(),
                   "summary": dict(probe.counters), "root": probe.root, "superblocks": probe.sbs,
                   "issues": probe.issues, "layout_offsets": probe.offsets,
@@ -212,12 +215,18 @@ def build_catalog(output, *, scan_only=False):
                         "file_identity": r.get("file_identity"),
                         "report": "page-cache/inodes.jsonl"})
     for r in rows(output / "mapped" / "files.jsonl"):
-        path = Path("mapped") / r["report"]
-        detail = read_json(output / path)
-        catalog.append(dict(r, route="process_mapping", report=path.as_posix(),
-                            missing_file_ranges=detail["missing_file_ranges"],
+        report_rel = (Path("mapped") / r["report"]).as_posix()
+        if "missing_file_ranges" in r and "exports" in r:
+            missing_ranges = r["missing_file_ranges"]
+            raw_exports = r["exports"]
+        else:
+            detail = read_json(output / report_rel)
+            missing_ranges = detail["missing_file_ranges"]
+            raw_exports = detail["exports"]
+        catalog.append(dict(r, route="process_mapping", report=report_rel,
+                            missing_file_ranges=missing_ranges,
                             complete_file=(Path("mapped") / r["complete_file"]).as_posix() if r["complete_file"] else None,
-                            exports=[dict(e, output=(Path("mapped") / e["output"]).as_posix()) for e in detail["exports"]]))
+                            exports=[dict(e, output=(Path("mapped") / e["output"]).as_posix()) for e in raw_exports]))
     for path in sorted((output / "candidates").glob("*/report.json")):
         r = read_json(path)
         folder = path.parent.relative_to(output)

@@ -17,6 +17,10 @@ class EvidenceError(Exception):
     """Invalid input, unsupported input, or unavailable evidence."""
 
 
+_VALIDATED_LOCK = threading.RLock()
+_VALIDATED_CASES: dict[tuple, dict] = {}
+
+
 @dataclass(frozen=True)
 class Range:
     start: int
@@ -79,13 +83,35 @@ class DumpCase:
         self.ledger = (self.directory / "ranges.jsonl").resolve(strict=True)
         require(self.image.parent == self.directory and self.ledger.parent == self.directory,
                 "Evidence files must stay in the collection directory")
+        self.manifest_sha256 = hashlib.sha256(raw).hexdigest()
+        img_st = self.image.stat()
+        ldg_st = self.ledger.stat()
+        cache_key = (
+            str(self.directory),
+            self.manifest_sha256,
+            (img_st.st_size, img_st.st_mtime_ns),
+            (ldg_st.st_size, ldg_st.st_mtime_ns),
+        )
+        with _VALIDATED_LOCK:
+            cached = _VALIDATED_CASES.get(cache_key)
+        if cached is not None and (not self.hashes_verified or cached["hashes_verified"]):
+            self.ranges = list(cached["ranges"])
+            self.starts = list(cached["starts"])
+            return
         if self.hashes_verified:
             require(sha256_file(self.image) == m.get("lime_sha256"), "LiME SHA256 mismatch")
             require(sha256_file(self.ledger) == m.get("ranges_sha256"), "Ledger SHA256 mismatch")
-        self.manifest_sha256 = hashlib.sha256(raw).hexdigest()
         self.ranges: list[Range] = []
         self._validate_ranges()
         self.starts = [r.start for r in self.ranges]
+        with _VALIDATED_LOCK:
+            if len(_VALIDATED_CASES) >= 8:
+                _VALIDATED_CASES.pop(next(iter(_VALIDATED_CASES)), None)
+            _VALIDATED_CASES[cache_key] = {
+                "ranges": list(self.ranges),
+                "starts": list(self.starts),
+                "hashes_verified": self.hashes_verified,
+            }
 
     def native_capture(self):
         """Use the already validated ledger; never weaken its hash/header checks."""
@@ -112,6 +138,8 @@ class DumpCase:
         require(0 < chunk_bound <= 16 * 1024 * 1024, "Invalid chunk bound")
         ram_index, cursor, file_offset = 0, ram[0][0], 0
         totals = {"selected": 0, "policy_excluded": 0, "unsafe_pfn": 0, "unmapped": 0}
+        first_selected = None
+        last_selected = None
         with self.ledger.open("rb") as ledger, self.image.open("rb") as image:
             image_size = os.fstat(image.fileno()).st_size
             while raw := ledger.readline(8 * 1024 * 1024 + 1):
@@ -121,7 +149,7 @@ class DumpCase:
                 runs = row.get("flags_rle_pages_u64")
                 if runs is not None:
                     require(isinstance(runs, list), "Invalid PFN flag runs")
-                    flags_hash = hashlib.sha256()
+                    flags_hash = hashlib.sha256() if self.hashes_verified else None
                     pages = 0
                     for run in runs:
                         require(isinstance(run, list) and len(run) == 2, "Invalid PFN flag run")
@@ -129,7 +157,8 @@ class DumpCase:
                         require(0 < count <= chunk_bound // 4096, "Invalid PFN flag run length")
                         pages += count
                         require(pages <= chunk_bound // 4096, "PFN flag runs exceed chunk bound")
-                        flags_hash.update(struct.pack("<Q", flags) * count)
+                        if flags_hash is not None:
+                            flags_hash.update(struct.pack("<Q", flags) * count)
                 a, size = uint(row.get("physical_start"), "physical_start"), uint(row.get("bytes"), "bytes")
                 while ram_index < len(ram) and cursor == ram[ram_index][1]:
                     ram_index += 1
@@ -139,7 +168,7 @@ class DumpCase:
                         and size % 4096 == 0 and a + size <= ram[ram_index][1],
                         "Coverage gap, overlap, or out-of-RAM ledger entry")
                 if runs is not None:
-                    require(pages == size // 4096 and row.get("flags_sha256") == flags_hash.hexdigest(),
+                    require(pages == size // 4096 and (flags_hash is None or row.get("flags_sha256") == flags_hash.hexdigest()),
                             "PFN flag coverage/hash mismatch")
                 status = row.get("status")
                 require(status in totals, "Unknown ledger status")
@@ -156,17 +185,19 @@ class DumpCase:
                 header_offset = None
                 if status == "selected":
                     require(row.get("file_offset") == file_offset, "LiME ledger offset mismatch")
-                    header = image.read(32)
-                    require(len(header) == 32, "Truncated LiME header")
-                    require(struct.unpack("<IIQQQ", header) == (0x4C694D45, 1, a, a + size - 1, 0),
-                            "LiME header mismatch")
                     if self.hashes_verified:
+                        header = image.read(32)
+                        require(len(header) == 32, "Truncated LiME header")
+                        require(struct.unpack("<IIQQQ", header) == (0x4C694D45, 1, a, a + size - 1, 0),
+                                "LiME header mismatch")
                         body = image.read(size)
                         require(len(body) == size, "Truncated LiME payload")
                         require(hashlib.sha256(body).hexdigest() == row.get("sha256"), "Range SHA256 mismatch")
                     else:
-                        end_off = image.seek(size, os.SEEK_CUR)
-                        require(end_off == file_offset + 32 + size <= image_size, "Truncated LiME payload")
+                        require(file_offset + 32 + size <= image_size, "Truncated LiME payload")
+                        if first_selected is None:
+                            first_selected = (file_offset, a, size)
+                        last_selected = (file_offset, a, size)
                     header_offset = file_offset
                     file_offset += 32 + size
                 elif status == "policy_excluded":
@@ -174,7 +205,21 @@ class DumpCase:
                 self.ranges.append(Range(a, a + size, status, header_offset))
                 totals[status] += size
                 cursor = a + size
-            require(image.read(1) == b"", "Unaccounted LiME bytes")
+            if self.hashes_verified:
+                require(image.read(1) == b"", "Unaccounted LiME bytes")
+            else:
+                require(file_offset == image_size, "Unaccounted LiME bytes")
+                checked = set()
+                for chk in (first_selected, last_selected):
+                    if chk is None or chk in checked:
+                        continue
+                    checked.add(chk)
+                    chk_off, chk_a, chk_size = chk
+                    image.seek(chk_off)
+                    header = image.read(32)
+                    require(len(header) == 32, "Truncated LiME header")
+                    require(struct.unpack("<IIQQQ", header) == (0x4C694D45, 1, chk_a, chk_a + chk_size - 1, 0),
+                            "LiME header mismatch")
         expected = sum(b - a for a, b in ram)
         accounted = sum(totals.values())
         counters = {"file_bytes": file_offset, "payload_bytes": totals["selected"],

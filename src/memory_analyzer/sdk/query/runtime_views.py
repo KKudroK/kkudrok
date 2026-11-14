@@ -249,6 +249,36 @@ def summarize_runtime_object(
     ):
         return '""', True
 
+    # 0. Rust Child, Mutex<String>/Arc<Mutex<String>>, and fmt::Arguments candidates
+    if kind in ("rust_child", "child") or tname == "std::process::Child":
+        pid = fields_dict.get("pid")
+        argv = fields_dict.get("argv")
+        argv_txt = " ".join(str(x) for x in argv) if isinstance(argv, list) and argv else None
+        summary = f"pid={pid} {argv_txt}".strip() if pid is not None else tname
+        return _clip(summary or tname, 76), False
+
+    if kind in ("rust_mutex_string", "mutex_string", "rust_arc_mutex_string", "arc_mutex_string"):
+        preview = fields_dict.get("preview")
+        has_preview = isinstance(preview, str) and bool(preview.strip())
+        parts: list[str] = [f'"{_clip(preview, 44)}"'] if has_preview else []
+        if "strong" in fields_dict and "weak" in fields_dict:
+            parts.append(f"strong={fields_dict['strong']} weak={fields_dict['weak']}")
+        if fields_dict.get("lock_state"):
+            parts.append(f"lock={fields_dict['lock_state']}")
+        return _clip(" ".join(parts) or tname, 76), (not has_preview)
+
+    if kind in ("rust_fmt_arguments", "fmt_arguments") or tname == "core::fmt::Arguments":
+        cands = fields_dict.get("layout_candidates")
+        cand = cands[0] if isinstance(cands, list) and cands and isinstance(cands[0], dict) else {}
+        parts = cand.get("parts") or []
+        texts = [str(p.get("text")) for p in parts if isinstance(p, dict) and p.get("text")]
+        argc = len(cand.get("arguments") or [])
+        preview_parts = [t.strip() for t in texts if t.strip()]
+        has_meaningful = bool(argc and any(any(ch.isalnum() for ch in t) for t in texts))
+        if preview_parts:
+            return _clip(f'fmt "{_clip(" | ".join(preview_parts), 48)}" ({argc} args)', 76), (not has_meaningful)
+        return _clip(f"fmt ({argc} args)" if argc else tname, 76), (not has_meaningful)
+
     # 1. Explicit decoded strings / text previews (Rust String, Go string, buffers)
     for txt in (
         fields_dict.get("value"),

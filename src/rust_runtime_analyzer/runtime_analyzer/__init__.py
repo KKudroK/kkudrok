@@ -22,7 +22,7 @@ from rust_runtime_analyzer.runtime_analyzer.session import _plain, runtime_docum
 from rust_runtime_analyzer.runtime_state import load_profile, recover_runtime_state
 
 BACKEND = 'rust-linux-amd64'
-VERSION = '50238d7+kkudrok.1'
+VERSION = 'be033ee+kkudrok.1'
 
 
 @dataclass(frozen=True)
