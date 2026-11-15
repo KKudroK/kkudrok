@@ -28,6 +28,20 @@ def file_mode_profile(banner: str) -> dict:
                 "basis": "unreviewed_banner", "reference": None}
     release = match.group(1)
     version = (int(match.group(2)), int(match.group(3)))
+    # Exact vendor builds: RHEL-family backports cannot be inferred from the
+    # upstream major/minor version. These fs.h files all define bit 25.
+    vendor_headers = {
+        '4.18.0-553.184.1.el8_10.x86_64': '533e1de139abcc4d694387a3fb0d3262f3defa4f82bf140afb2f55588f7b6b0e',
+        '5.14.0-687.65.1.el9_8.x86_64': 'e2ecf668f6dd6ed91afeeacdb44b146faedfca8738b4e7952b04cb5f90f4a671',
+        '5.14.0-687.66.1.el9_8.x86_64': 'e2ecf668f6dd6ed91afeeacdb44b146faedfca8738b4e7952b04cb5f90f4a671',
+        '6.12.0-211.73.1.el10_2.x86_64': '3aa2f05ddfb4530cf150fc2f7ac66171a376fd59edf5242e3ce63a5b826597d9',
+        '6.12.0-211.74.1.el10_2.x86_64': '3aa2f05ddfb4530cf150fc2f7ac66171a376fd59edf5242e3ce63a5b826597d9',
+    }
+    if release in vendor_headers:
+        return {'kernel_release': release, 'fmode_backing': 1 << 25,
+                'basis': 'exact_vendor_header_review',
+                'reference': 'kernel-devel-' + release + '/include/linux/fs.h; sha256 '
+                             + vendor_headers[release]}
     if release == '6.1.189-236.400.amzn2023.x86_64':
         return {'kernel_release': release, 'fmode_backing': 0,
                 'basis': 'exact_vendor_header_review_flag_absent',
@@ -753,10 +767,32 @@ class LinuxBackend:
                                   "d_dname": self.evidence(operations.d_dname),
                                   "d_parent": self.evidence(dentry.d_parent),
                                   "mnt_root": self.evidence(mount.mnt_root)}
-            expected = self.kernel.get_symbol("simple_dname").address + self.kernel.offset
+            formatter, expected = None, None
+            for symbol in ('simple_dname', 'sockfs_dname'):
+                try:
+                    candidate = self.kernel.get_symbol(symbol).address + self.kernel.offset
+                except KeyError:
+                    continue
+                if self.norm(callback) == self.norm(candidate):
+                    formatter, expected = symbol, candidate
+                    break
+            require(formatter is not None, "Unsupported d_dname callback")
             result["expected_callback_address"] = hex(self.norm(expected))
-            require(self.norm(callback) == self.norm(expected), "Unsupported d_dname callback")
-            result.update(callback_symbol="simple_dname", basis="simple_dname")
+            result.update(callback_symbol=formatter, basis=formatter)
+            if formatter == 'sockfs_dname':
+                # net/socket.c sockfs_dname: socket:[d_inode(dentry)->i_ino].
+                # This is a synthetic socket label, never a recovered disk path.
+                inode_pointer = int(dentry.d_inode)
+                require(inode_pointer != 0, 'Socket dentry has no inode')
+                inode = self.obj('inode', inode_pointer)
+                mode, number = int(inode.i_mode), int(inode.i_ino)
+                require(mode & 0o170000 == 0o140000, 'Socket dentry inode is not a socket')
+                require(number > 0, 'Invalid socket inode number')
+                result['evidence'].update(d_inode=self.evidence(dentry.d_inode),
+                                          inode_mode=self.evidence(inode.i_mode),
+                                          inode_number=self.evidence(inode.i_ino))
+                result.update(path=f'socket:[{number}]', status='resolved', inode=number)
+                return result
             length, address = int(dentry.d_name.len), int(dentry.d_name.name)
             result["evidence"].update(name_length=self.evidence(dentry.d_name.len),
                                       name_pointer=self.evidence(dentry.d_name.name))
@@ -837,7 +873,7 @@ class LinuxBackend:
                 'page_table_root_physical': hex(self.layer.root),
                 'identity_check': 'captured_symbols_banner_init_task_and_page_table_mapping',
                 'translation_evidence': self.root_evidence,
-                'synthetic_path_renderers': ['simple_dname'],
+                'synthetic_path_renderers': ['simple_dname', 'sockfs_dname'],
                 'file_mode_profile': {**self.file_mode_profile,
                                       'fmode_backing': (hex(self.file_mode_profile['fmode_backing'])
                                                         if self.file_mode_profile['fmode_backing'] is not None else None)}}

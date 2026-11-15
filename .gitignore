@@ -56,5 +56,7 @@ recovered/
 *.pfx
 
 # Local-only tests and test data
-/tests/
+/tests/*
+!/tests/test_page_layout.py
+!/tests/test_mapped_storage.py
 /test/

@@ -15,6 +15,7 @@ import time
 
 from kernel_analyzer.common.capture import EvidenceError, require, sha256_file
 from kernel_analyzer.common.file_identity import inspect_identity
+from .page_layout import PageLayout
 
 PAGE = 4096
 
@@ -85,12 +86,19 @@ class Probe:
         self.direct = int(self.direct_obj)
         self.page_size = b.kernel.get_type("page").size
         self.flags = b.enum_choices("pageflags")
-        self.offsets = {name: {k: v[0] for k, v in b.kernel.get_type(name).members.items()}
-                        for name in ("inode", "page", "folio", "super_block", "xa_node", "address_space")}
+        self.page_layout = PageLayout(b.kernel.types)
+        # Resolve only fields used here. Unrelated anonymous DWARF bitfields
+        # need not be decodable to read page-cache metadata safely.
+        self.offsets = {
+            'folio': self.page_layout.offsets,
+            'page': {'compound_head': b.kernel.types.field('page', 'compound_head')[0]},
+            'xa_node': {name: b.kernel.types.field('xa_node', name)[0]
+                        for name in ('slots', 'shift', 'offset', 'count', 'parent', 'array')},
+        }
         require(self.page_size == 64, "This probe requires the verified 64-byte struct page")
         xa_type = b.kernel.get_type("xa_node")
         self.xa_node_size = xa_type.size
-        slots = xa_type.members['slots'][1]
+        slots = b.kernel.types.field('xa_node', 'slots')[1]
         require(slots['kind'] == 'array' and slots['count'] == 64,
                 'Unsupported XArray slot count')
         require(slots['subtype']['kind'] == 'pointer' and
@@ -104,7 +112,8 @@ class Probe:
             'folio': ('flags', 'mapping', 'index', '_refcount'),
             'page': ('compound_head',),
         }.items():
-            members = b.kernel.get_type(kind).members
+            actual_kind = self.page_layout.kind if kind == 'folio' else kind
+            members = {name: b.kernel.types.field(actual_kind, name) for name in names}
             extent = max(members[name][0] + b.kernel.types.size(members[name][1]) for name in names)
             require(0 < extent <= 4096, 'Unbounded metadata layout: ' + kind)
             self.evidence_sizes[kind] = extent
@@ -401,7 +410,6 @@ class Probe:
                 try:
                     phys = page_physical(ptr, self.vmemmap, b.layer.address_mask, self.page_size)
                     require(self.case.locate(phys) is not None, "Folio PFN outside recorded RAM")
-                    f = b.obj("folio", ptr)
                     raw = b.bytes_at(ptr, 64)
                     fr["metadata_evidence"] = self.ev(ptr, 64)
                     off = self.offsets["folio"]
@@ -415,9 +423,11 @@ class Probe:
                     require(index == expected_index, "Folio/XArray index mismatch")
                     require(refcount > 0, "Non-positive folio reference count")
                     large = bool(flags & (1 << self.flags["PG_head"]))
-                    pages = int(f._nr_pages) if large else 1
+                    pages, count_evidence = self.page_layout.page_count(b, ptr, large, self.ev)
+                    fr['metadata_type'] = self.page_layout.kind
                     if large:
-                        fr["large_pages_evidence"] = self.ev(f._nr_pages)
+                        fr['page_count_source'] = self.page_layout.count_member or 'page[1].compound_order'
+                        fr["large_pages_evidence"] = count_evidence
                     require(1 <= pages <= 262144 and pages & (pages-1) == 0, "Invalid folio page count")
                     require(index % pages == 0 and phys % (pages*PAGE) == 0, "Folio extent alignment mismatch")
                     fr.update(index=index, pages=pages, physical_address=hex(phys), flags=hex(flags), refcount=refcount,

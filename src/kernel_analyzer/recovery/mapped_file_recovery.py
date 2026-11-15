@@ -60,6 +60,12 @@ def missing_ranges(size, intervals):
     return result
 
 
+class MappingReadError(EvidenceError):
+    def __init__(self, reason, message, **details):
+        super().__init__(message)
+        self.reason, self.details = reason, details
+
+
 class PageWalker:
     """Present four-level PTE walker over verified physical bytes, with raw evidence."""
     def __init__(self, case, evidence_stream):
@@ -87,7 +93,11 @@ class PageWalker:
 
     def entry(self, address):
         if address not in self.entries:
-            raw = self.entry_bytes(address)
+            try:
+                raw = self.entry_bytes(address)
+            except (EvidenceError, OSError) as exc:
+                raise MappingReadError('page_table_not_captured', str(exc),
+                    entry_address=hex(address), physical_spans=self.case.spans(address, 8)) from exc
             value = struct.unpack("<Q", raw)[0]
             identifier = len(self.entries)
             record = {"id": identifier, "physical_address": hex(address), "bytes": 8,
@@ -104,7 +114,10 @@ class PageWalker:
         for shift in (39, 30, 21, 12):
             entry, identifier = self.entry(table + ((virtual >> shift) & 511) * 8)
             proof.append(identifier)
-            require(entry & 1, f"Non-present PTE at level shift {shift}; evidence {identifier}")
+            if not entry & 1:
+                raise MappingReadError('nonpresent_pte',
+                    f"Non-present PTE at level shift {shift}; evidence {identifier}",
+                    level_shift=shift, entry_value=hex(entry), pte_evidence=list(proof))
             require(entry & 4, f"Supervisor-only entry in user mapping; evidence {identifier}")
             require(shift != 39 or not entry & 128, "Reserved PML4 large-page bit")
             table = entry & 0x000FFFFFFFFFF000
@@ -242,15 +255,31 @@ def inventory(backend, output, max_tasks, max_vmas):
 def export_group(group, blocks, conflicts, output, directory, remaining, *, scan_only=False):
     """Keep uncertain overlaps separate and never produce a sparse file with invented holes."""
     accepted = [(offset, data) for offset, data in sorted(blocks.items()) if offset not in conflicts]
+    # Keep whole verified source chunks so later selection can reuse their hashes.
+    # A budget exhaustion must not discard earlier chunks that do fit.
+    available = remaining
+    selected, omitted = [], []
+    for offset, data in accepted:
+        if len(data) <= available:
+            selected.append((offset, data))
+            available -= len(data)
+        else:
+            omitted.append([offset, offset + len(data)])
+    selected_conflicts = {}
+    for offset, variants in sorted(conflicts.items()):
+        cost = sum(len(data) for data in variants)
+        if cost <= available:
+            selected_conflicts[offset] = variants
+            available -= cost
+        else:
+            omitted.append([offset, offset + len(blocks[offset])])
+    accepted = selected
     missing = missing_ranges(group["size"], [(offset, offset + len(data)) for offset, data in accepted])
-    required = sum(len(data) for _, data in accepted) + sum(len(data) for variants in conflicts.values() for data in variants)
+    required = remaining - available
     group.update(missing_file_ranges=missing, conflict_ranges=[[o, o + len(blocks[o])] for o in sorted(conflicts)],
                  exports=[], recovered_bytes=0, output_bytes=0, complete_file=None)
-    if required > remaining:
-        group["available_but_not_exported_ranges"] = [[offset, offset + len(data)] for offset, data in accepted]
-        group["missing_file_ranges"] = [[0, group["size"]]] if group["size"] else []
-        group["status"] = "output_limit"
-        return
+    group['output_limit_reached'] = bool(omitted)
+    group['available_but_not_exported_ranges'] = sorted(omitted)
     runs = []
     for offset, data in accepted:
         if not runs or runs[-1][-1][0] + len(runs[-1][-1][1]) != offset:
@@ -272,7 +301,7 @@ def export_group(group, blocks, conflicts, output, directory, remaining, *, scan
         group["recovered_bytes"] += length
         if complete:
             group["complete_file"] = relative.as_posix()
-    for offset, variants in sorted(conflicts.items()):
+    for offset, variants in sorted(selected_conflicts.items()):
         for index, data in enumerate(variants):
             relative = directory / f"conflict-offset-{offset:016x}-variant-{index}.bin"
             if not scan_only:
@@ -280,7 +309,7 @@ def export_group(group, blocks, conflicts, output, directory, remaining, *, scan
             group["exports"].append({"file_offset": offset, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
                                      "output": relative.as_posix(), "kind": "conflicting_variant"})
     group["output_bytes"] = required
-    group["status"] = ("conflicting_mapped_content" if conflicts else "complete_mapped_content" if complete
+    group["status"] = ("conflicting_mapped_content" if conflicts else "output_limit" if omitted else "complete_mapped_content" if complete
                        else "partial_mapped_content" if accepted else "empty_observed_inode" if group["size"] == 0
                        else "no_content_recovered")
     group["content_saved"] = not scan_only
@@ -310,10 +339,12 @@ def recover_group(group, walker, output, directory, budget, max_file_bytes, *, s
             budget["read_remaining"] -= length
             page = {"file_offset": offset, "virtual_address": hex(virtual), "bytes": length,
                     "vma_address": mapping["vma_address"], "status": "unavailable"}
+            stage = 'translation'
             try:
                 physical, trace = walker.walk(group["page_table_root_physical"], virtual)
                 page.update(physical_address=hex(physical), pte_evidence=trace,
                             physical_spans=walker.case.spans(physical, length))
+                stage = 'payload'
                 data = walker.case.read_physical(physical, length)
                 page.update(status="recovered", sha256=hashlib.sha256(data).hexdigest())
                 if offset not in blocks:
@@ -324,11 +355,21 @@ def recover_group(group, walker, output, directory, budget, max_file_bytes, *, s
                         variants.append(data)
             except (EvidenceError, OSError) as exc:
                 page["error"] = str(exc)
+                page['failure_stage'] = stage
+                page['failure_reason'] = getattr(exc, 'reason', 'payload_read_error' if stage == 'payload' else 'translation_rejected')
+                if isinstance(exc, MappingReadError):
+                    page['failure_details'] = exc.details
+                if stage == 'payload':
+                    omitted = [span for span in page['physical_spans'] if span['status'] != 'selected']
+                    if omitted:
+                        page['failure_reason'] = 'payload_not_captured'
+                        page['failure_details'] = {'omitted_spans': omitted}
             group["pages"].append(page)
         if limited:
             break
     group["per_file_read_limit_reached"] = limited
     group["examined_bytes"] = max_file_bytes - remaining
+    group['failure_counts'] = dict(Counter(p['failure_reason'] for p in group['pages'] if p['status'] != 'recovered'))
     export_group(group, blocks, conflicts, output, directory, budget["output_remaining"], scan_only=scan_only)
     budget["output_remaining"] -= group["output_bytes"]
 
@@ -356,7 +397,7 @@ def recover_all(backend, output, *, max_tasks=200000, max_vmas=1000000,
             save_json(output / relative, group)
             summary = {key: group[key] for key in ("host_pid", "comm", "inode_address", "inode", "device", "paths",
                 "unlinked_inode", "size", "status", "recovered_bytes", "output_bytes", "complete_file",
-                "examined_bytes", "per_file_read_limit_reached")}
+                "examined_bytes", "per_file_read_limit_reached", "output_limit_reached", "failure_counts")}
             summary["report"] = relative.as_posix()
             summary["file_identity"] = group.get("file_identity")
             summaries.append(summary)
